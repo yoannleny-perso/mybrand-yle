@@ -1,0 +1,57 @@
+---
+title: "Pourquoi les agents IA ont besoin de limites strictes, pas de meilleures consignes"
+slug: "the-case-for-deterministic-guardrails"
+dek: "La moitié ennuyeuse de la conception d'un agent est celle qui décide si la moitié magique arrivera un jour en production."
+cluster: "AGENTIC AI"
+tags: ["agentic-ai"]
+publishedAt: "Mars 2026"
+readingTime: 6
+---
+
+import EssayDiagram from '../../../components/visuals/EssayDiagram.astro';
+
+Il arrive un moment, dans tout projet d'agent IA, où quelqu'un propose de régler un problème de sécurité avec une meilleure consigne. *On n'a qu'à lui dire de ne pas le faire.* J'ai appris à entendre cette phrase comme un détecteur de fumée.
+
+Une consigne est une suggestion. Un garde-fou, c'est de la physique. Cette différence décide si votre système est déployable dans une organisation qui a des auditeurs, des régulateurs ou simplement peu de goût pour les surprises — c'est-à-dire toute organisation où il vaut la peine de déployer quoi que ce soit.
+
+<EssayDiagram scene="prompt-vs-boundary" locale="fr" caption="On peut contourner une consigne. Une limite écrite dans le code, non." />
+
+## Ce que veut dire déterministe
+
+Déterministe veut dire : même situation, même résultat, à chaque fois. Aucune part de jugement.
+
+Un garde-fou déterministe est donc une limite imposée *à l'extérieur* du modèle, dans du code ordinaire qui se moque de savoir si la réponse du modèle est convaincante. L'agent peut vouloir accorder un remboursement de n'importe quel montant ; l'outil de paiement qu'il appelle refuse tout ce qui dépasse un seuil et le renvoie à une personne. L'agent peut rédiger n'importe quel e-mail ; l'envoi ne fonctionne que vers des adresses figurant sur une liste approuvée. Le modèle propose. La limite dispose.
+
+L'idée est ancienne. C'est ainsi que nous avons toujours encadré les acteurs puissants mais faillibles, humains compris. Un nouvel arrivant peut rédiger le contrat ; il ne peut pas le signer. Personne n'y voit une insulte.
+
+## Les trois couches qui comptent
+
+Dans les systèmes en production, je construis trois couches de déterminisme, dans cet ordre d'importance.
+
+**Les limites d'action.** La liste complète des outils que l'agent a le droit d'utiliser, avec des permissions sur chacun, des contrôles sur les valeurs qu'il leur transmet et un plafond sur la fréquence des appels. C'est la couche qui fait passer « le modèle a déraillé » du risque existentiel à la simple ligne dans un journal. Si vous ne construisez qu'une seule couche, construisez celle-là.
+
+**Les points de contrôle.** Les actions qu'on ne peut pas défaire — envoyer, payer, supprimer, publier — passent par un point de contrôle. Les plus sensibles exigent la validation d'une personne. Les intermédiaires bénéficient d'un délai pendant lequel l'action reste annulable. Tout ce qui est réversible peut s'exécuter seul. L'irréversibilité se mérite, elle ne se présume pas.
+
+**Le respect des budgets.** Les tokens (l'unité facturée par un modèle d'IA), l'argent, le temps écoulé et le nombre d'étapes, tous plafonnés par tâche et par client. Une boucle qui s'emballe cesse d'être un incident pour devenir un coût plafonné.
+
+Remarquez ce qui manque à cette liste : rien ici ne limite ce que le modèle peut *penser*. Les garde-fous qui prétendent brider le raisonnement — « ne jamais envisager X » — sont des consignes déguisées en mesure de sécurité. On contraint les actions, pas les pensées.
+
+<EssayDiagram scene="three-layers-of-determinism" locale="fr" caption="Trois couches de limites strictes — la première se construit avant les autres." />
+
+## L'objection, et sa réponse
+
+L'objection classique : les garde-fous handicapent l'agent, la valeur est dans l'autonomie et chaque point de contrôle est un frein. C'est prendre l'économie du sujet à l'envers.
+
+Un agent aux limites claires peut recevoir *plus* de liberté à l'intérieur de celles-ci, justement parce qu'on sait jusqu'où les dégâts peuvent aller. Mes systèmes en production les plus autonomes sont les plus contraints : l'agent y évolue librement dans un espace où le pire scénario a été chiffré et accepté. Pendant ce temps, les prototypes « totalement autonomes » restent éternellement au stade du pilote, parce que personne n'est capable de formuler le pire scénario — et, tôt ou tard, quelqu'un aux risques ou au juridique pose la question.
+
+L'autonomie n'est pas l'absence de contraintes. C'est la présence de contraintes fiables. On ne confie pas les clés d'une voiture en retirant les freins.
+
+## Par où commencer
+
+Si vous héritez d'un système agentique sans garde-fous, voici l'ordre qui fonctionne. Listez toutes les actions que le système peut effectuer et marquez celles qui sont irréversibles — cette liste est en général plus courte et plus effrayante que prévu. Commencez par placer un point de contrôle devant les actions irréversibles. Ajoutez ensuite les plafonds de budget, puis les listes d'actions autorisées. Alors seulement, commencez à relâcher les contraintes, délibérément, une par une, sous la surveillance d'une suite de tests.
+
+<EssayDiagram scene="guardrails-where-to-start" locale="fr" caption="L'ordre qui marche quand on hérite d'un agent sans aucune limite." />
+
+La moitié magique de l'IA agentique remplit les conférences. La moitié ennuyeuse met les systèmes en production. Choisissez l'ennuyeux d'abord : la magie arrive plus tôt, pas plus tard.
+
+*À lire aussi : [Garde-fous déterministes](/fr/concepts/deterministic-guardrails), [Budget de coût et de latence](/fr/concepts/cost-latency-budgeting), [Frameworks de gouvernance de l'IA](/fr/concepts/ai-governance-frameworks)*

@@ -1,0 +1,55 @@
+---
+title: "Diseñar equipos cuando quien ejecuta es el agente"
+slug: "designing-teams-for-agentic-operations"
+dek: "En cuanto los agentes se encargan de ejecutar, el organigrama que ya tienes está equivocado por defecto."
+cluster: "OPERATING MODEL"
+tags: ["operating-model"]
+publishedAt: "Febrero 2026"
+readingTime: 6
+---
+
+import EssayDiagram from '../../../components/visuals/EssayDiagram.astro';
+
+La mayoría de las empresas que despliegan agentes de IA cometen el mismo error de base: los encajan en un organigrama pensado para un mundo en el que son las personas quienes hacen todo. El resultado es previsible. Los agentes automatizan tareas sueltas mientras la estructura que los rodea sigue generando exactamente los costes de coordinación que los agentes debían eliminar.
+
+Si los agentes se encargan de verdad de ejecutar, tres cosas del diseño de tu equipo pasan a estar equivocadas por defecto.
+
+<EssayDiagram scene="org-chart-vs-agentic-work" locale="es" caption="El organigrama viejo dice quién hace el trabajo. El nuevo tiene que decir quién detecta los fallos." />
+
+## Una sola persona puede supervisar ahora mucho más
+
+El diseño clásico de equipos supone que un jefe puede llevar de cinco a ocho personas, porque supervisar sale caro: transmitir el contexto, revisar, dar feedback, desatascar. Supervisar procesos que ejecutan agentes es otra cosa: mirar los casos que el sistema ha marcado, ajustar lo que tiene permitido hacer, mejorar el conjunto de casos de prueba que sirve para controlarlo. Un buen operador puede gobernar una cartera de procesos que, hechos a mano, habrían exigido un equipo de diez personas.
+
+La conclusión no es «despide al equipo». Es que cambia el perfil escaso: se pasa de gente que *hace* el proceso a gente capaz de *especificarlo, comprobarlo y corregirlo*. Es una competencia distinta, y la mayoría de las organizaciones tienen muchas menos de esas personas de las que creen, porque hasta ahora nadie había tenido motivo para identificarlas.
+
+## La cantera de juniors se seca, salvo que lo impidas
+
+Este es el punto incómodo. Las tareas que los agentes absorben primero son justo aquellas con las que aprendían los juniors. Si la ejecución está automatizada y sigues contratando juniors para puestos de ejecución, obtienes juniors aburridos que no aprenden nada. Si reaccionas dejando de contratar juniors, acabas de programar tu escasez de seniors dentro de cinco años.
+
+El diseño que he visto funcionar: los juniors empiezan en el bucle de corrección, no en el de ejecución. Comparan lo que produce el agente con la respuesta correcta conocida, investigan los casos que salieron mal y mantienen el conjunto de pruebas. Es trabajo real y produce criterio real — posiblemente más rápido de lo que lo hacía la ejecución, porque un junior que revisa cien casos atendidos por agentes cada semana ve mucha más variedad que quien procesa doce a mano. Pero hay que diseñarlo a propósito. Por defecto, nadie se hace cargo de la cantera de juniors y esta muere en silencio.
+
+<EssayDiagram scene="junior-path-correction-loop" locale="es" caption="Los juniors ahora aprenden corrigiendo el sistema en vez de ejecutar el trabajo, y así ven muchos más casos." />
+
+## El dueño del proceso pasa a ser dueño de un sistema
+
+Cuando un proceso lo ejecutan personas, su responsable escribe el procedimiento y dirige al equipo. Cuando lo ejecutan agentes, ese responsable gobierna un sistema: a qué tiene permitido acceder, qué nota saca en sus pruebas, cuánto cuesta cuando sube el volumen, adónde escalan los problemas. Eso se parece mucho más a llevar un producto que a dirigir personas — y tiene que ser el puesto real de alguien, no una afición.
+
+En el [sistema de seguimiento de competencias](/es/work/multi-agent-skill-tracker) que construí para una consultora, el sistema solo se volvió fiable cuando un responsable con nombre y apellidos hizo una revisión mensual de precisión con los directores regionales. Los agentes eran los mismos antes y después. Lo que marcó la diferencia entre una demo y una operación fue que hubiera un responsable.
+
+## Qué cambiaría yo primero
+
+Si tuviera que rediseñar mañana una función para operaciones ejecutadas por agentes, en este orden:
+
+**Nombrar la vía de excepción antes de automatizar nada.** La pregunta de diseño no es «qué sabe hacer el agente», sino «cuando no sabe, quién se entera y con qué rapidez». Los equipos que responden a esto primero despliegan más rápido, no más despacio, porque la confianza tiene una dirección.
+
+**Crear el puesto de operador de forma explícita.** Una descripción del puesto, criterios para evaluarlo, un plan de carrera. Si «la operación de agentes» es una tarea secundaria, se hará con calidad de tarea secundaria, y el desplome de la confianza viene detrás.
+
+**Rediseñar la vía junior en torno al bucle de corrección.** A propósito, por escrito, antes de que la primera decisión de no cubrir una baja la elimine en silencio.
+
+**Mantener la revisión de estructura en el calendario.** Lo que los agentes saben hacer cambia cada trimestre; un diseño de equipo acertado en enero puede estar equivocado en septiembre. Una revisión trimestral con una sola pregunta — «¿sigue siendo la estructura adecuada para el trabajo?» — cuesta una hora y detecta la deriva.
+
+<EssayDiagram scene="agentic-team-four-supports" locale="es" caption="Cuatro decisiones de diseño deliberadas, en el orden en que yo las tomaría, sostienen una función ejecutada por agentes." />
+
+El patrón común a las cuatro: los agentes cambian *qué es el trabajo*, y el diseño del equipo se deriva de qué es el trabajo. Las empresas que lo rediseñen deliberadamente capitalizarán las ganancias. Las que atornillen agentes al organigrama de ayer obtendrán el rendimiento de ayer con una factura de IA más alta.
+
+*Lectura relacionada: [Topologías de equipos de datos](/es/concepts/team-topologies), [Orquestación multiagente](/es/concepts/multi-agent-orchestration), [Patrones de producción para sistemas agénticos](/es/concepts/production-patterns-agentic-systems)*

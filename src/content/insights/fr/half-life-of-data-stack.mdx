@@ -1,0 +1,59 @@
+---
+title: "Une plateforme data vieillit plus vite qu'on ne le croit"
+slug: "half-life-of-data-stack"
+dek: "Les choix d'architecture d'aujourd'hui tiennent environ quatre ans, pas dix. Prévoyez-le au budget, ou payez le même travail plus tard, au triple du prix."
+cluster: "DATA ENGINEERING"
+tags: ["data-engineering"]
+publishedAt: "Décembre 2025"
+readingTime: 6
+---
+
+import EssayDiagram from '../../../components/visuals/EssayDiagram.astro';
+
+Quelque part dans votre direction financière, un tableur amortit votre plateforme data sur dix ans. Ce tableur est une fiction. Non pas parce que le fournisseur va disparaître, mais à cause des *hypothèses* sur lesquelles la plateforme est bâtie. Toute architecture encode des croyances sur l'état du monde : ce qui coûte cher, ce qui est bon marché, qui lit les données au bout de la chaîne. Ces croyances cessent d'être vraies bien avant que la comptabilité ait fini d'amortir l'ensemble.
+
+J'ai désormais construit ou reconstruit des plateformes data sur trois époques distinctes : centrée warehouse, centrée data lake, puis ce virage agentique que nous peinons encore à nommer. Mon chiffre de travail est quatre ans. C'est à peu près la durée pendant laquelle les hypothèses fondatrices d'une architecture survivent au contact du secteur. Tablez sur dix ans et vous passerez les années six à neuf à payer des intérêts sur des hypothèses que tout le monde sait mortes.
+
+<EssayDiagram scene="data-stack-four-year-eras" locale="fr" caption="Trois époques en quinze ans, chacune bâtie sur des croyances que la suivante a brisées." />
+
+## Pourquoi quatre ans
+
+Regardons l'histoire réelle.
+
+**2010 à 2015, l'ère Hadoop.** Le stockage coûtait cher : on déplaçait donc le calcul là où les données se trouvaient déjà, et on traitait tout la nuit par gros lots. Puis les warehouses cloud ont rendu le stockage bon marché et inversé ces trois hypothèses.
+
+**2016 à 2021, le modern data stack.** Le warehouse trônait au centre, on y chargeait les données brutes pour les transformer sur place, et ce qui lisait le résultat au bout de la chaîne, c'était un dashboard. Puis les open table formats — des façons de stocker les données que n'importe quel outil sait lire, pas seulement celui qui les a écrites — et les charges de machine learning ont ramené le centre de gravité hors du warehouse.
+
+**Aujourd'hui.** Les hypothèses en cours : un lakehouse en dessous, c'est-à-dire un seul réservoir de stockage que les dashboards comme le machine learning lisent directement ; le sens des données gouverné en un seul endroit ; et des humains comme consommateurs principaux. Ce jeu d'hypothèses est déjà mis sous tension par son successeur : des systèmes où les *agents* consomment plus de données que quiconque, et où « un LLM peut-il lire ceci sans risque ? » devient une exigence d'architecture et non une curiosité.
+
+Aucune de ces transitions n'a détruit la pile précédente du jour au lendemain, et c'est pourquoi la demi-vie est la bonne métaphore. C'est le terme qu'emploient les physiciens pour la durée au bout de laquelle la moitié d'une matière radioactive s'est désintégrée : rien n'explose, il en reste simplement de moins en moins. Les vieilles hypothèses se dégradent cas d'usage par cas d'usage, jusqu'au jour où les maintenir coûte plus cher que migrer.
+
+## Acheter ce qui dure, louer le reste
+
+L'horizon de quatre ans ne veut pas dire « n'investissez pas ». Il veut dire : investissez dans ce qui survit aux transitions, et louez ce qui n'y survit pas.
+
+Trois choses ont survécu à toutes les transitions que j'ai traversées.
+
+**Les formats ouverts.** Les données stockées en Parquet ou en Iceberg ont traversé les époques intactes. Celles enfermées dans un moteur propriétaire ont payé un droit de sortie à chaque fois.
+
+**Les définitions sémantiques.** Ce que veut dire « chiffre d'affaires » survit à tous les moteurs qui le calculent. Les définitions écrites sous forme de code portable ont suivi ; celles enfouies dans un outil de BI — le logiciel qui dessine les dashboards — sont mortes avec l'outil.
+
+**Les contrats et le lineage.** La discipline consistant à savoir qui produit quoi et pour qui se transfère intégralement, parce que c'est du savoir organisationnel déguisé en technique.
+
+Ce qui ne survit *pas* : le choix du moteur, les frameworks d'orchestration et tout ce qui garnit cette année le rayon « reverse ETL / activation / observabilité ». Choisissez-les pour leur valeur présente, gardez-les remplaçables, et n'éprouvez aucune loyauté.
+
+C'est aussi la façon honnête de regarder la vague agentique. Je ne peux pas vous dire quel framework d'agents l'emportera ; personne ne le peut, et ceux qui le prétendent en vendent un. Je peux vous dire que des données lisibles par un agent — définitions gouvernées, permissions explicites, lineage propre — auront de la valeur quel que soit le vainqueur. Construisez la couche durable ; ne vous attachez à aucun framework.
+
+<EssayDiagram scene="durable-layer-vs-rented-stack" locale="fr" caption="Les couches qui méritent d'être possédées se trouvent sous celles qu'il faut louer." />
+
+## L'implication budgétaire qui dérange
+
+Si la demi-vie est de quatre ans, une plateforme data n'est pas un projet d'investissement suivi d'une queue de maintenance. C'est un engagement d'ingénierie *continu* : environ 15 à 20 % de la capacité de la plateforme, en permanence, consacrés à l'évolution. Non pas à faire tourner l'existant, mais à retirer les hypothèses mortes avant qu'elles ne s'accumulent.
+
+Les organisations qui budgètent ainsi migrent par petits pas et remarquent à peine les transitions. Celles qui ne le budgètent pas font exactement le même travail. Elles le font simplement d'un seul coup, tous les cinq ou six ans, dans un programme dont l'intitulé contient le mot « transformation », pour trois fois le prix et avec un changement de direction au milieu.
+
+<EssayDiagram scene="evolution-budget-vs-big-bang" locale="fr" caption="Le travail se fait dans les deux cas. Seuls le prix et le drame sont optionnels." />
+
+La pile que vous construisez cette année est temporaire. Les définitions, les contrats et les formats en dessous n'ont pas à l'être. Dépensez en conséquence.
+
+*À lire aussi : [Formats de tables ouverts](/fr/concepts/open-table-formats), [Le Modern Data Stack](/fr/concepts/modern-data-stack), [Évolution de schéma et compatibilité ascendante](/fr/concepts/schema-evolution-backwards-compat)*

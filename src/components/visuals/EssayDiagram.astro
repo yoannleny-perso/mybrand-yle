@@ -1,257 +1,190 @@
 ---
 // Explanatory diagrams for long-form essays, one scene per argument beat.
 // Same motion grammar as CaseDiagram: draw-in strokes, flowing dashes, drift.
-// Each translated essay passes its own `locale`, so labels stay in the reader's language.
 //
-// SVG <text> does not wrap, and French and Spanish labels run ~20% longer than English.
-// Labels are therefore kept terse and pre-split into lines that fit their box in every
-// language — the caption and the essay body carry the nuance, not the diagram.
+// Scenes are data (src/data/essay-diagrams.ts), not hand-authored SVG. Five layouts
+// cover every essay, so labels are the only thing that varies per scene and per
+// language — which is what makes them testable. SVG <text> does not wrap, and prose
+// used as a label overflows the canvas, so LIMITS are enforced by a contract test.
+import { essayScenes, type Scene, type Tone } from '../../data/essay-diagrams';
+import type { Locale } from '../../data/localized-site';
+
 interface Props {
-  variant: 'demo-vs-production' | 'three-collapses' | 'what-survives';
-  locale?: 'en' | 'fr' | 'es';
+  scene: string;
+  locale?: Locale;
   caption?: string;
   class?: string;
 }
 
-const { variant, locale = 'en', caption, class: className = '' } = Astro.props;
+const { scene: sceneId, locale = 'en', caption, class: className = '' } = Astro.props;
 
-const dict = {
-  en: {
-    demoTitle: 'THE DEMO', demoSub: 'the system on its best day',
-    prodTitle: 'PRODUCTION', prodSub: 'used by people who do not know its limits',
-    input: 'REQUEST', agent: 'AGENT', works: 'IT WORKS',
-    demoFoot: 'clean input · a task chosen because it works',
-    outOk: 'HANDLED', outWrong: 'WRONG, CONFIDENTLY', outUnknown: 'NOBODY NOTICES',
-    prodQuestion: 'THE DEMO ASKS: CAN IT?   ·   PRODUCTION ASKS: AND WHEN IT CANNOT?',
-    hiddenBar: 'THE PART THE DEMO NEVER NEEDED',
-    hidden1: 'EVALUATION', hidden2: 'ACTION LOGS', hidden3: 'PERMISSIONS', hidden4: 'ROLLBACK',
-    hiddenFoot: '80% of the work · 0% of the demo',
+const set = essayScenes[sceneId];
+if (!set) throw new Error(`Unknown essay diagram scene: "${sceneId}"`);
+const scene: Scene = set[locale] ?? set.en;
 
-    visibleAxis: 'LOUDEST', quietAxis: 'QUIETEST',
-    trust: '01 · TRUST',
-    trustCause: 'one visible mistake, in front of the wrong people',
-    trustEffect: 'months of credibility, gone',
-    econ: '02 · MONEY',
-    econCause: '20 pilot users become 2,000 real ones',
-    econEffect: 'the bill arrives with a comma in it',
-    owner: '03 · OWNERSHIP',
-    ownerCause: 'nobody is on call, nobody reviews it',
-    ownerEffect: 'it decays until someone switches it off',
+const STROKE: Record<Tone, string> = {
+  signal: 'var(--signal-intelligence)',
+  change: 'var(--signal-change)',
+  outcome: 'var(--signal-outcome)',
+  muted: 'var(--ink-300)',
+};
+const LABEL: Record<Tone, string> = {
+  signal: 'dg-label dg-label--signal',
+  change: 'dg-label dg-label--change',
+  outcome: 'dg-label dg-label--outcome',
+  muted: 'dg-label',
+};
 
-    agentCore: 'AN AGENT THAT SURVIVES', restsOn: 'rests on four things — none is the model',
-    pillar1: 'FIXED LIMITS', pillar1a: 'the model picks from', pillar1b: 'a list it cannot change',
-    pillar2: 'TESTED EVERY CHANGE', pillar2a: 'known-good test tasks', pillar2b: 'run like software tests',
-    pillar3: 'CORRECTION LOOP', pillar3a: 'a human overrules it —', pillar3b: 'that becomes a new test',
-    pillar4: 'AN OWNER', pillar4a: 'a named person and', pillar4b: 'a monthly cost line',
-  },
-  fr: {
-    demoTitle: 'LA DÉMO', demoSub: 'le système dans son meilleur jour',
-    prodTitle: 'LA PRODUCTION', prodSub: 'des gens qui ignorent ses limites',
-    input: 'DEMANDE', agent: 'AGENT', works: 'ÇA MARCHE',
-    demoFoot: 'entrée propre · une tâche choisie parce qu’elle marche',
-    outOk: 'TRAITÉ', outWrong: 'FAUX, AVEC APLOMB', outUnknown: 'PERSONNE NE VOIT',
-    prodQuestion: 'LA DÉMO DEMANDE : SAIT-IL ?   ·   LA PRODUCTION : ET QUAND IL ÉCHOUE ?',
-    hiddenBar: 'CE DONT LA DÉMO N’A JAMAIS EU BESOIN',
-    hidden1: 'ÉVALUATION', hidden2: 'JOURNAL D’ACTIONS', hidden3: 'PERMISSIONS', hidden4: 'RETOUR ARRIÈRE',
-    hiddenFoot: '80 % du travail · 0 % de la démo',
-
-    visibleAxis: 'BRUYANT', quietAxis: 'SILENCIEUX',
-    trust: '01 · LA CONFIANCE',
-    trustCause: 'une erreur visible, devant les mauvaises personnes',
-    trustEffect: 'des mois de crédibilité effacés',
-    econ: '02 · L’ARGENT',
-    econCause: '20 utilisateurs pilotes en deviennent 2 000',
-    econEffect: 'la facture arrive avec une virgule',
-    owner: '03 · LA PROPRIÉTÉ',
-    ownerCause: 'personne n’est d’astreinte, personne ne le relit',
-    ownerEffect: 'il se dégrade jusqu’à ce qu’on l’éteigne',
-
-    agentCore: 'UN AGENT QUI SURVIT', restsOn: 'repose sur quatre choses, pas le modèle',
-    pillar1: 'DES LIMITES FIXES', pillar1a: 'le modèle choisit', pillar1b: 'dans une liste fixée',
-    pillar2: 'TESTÉ À CHAQUE FOIS', pillar2a: 'tâches réelles,', pillar2b: 'réponses connues',
-    pillar3: 'BOUCLE DE CORRECTION', pillar3a: 'un humain corrige —', pillar3b: 'cela devient un test',
-    pillar4: 'UN RESPONSABLE', pillar4a: 'une personne nommée', pillar4b: 'et un coût mensuel',
-  },
-  es: {
-    demoTitle: 'LA DEMO', demoSub: 'el sistema en su mejor día',
-    prodTitle: 'LA PRODUCCIÓN', prodSub: 'usada por gente que desconoce sus límites',
-    input: 'PETICIÓN', agent: 'AGENTE', works: 'FUNCIONA',
-    demoFoot: 'entrada limpia · una tarea elegida porque funciona',
-    outOk: 'RESUELTO', outWrong: 'MAL, CON APLOMB', outUnknown: 'NADIE LO VE',
-    prodQuestion: 'LA DEMO PREGUNTA: ¿SABE?   ·   PRODUCCIÓN: ¿Y CUANDO FALLA?',
-    hiddenBar: 'LO QUE LA DEMO NUNCA NECESITÓ',
-    hidden1: 'EVALUACIÓN', hidden2: 'REGISTRO', hidden3: 'PERMISOS', hidden4: 'REVERSIÓN',
-    hiddenFoot: '80 % del trabajo · 0 % de la demo',
-
-    visibleAxis: 'RUIDOSO', quietAxis: 'SILENCIOSO',
-    trust: '01 · LA CONFIANZA',
-    trustCause: 'un error visible, ante las personas equivocadas',
-    trustEffect: 'meses de credibilidad, borrados',
-    econ: '02 · EL DINERO',
-    econCause: '20 usuarios piloto se convierten en 2.000',
-    econEffect: 'la factura llega con una coma',
-    owner: '03 · LA PROPIEDAD',
-    ownerCause: 'nadie está de guardia, nadie lo revisa',
-    ownerEffect: 'se degrada hasta que alguien lo apaga',
-
-    agentCore: 'UN AGENTE QUE SOBREVIVE', restsOn: 'se apoya en cuatro cosas, no en el modelo',
-    pillar1: 'LÍMITES FIJOS', pillar1a: 'el modelo elige de', pillar1b: 'una lista ya fijada',
-    pillar2: 'PROBADO SIEMPRE', pillar2a: 'tareas reales,', pillar2b: 'respuestas conocidas',
-    pillar3: 'BUCLE DE CORRECCIÓN', pillar3a: 'un humano corrige —', pillar3b: 'eso se vuelve prueba',
-    pillar4: 'UN RESPONSABLE', pillar4a: 'una persona con nombre', pillar4b: 'y un coste mensual',
-  },
-} as const;
-
-const L = dict[locale] ?? dict.en;
+// Shared geometry so every scene sits on the same grid.
+const W = 800;
+const bandTop = (i: number) => 30 + i * 98;
+const supportX = (i: number) => 12 + i * 194;
+const supportMid = (i: number) => supportX(i) + 94;
 ---
 
-<figure class={`essay-diagram diagram-draw scroll-reveal ${className}`} data-variant={variant}>
+<figure class={`essay-diagram diagram-draw scroll-reveal ${className}`} data-variant={scene.layout} data-scene={sceneId}>
   <div class="essay-diagram__viewport" aria-hidden="true">
   <svg viewBox="0 0 800 340" fill="none" preserveAspectRatio="xMidYMid meet">
 
-    {variant === 'demo-vs-production' && (
+    {scene.layout === 'contrast' && (
       <g>
-        <!-- Left: the demo, one clean path -->
-        <text x="40" y="28" class="dg-label dg-label--ink">{L.demoTitle}</text>
-        <text x="40" y="46" class="dg-label">{L.demoSub}</text>
+        <text x="40" y="28" class="dg-label dg-label--ink">{scene.left.title}</text>
+        <text x="40" y="46" class="dg-label">{scene.left.sub}</text>
 
-        <rect x="40" y="68" width="84" height="32" rx="10" stroke="var(--ink-500)" stroke-width="1" pathLength="1" data-draw style="--draw-index: 0" />
-        <text x="82" y="88" text-anchor="middle" class="dg-label">{L.input}</text>
+        <rect x="40" y="68" width="100" height="32" rx="10" stroke="var(--ink-500)" stroke-width="1" pathLength="1" data-draw style="--draw-index: 0" />
+        <text x="90" y="88" text-anchor="middle" class="dg-label">{scene.left.steps[0]}</text>
+        <path d="M146 84 H164" stroke="var(--ink-300)" stroke-width="1.25" class="flow-line" />
+        <rect x="170" y="68" width="100" height="32" rx="10" stroke="var(--signal-intelligence)" stroke-width="1.25" pathLength="1" data-draw style="--draw-index: 1" />
+        <text x="220" y="88" text-anchor="middle" class="dg-label dg-label--signal">{scene.left.steps[1]}</text>
+        <path d="M276 84 H292" stroke="var(--ink-300)" stroke-width="1.25" class="flow-line" />
+        <circle cx="306" cy="84" r="12" stroke="var(--signal-outcome)" stroke-width="1.5" pathLength="1" data-draw style="--draw-index: 2" />
+        <path d="M300 84 L304 89 L313 79" stroke="var(--signal-outcome)" stroke-width="1.5" pathLength="1" data-draw style="--draw-index: 3" />
+        <text x="326" y="88" class="dg-label dg-label--sm">{scene.left.success}</text>
+        <text x="40" y="128" class="dg-label">{scene.left.foot}</text>
 
-        <path d="M130 84 H160" stroke="var(--ink-300)" stroke-width="1.25" class="flow-line" />
-
-        <rect x="166" y="68" width="84" height="32" rx="10" stroke="var(--signal)" stroke-width="1.25" pathLength="1" data-draw style="--draw-index: 1" />
-        <text x="208" y="88" text-anchor="middle" class="dg-label dg-label--signal">{L.agent}</text>
-
-        <path d="M256 84 H286" stroke="var(--ink-300)" stroke-width="1.25" class="flow-line" />
-
-        <circle cx="304" cy="84" r="12" stroke="var(--signal-outcome)" stroke-width="1.5" pathLength="1" data-draw style="--draw-index: 2" />
-        <path d="M298 84 L302 89 L311 79" stroke="var(--signal-outcome)" stroke-width="1.5" pathLength="1" data-draw style="--draw-index: 3" />
-        <text x="322" y="88" class="dg-label">{L.works}</text>
-
-        <text x="40" y="128" class="dg-label">{L.demoFoot}</text>
-
-        <!-- Divider -->
         <path d="M406 18 V150" stroke="var(--ink-100)" stroke-width="1" stroke-dasharray="4 6" />
 
-        <!-- Right: the same request fans out -->
-        <text x="430" y="28" class="dg-label dg-label--ink">{L.prodTitle}</text>
-        <text x="430" y="46" class="dg-label">{L.prodSub}</text>
+        <text x="430" y="28" class="dg-label dg-label--ink">{scene.right.title}</text>
+        <text x="430" y="46" class="dg-label">{scene.right.sub}</text>
+        <rect x="430" y="68" width="100" height="32" rx="10" stroke="var(--ink-500)" stroke-width="1" pathLength="1" data-draw style="--draw-index: 1" />
+        <text x="480" y="88" text-anchor="middle" class="dg-label">{scene.right.input}</text>
 
-        <rect x="430" y="68" width="84" height="32" rx="10" stroke="var(--ink-500)" stroke-width="1" pathLength="1" data-draw style="--draw-index: 1" />
-        <text x="472" y="88" text-anchor="middle" class="dg-label">{L.input}</text>
-
-        <path d="M520 80 C548 72 562 68 578 65" stroke="var(--ink-300)" stroke-width="1.25" class="flow-line" />
-        <path d="M520 84 H576" stroke="var(--signal-change)" stroke-width="1.25" class="flow-line" />
-        <path d="M520 88 C548 96 562 100 578 103" stroke="var(--ink-300)" stroke-width="1.25" class="flow-line" />
+        <path d="M536 80 C556 74 566 69 578 65" stroke="var(--ink-300)" stroke-width="1.25" class="flow-line" />
+        <path d="M536 84 H576" stroke="var(--signal-change)" stroke-width="1.25" class="flow-line" />
+        <path d="M536 88 C556 94 566 99 578 103" stroke="var(--ink-300)" stroke-width="1.25" class="flow-line" />
 
         <circle cx="586" cy="64" r="5" stroke="var(--signal-outcome)" stroke-width="1.25" pathLength="1" data-draw style="--draw-index: 2" />
-        <text x="600" y="68" class="dg-label">{L.outOk}</text>
-
+        <text x="600" y="68" class="dg-label">{scene.right.outcomes[0]}</text>
         <path d="M581 79 L591 89 M591 79 L581 89" stroke="var(--signal-change)" stroke-width="1.75" pathLength="1" data-draw style="--draw-index: 3" />
-        <text x="600" y="88" class="dg-label dg-label--change">{L.outWrong}</text>
-
+        <text x="600" y="88" class="dg-label dg-label--change">{scene.right.outcomes[1]}</text>
         <circle cx="586" cy="104" r="5" stroke="var(--ink-300)" stroke-width="1.25" stroke-dasharray="2 3" />
-        <text x="600" y="108" class="dg-label">{L.outUnknown}</text>
+        <text x="600" y="108" class="dg-label">{scene.right.outcomes[2]}</text>
 
-        <!-- The reframing question -->
-        <text x="400" y="172" text-anchor="middle" class="dg-label dg-label--ink">{L.prodQuestion}</text>
+        <text x="400" y="172" text-anchor="middle" class="dg-label dg-label--ink">{scene.question}</text>
 
-        <!-- The invisible 80% -->
-        <rect x="40" y="204" width="720" height="80" rx="16" stroke="var(--signal)" stroke-width="1.25" stroke-dasharray="5 6" />
-        <text x="400" y="232" text-anchor="middle" class="dg-label dg-label--signal">{L.hiddenBar}</text>
-        <text x="130" y="258" text-anchor="middle" class="dg-label">{L.hidden1}</text>
-        <text x="310" y="258" text-anchor="middle" class="dg-label">{L.hidden2}</text>
-        <text x="490" y="258" text-anchor="middle" class="dg-label">{L.hidden3}</text>
-        <text x="668" y="258" text-anchor="middle" class="dg-label">{L.hidden4}</text>
-        <text x="400" y="310" text-anchor="middle" class="dg-label dg-label--ink">{L.hiddenFoot}</text>
+        {scene.band && (
+          <g>
+            <rect x="40" y="204" width="720" height="80" rx="16" stroke="var(--signal-intelligence)" stroke-width="1.25" stroke-dasharray="5 6" />
+            <text x="400" y="232" text-anchor="middle" class="dg-label dg-label--signal">{scene.band.title}</text>
+            {scene.band.items.map((item, i) => (
+              <text x={130 + i * 180} y="258" text-anchor="middle" class="dg-label">{item}</text>
+            ))}
+            <text x="400" y="310" text-anchor="middle" class="dg-label dg-label--ink">{scene.band.foot}</text>
+          </g>
+        )}
       </g>
     )}
 
-    {variant === 'three-collapses' && (
+    {scene.layout === 'bands' && (
       <g>
-        <!-- Visibility axis -->
-        <text x="30" y="30" class="dg-label">{L.visibleAxis}</text>
-        <path d="M36 42 V292" stroke="var(--ink-100)" stroke-width="1" stroke-dasharray="3 6" />
-        <text x="30" y="312" class="dg-label">{L.quietAxis}</text>
-
-        <!-- 01 · Trust — loudest, solid coral -->
-        <g class="drift">
-          <rect x="90" y="30" width="670" height="82" rx="16" stroke="var(--signal-change)" stroke-width="1.5" pathLength="1" data-draw style="--draw-index: 0" />
-        </g>
-        <text x="118" y="58" class="dg-label dg-label--change">{L.trust}</text>
-        <text x="118" y="80" class="dg-label">{L.trustCause}</text>
-        <text x="118" y="100" class="dg-label dg-label--ink">→ {L.trustEffect}</text>
-
-        <!-- 02 · Money — mid, green -->
-        <g class="drift-late">
-          <rect x="90" y="128" width="670" height="82" rx="16" stroke="var(--signal-outcome)" stroke-width="1.25" pathLength="1" data-draw style="--draw-index: 1" />
-        </g>
-        <text x="118" y="156" class="dg-label dg-label--outcome">{L.econ}</text>
-        <text x="118" y="178" class="dg-label">{L.econCause}</text>
-        <text x="118" y="198" class="dg-label dg-label--ink">→ {L.econEffect}</text>
-
-        <!-- 03 · Ownership — quietest, dashed grey -->
-        <rect x="90" y="226" width="670" height="82" rx="16" stroke="var(--ink-300)" stroke-width="1" stroke-dasharray="5 6" pathLength="1" data-draw style="--draw-index: 2" />
-        <text x="118" y="254" class="dg-label">{L.owner}</text>
-        <text x="118" y="276" class="dg-label">{L.ownerCause}</text>
-        <text x="118" y="296" class="dg-label dg-label--ink">→ {L.ownerEffect}</text>
+        <text x="30" y="22" class="dg-label">{scene.axisTop}</text>
+        <path d="M36 34 V300" stroke="var(--ink-100)" stroke-width="1" stroke-dasharray="3 6" />
+        <text x="30" y="320" class="dg-label">{scene.axisBottom}</text>
+        {scene.bands.map((band, i) => (
+          <g>
+            <rect
+              x="90" y={bandTop(i)} width="670" height="82" rx="16"
+              stroke={STROKE[band.tone]}
+              stroke-width={band.tone === 'muted' ? 1 : 1.4}
+              stroke-dasharray={band.tone === 'muted' ? '5 6' : undefined}
+              pathLength="1" data-draw style={`--draw-index: ${i}`}
+            />
+            <text x="118" y={bandTop(i) + 28} class={LABEL[band.tone]}>{band.label}</text>
+            <text x="118" y={bandTop(i) + 50} class="dg-label">{band.cause}</text>
+            <text x="118" y={bandTop(i) + 70} class="dg-label dg-label--ink">→ {band.effect}</text>
+          </g>
+        ))}
       </g>
     )}
 
-    {variant === 'what-survives' && (
+    {scene.layout === 'supports' && (
       <g>
-        <!-- The agent, held up rather than standing alone -->
         <g class="drift">
-          <rect x="228" y="20" width="344" height="54" rx="16" stroke="var(--signal)" stroke-width="1.5" pathLength="1" data-draw style="--draw-index: 0" />
-          <text x="400" y="44" text-anchor="middle" class="dg-label dg-label--signal">{L.agentCore}</text>
-          <text x="400" y="62" text-anchor="middle" class="dg-label">{L.restsOn}</text>
+          <rect x="208" y="20" width="384" height="54" rx="16" stroke="var(--signal-intelligence)" stroke-width="1.5" pathLength="1" data-draw style="--draw-index: 0" />
+          <text x="400" y="44" text-anchor="middle" class="dg-label dg-label--signal">{scene.crown.title}</text>
+          <text x="400" y="62" text-anchor="middle" class="dg-label">{scene.crown.sub}</text>
         </g>
+        {scene.supports.map((support, i) => (
+          <g>
+            <path d={`M${300 + i * 67} 74 V108`} stroke="var(--ink-300)" stroke-width="1" class="flow-line" />
+            <rect x={supportX(i)} y="108" width="188" height="128" rx="14" stroke={STROKE[support.tone]} stroke-width="1.25" pathLength="1" data-draw style={`--draw-index: ${i + 1}`} />
+            <text x={supportMid(i)} y="140" text-anchor="middle" class={LABEL[support.tone]}>{support.title}</text>
+            <text x={supportMid(i)} y="172" text-anchor="middle" class="dg-label dg-label--sm">{support.a}</text>
+            <text x={supportMid(i)} y="190" text-anchor="middle" class="dg-label dg-label--sm">{support.b}</text>
+            <path d={`M${supportMid(i)} 236 V268`} stroke="var(--ink-300)" stroke-width="1" class="flow-line" />
+          </g>
+        ))}
+        <path d="M12 268 H788" stroke="var(--ink-900)" stroke-width="1.5" pathLength="1" data-draw style="--draw-index: 5" />
+      </g>
+    )}
 
-        <!-- Load paths down onto the four supports -->
-        <path d="M300 74 V108" stroke="var(--ink-300)" stroke-width="1" class="flow-line" />
-        <path d="M366 74 V108" stroke="var(--ink-300)" stroke-width="1" class="flow-line" />
-        <path d="M434 74 V108" stroke="var(--ink-300)" stroke-width="1" class="flow-line" />
-        <path d="M500 74 V108" stroke="var(--ink-300)" stroke-width="1" class="flow-line" />
+    {scene.layout === 'chain' && (
+      <g>
+        {scene.steps.map((step, i) => {
+          const count = scene.steps.length;
+          const inner = W - 60;            // 30px margin each side
+          const spacing = 12;              // breathing room between boxes
+          const boxW = (inner - spacing * (count - 1)) / count;
+          const x = 30 + i * (boxW + spacing);
+          return (
+            <g>
+              <rect x={x} y="108" width={boxW} height="72" rx="14" stroke={STROKE[step.tone]} stroke-width="1.3" pathLength="1" data-draw style={`--draw-index: ${i}`} />
+              <text x={x + boxW / 2} y="140" text-anchor="middle" class={LABEL[step.tone]}>{step.label}</text>
+              <text x={x + boxW / 2} y="162" text-anchor="middle" class="dg-label dg-label--sm">{step.sub}</text>
+              {i < count - 1 && <path d={`M${x + boxW + 2} 144 H${x + boxW + spacing - 2}`} stroke="var(--ink-300)" stroke-width="1.25" class="flow-line" />}
+            </g>
+          );
+        })}
+        <text x="400" y="238" text-anchor="middle" class="dg-label dg-label--ink">{scene.note}</text>
+      </g>
+    )}
 
-        <!-- Four supports -->
-        <rect x="20" y="108" width="184" height="128" rx="14" stroke="var(--signal)" stroke-width="1.25" pathLength="1" data-draw style="--draw-index: 1" />
-        <text x="112" y="140" text-anchor="middle" class="dg-label dg-label--signal">{L.pillar1}</text>
-        <text x="112" y="172" text-anchor="middle" class="dg-label">{L.pillar1a}</text>
-        <text x="112" y="190" text-anchor="middle" class="dg-label">{L.pillar1b}</text>
-
-        <rect x="212" y="108" width="184" height="128" rx="14" stroke="var(--signal)" stroke-width="1.25" pathLength="1" data-draw style="--draw-index: 2" />
-        <text x="304" y="140" text-anchor="middle" class="dg-label dg-label--signal">{L.pillar2}</text>
-        <text x="304" y="172" text-anchor="middle" class="dg-label">{L.pillar2a}</text>
-        <text x="304" y="190" text-anchor="middle" class="dg-label">{L.pillar2b}</text>
-
-        <rect x="404" y="108" width="184" height="128" rx="14" stroke="var(--signal-change)" stroke-width="1.25" pathLength="1" data-draw style="--draw-index: 3" />
-        <text x="496" y="140" text-anchor="middle" class="dg-label dg-label--change">{L.pillar3}</text>
-        <text x="496" y="172" text-anchor="middle" class="dg-label">{L.pillar3a}</text>
-        <text x="496" y="190" text-anchor="middle" class="dg-label">{L.pillar3b}</text>
-
-        <rect x="596" y="108" width="184" height="128" rx="14" stroke="var(--signal-outcome)" stroke-width="1.25" pathLength="1" data-draw style="--draw-index: 4" />
-        <text x="688" y="140" text-anchor="middle" class="dg-label dg-label--outcome">{L.pillar4}</text>
-        <text x="688" y="172" text-anchor="middle" class="dg-label">{L.pillar4a}</text>
-        <text x="688" y="190" text-anchor="middle" class="dg-label">{L.pillar4b}</text>
-
-        <!-- Ground line: the operating system under it all -->
-        <path d="M20 268 H780" stroke="var(--ink-900)" stroke-width="1.5" pathLength="1" data-draw style="--draw-index: 5" />
-        <path d="M112 236 V268 M304 236 V268 M496 236 V268 M688 236 V268" stroke="var(--ink-300)" stroke-width="1" class="flow-line" />
+    {scene.layout === 'layers' && (
+      <g>
+        {scene.layers.map((layer, i) => (
+          <g class={i % 2 === 0 ? 'drift' : 'drift-late'}>
+            <rect x="150" y={30 + i * 62} width="500" height="50" rx="14" stroke={STROKE[layer.tone]} stroke-width="1.3" pathLength="1" data-draw style={`--draw-index: ${i}`} />
+            <text x="400" y={30 + i * 62 + 22} text-anchor="middle" class={LABEL[layer.tone]}>{layer.label}</text>
+            <text x="400" y={30 + i * 62 + 40} text-anchor="middle" class="dg-label">{layer.sub}</text>
+          </g>
+        ))}
+        {scene.consumers.map((consumer, i) => (
+          <g>
+            <path d={`M${200 + i * 200} ${30 + scene.layers.length * 62} V${44 + scene.layers.length * 62}`} stroke="var(--ink-300)" stroke-width="1" class="flow-line" />
+            <text x={200 + i * 200} y={62 + scene.layers.length * 62} text-anchor="middle" class="dg-label">{consumer}</text>
+          </g>
+        ))}
+        <text x="400" y={96 + scene.layers.length * 62} text-anchor="middle" class="dg-label dg-label--ink">{scene.note}</text>
       </g>
     )}
   </svg>
   </div>
 
-  {caption && (
-    <figcaption>{caption}</figcaption>
-  )}
+  {caption && <figcaption>{caption}</figcaption>}
 </figure>
 
 <style>
   .essay-diagram {
-    --diagram-signal: var(--signal-intelligence);
-    --signal: var(--diagram-signal);
     width: 100%;
     margin-block: clamp(2rem, 5vw, 3.5rem);
     margin-inline: 0;
@@ -259,10 +192,6 @@ const L = dict[locale] ?? dict.en;
     border-block: 1px solid var(--ink-100);
     background: var(--paper-0);
   }
-  .essay-diagram[data-variant='three-collapses'] { --diagram-signal: var(--signal-change); }
-  /* 'what-survives' keeps the intelligence signal so its supports stay semantically
-     distinct: purple for the AI constraints, coral for the human loop, green for the
-     ownership outcome. Repointing --signal here would flatten all three to one colour. */
   .essay-diagram__viewport { width: 100%; overflow-x: auto; }
   svg { display: block; width: 100%; min-width: 35rem; height: auto; }
   figcaption {
@@ -281,7 +210,8 @@ const L = dict[locale] ?? dict.en;
     letter-spacing: 0.08em;
     fill: var(--ink-500);
   }
-  .dg-label--signal { fill: var(--signal); }
+  .dg-label--sm { font-size: 10px; letter-spacing: 0.05em; }
+  .dg-label--signal { fill: var(--signal-intelligence); }
   .dg-label--change { fill: var(--signal-change); }
   .dg-label--outcome { fill: var(--signal-outcome); }
   .dg-label--ink { fill: var(--ink-900); font-weight: 600; }

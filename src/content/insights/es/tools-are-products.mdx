@@ -1,0 +1,59 @@
+---
+title: "Una llamada a una herramienta no es una funcionalidad. Las herramientas son productos."
+slug: "tools-are-products"
+dek: "Tratar las herramientas como productos es la diferencia entre una demo ingeniosa y un sistema que la empresa mantiene bajo control."
+cluster: "AGENTIC AI"
+tags: ["agentic-ai"]
+publishedAt: "Diciembre 2025"
+readingTime: 6
+---
+
+import EssayDiagram from '../../../components/visuals/EssayDiagram.astro';
+
+En un agente de IA, una *herramienta* es una acción concreta que el sistema tiene permitido ejecutar: consultar un pedido, emitir un reembolso, reservar una sala. El modelo decide qué debe ocurrir; la herramienta es lo que hace que ocurra de verdad.
+
+La forma más rápida de predecir si un sistema así aguantará el uso real es escuchar cómo habla el equipo de esas herramientas. Si las herramientas son «las funciones que conectamos para que el agente pueda hacer cosas», es una demo, sea cual sea su estado oficial. Si las herramientas tienen responsables, contratos, versiones y usuarios — si las herramientas son *productos* — el sistema tiene una oportunidad.
+
+Parece una discusión sobre palabras. Es la idea de arquitectura más útil que me llevo de estos dos últimos años construyendo estos sistemas.
+
+<EssayDiagram scene="tool-as-feature-vs-product" locale="es" caption="Una funcionalidad solo tiene que funcionar. Un producto tiene que sostener a quien depende de él." />
+
+## La herramienta es donde se encuentran dos mundos
+
+Un agente de IA es una máquina que razona en probabilidades acoplada a una maquinaria que no razona en absoluto. El modelo produce respuestas probables, no seguras. Los sistemas que toca — tu plataforma de facturación, tu base de clientes — hacen exactamente lo que se les pide, y las consecuencias son reales. La capa de herramientas es donde se encuentran esos dos mundos: el único punto en el que una intención difusa se convierte en una acción concreta.
+
+Todo lo que hace que un agente sea seguro y útil en producción vive en esa frontera. Comprobar que la petición está bien formada. Los permisos. Un tope a la frecuencia con la que puede actuar. Un registro de lo que hizo. Y una definición clara de qué significa fallar.
+
+Cuando tratas una herramienta como una funcionalidad, escribes la función y pasas a otra cosa. Cuando la tratas como un producto, haces preguntas de producto — y todas resultan ser estructurales. ¿Quiénes son sus usuarios: qué agentes, en qué situaciones? ¿Qué garantiza y qué se niega explícitamente a garantizar? ¿Qué pasa cuando funciona a medias? ¿Cómo se describe ante un modelo: esa descripción es honesta sobre sus límites o exagera lo que puede hacer, como un manual mal escrito? ¿Y a quién le suena el teléfono cuando se rompe?
+
+## Los mensajes de error son instrucciones
+
+Este es el detalle que cambió mi forma de construir. El mensaje de error de una herramienta no es un diagnóstico para un ingeniero. Es una instrucción que orienta el siguiente movimiento del modelo, y a menudo lo único de lo que dispone.
+
+«Error 500» no le enseña nada al modelo y lo empuja a reintentar a ciegas: la misma llamada fallida, una y otra vez, y pagando cada intento.
+
+«Reembolso rechazado: el importe supera tu límite de 500 $; por encima de esa cifra hay que usar la herramienta escalate_refund» le enseña en una sola frase el límite y la vía de salida.
+
+Diseñar bien los errores de una herramienta es la mejora de capacidad más barata que existe en los sistemas agénticos. He visto que una semana dedicada a reescribir mensajes de error rinde más que un cambio de modelo. Eso significa en concreto «las herramientas son productos»: alguien se sentó a diseñar la experiencia de fallo para el usuario real de la herramienta — un modelo de lenguaje.
+
+<EssayDiagram scene="tool-error-as-next-instruction" locale="es" caption="El modelo solo tiene el texto del error para decidir qué hacer después." />
+
+## El versionado, o la caída que programaste
+
+Las herramientas se desvían. El sistema de debajo cambia, alguien restringe un parámetro, una descripción se «mejora». En el mundo de las funcionalidades, editas la función y vuelves a desplegar. En producción, eso cambia en silencio el comportamiento de todos los agentes que usan la herramienta. Y solo te enteras por un incidente que se presenta, y esto exaspera, como «el modelo ha empeorado».
+
+La disciplina de producto lo resuelve por la vía aburrida. Cada herramienta tiene un contrato con un número de versión. Los cambios se escriben. Una versión antigua recibe un plazo de aviso antes de desaparecer. Y antes de publicar nada, una tanda de pruebas hace pasar cada herramienta por el agente para comprobar que lo que funcionaba sigue funcionando.
+
+El [sistema de seguimiento de competencias](/es/work/multi-agent-skill-tracker) que dirigí tenía una regla que ahora aplico en todas partes: un cambio de herramienta sin una tanda de pruebas es una caída que programaste pero no pusiste en el calendario.
+
+## El efecto cartera
+
+El beneficio acumulado llega en cuanto las herramientas son productos con contratos claros: pasan a ser reutilizables entre agentes. La herramienta de reembolso construida para el agente de soporte puede ser llamada sin riesgo por el agente de cierre financiero, porque sus límites y su significado son explícitos en lugar de sobreentendidos en el único prompt en el que nació.
+
+Los equipos que llegan aquí dejan de construir agentes desde cero y empiezan a componerlos a partir de un catálogo de herramientas bajo gobernanza. Ese es el punto en el que el desarrollo agéntico deja de ser una serie de pilotos y se convierte en una capacidad que la empresa posee.
+
+<EssayDiagram scene="governed-tool-catalog" locale="es" caption="El contrato se escribe una vez y lo hereda cada agente que venga después." />
+
+Los modelos baratos hicieron abundante el razonamiento. El activo escaso y duradero es un catálogo de herramientas con un responsable claro, bien descritas y bien protegidas. Constrúyelo como si fuera el producto — porque lo es.
+
+*Lectura relacionada: [Uso de herramientas y function calling](/es/concepts/tool-use-function-calling), [MCP: Model Context Protocol](/es/concepts/mcp-model-context-protocol), [Frameworks de evaluación de agentes](/es/concepts/agent-evaluation-frameworks)*

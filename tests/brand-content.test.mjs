@@ -586,10 +586,10 @@ test('keeps every essay reachable in every locale', () => {
 test('localizes essay diagrams rather than hardcoding one language', () => {
   const diagram = read('src/components/visuals/EssayDiagram.astro');
 
-  for (const locale of ['en', 'fr', 'es']) {
-    assert.match(diagram, new RegExp(`^\\s{2}${locale}: \\{`, 'm'), `${locale} label dictionary`);
-  }
-  assert.ok(diagram.includes('const L = dict[locale] ?? dict.en'), 'labels resolve per locale');
+  // Scenes are data, so the component resolves labels per locale rather than
+  // embedding a dictionary of its own.
+  assert.ok(diagram.includes('set[locale] ?? set.en'), 'labels resolve per locale, with an English fallback');
+  assert.ok(diagram.includes("from '../../data/essay-diagrams'"), 'scenes come from the shared data file');
   // Same motion grammar as CaseDiagram, so the global reduced-motion and no-JS
   // fallbacks already cover these diagrams too.
   assert.ok(diagram.includes('diagram-draw'), 'draw-in animation hook');
@@ -597,9 +597,30 @@ test('localizes essay diagrams rather than hardcoding one language', () => {
   assert.ok(diagram.includes('figcaption'), 'the caption carries the meaning instead');
 
   for (const locale of ['en', 'fr', 'es']) {
-    const essay = read(`src/content/insights/${locale}/why-most-agent-demos-collapse-in-production.mdx`);
-    assert.ok(essay.includes(`locale="${locale}"`), `${locale} essay passes its own locale to diagrams`);
-    assert.equal((essay.match(/<EssayDiagram/g) || []).length, 3, `${locale} essay keeps all three diagrams`);
+    for (const file of walk(`src/content/insights/${locale}`).filter((path) => path.endsWith('.mdx'))) {
+      const essay = read(file);
+      const scenes = [...essay.matchAll(/<EssayDiagram\s+scene="([^"]+)"\s+locale="([^"]+)"/g)];
+      assert.equal(scenes.length, 3, `${file} must carry three diagrams`);
+      for (const [, , sceneLocale] of scenes) {
+        assert.equal(sceneLocale, locale, `${file} must pass its own locale to every diagram`);
+      }
+    }
+  }
+});
+
+test('keeps every essay diagram scene defined in all three locales', () => {
+  const data = read('src/data/essay-diagrams.ts');
+
+  // Every scene referenced by an essay must exist, or the component throws at build.
+  const referenced = new Set();
+  for (const locale of ['en', 'fr', 'es']) {
+    for (const file of walk(`src/content/insights/${locale}`).filter((path) => path.endsWith('.mdx'))) {
+      for (const [, id] of read(file).matchAll(/<EssayDiagram\s+scene="([^"]+)"/g)) referenced.add(id);
+    }
+  }
+  assert.ok(referenced.size > 0, 'essays must reference scenes');
+  for (const id of referenced) {
+    assert.match(data, new RegExp(`'${id}': \\{`), `scene "${id}" must be defined`);
   }
 });
 

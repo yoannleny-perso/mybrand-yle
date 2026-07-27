@@ -1,0 +1,59 @@
+---
+title: "Una plataforma de datos envejece más rápido de lo que crees"
+slug: "half-life-of-data-stack"
+dek: "Las decisiones de arquitectura de hoy aguantan unos cuatro años, no diez. Presupuéstalo, o paga el mismo trabajo más tarde al triple de coste."
+cluster: "DATA ENGINEERING"
+tags: ["data-engineering"]
+publishedAt: "Diciembre 2025"
+readingTime: 6
+---
+
+import EssayDiagram from '../../../components/visuals/EssayDiagram.astro';
+
+En algún lugar de tu departamento financiero hay una hoja de cálculo que amortiza la plataforma de datos a diez años. Esa hoja es ficción. No porque el proveedor vaya a desaparecer, sino por los *supuestos* sobre los que está construida la plataforma. Toda arquitectura codifica una serie de creencias sobre cómo funciona el mundo: qué resulta caro, qué resulta barato, quién lee los datos al final de la cadena. Esas creencias dejan de ser ciertas mucho antes de que contabilidad termine de amortizar el conjunto.
+
+He construido o reconstruido plataformas de datos en tres épocas distintas: centrada en el warehouse, centrada en el data lake, y este giro agéntico que todavía no sabemos cómo llamar. Mi cifra de trabajo es cuatro años. Es, más o menos, lo que duran los supuestos fundacionales de una arquitectura al contacto con el sector. Planifica a diez años y pasarás los años seis a nueve pagando intereses sobre supuestos que todo el mundo sabe que están muertos.
+
+<EssayDiagram scene="data-stack-four-year-eras" locale="es" caption="Tres épocas en quince años, cada una levantada sobre creencias que la siguiente rompió." />
+
+## Por qué cuatro años
+
+Mira la historia real.
+
+**De 2010 a 2015, la era Hadoop.** El almacenamiento era caro, así que el cálculo se llevaba hasta donde ya estaban los datos y todo se procesaba de noche en grandes lotes. Después los warehouses en la nube abarataron el almacenamiento e invirtieron los tres supuestos.
+
+**De 2016 a 2021, el modern data stack.** El warehouse ocupaba el centro de todo: se cargaban los datos en bruto y se transformaban allí, y lo que leía el resultado al final era un dashboard. Después los open table formats — formas de guardar los datos que puede leer cualquier herramienta, no solo la que los escribió — y las cargas de machine learning sacaron el centro de gravedad del warehouse.
+
+**Hoy.** Los supuestos vigentes son un lakehouse por debajo, es decir, un único depósito de almacenamiento que leen directamente tanto los dashboards como el machine learning; el significado gobernado en un único sitio; y las personas como consumidoras principales. Ese conjunto ya está bajo tensión por su sucesor: sistemas donde los *agentes* son los mayores consumidores de datos y donde «¿puede un LLM leer esto sin riesgo?» es un requisito de arquitectura y no una curiosidad.
+
+Ninguna de estas transiciones destruyó la pila anterior de un día para otro, y por eso la vida media es la metáfora correcta. Es el término que usan los físicos para el tiempo que tarda en desintegrarse la mitad de un material radiactivo: nada estalla, simplemente queda cada vez menos. Los supuestos viejos se degradan caso de uso a caso de uso, hasta que mantenerlos cuesta más que migrar.
+
+## Compra lo que dura, alquila lo demás
+
+El horizonte de cuatro años no significa «no inviertas». Significa invertir en las partes que sobreviven a las transiciones y alquilar las que no.
+
+Tres cosas han sobrevivido a todas las transiciones que he vivido.
+
+**Los formatos abiertos.** Los datos guardados en Parquet o en Iceberg cruzaron las épocas intactos. Los datos encerrados en un motor propietario pagaron un peaje de salida cada vez.
+
+**Las definiciones semánticas.** Lo que significa «ingresos» sobrevive a todos los motores que lo calculan. Las definiciones escritas como código portable se mudaron; las incrustadas en una herramienta de BI — el software que dibuja los dashboards — murieron con ella.
+
+**Los contratos y el lineage.** La disciplina de saber quién produce qué y para quién se transfiere por completo, porque es conocimiento organizativo vestido de técnica.
+
+Lo que *no* sobrevive: la elección de motor, los frameworks de orquestación y lo que este año ocupe el pasillo de «reverse ETL / activación / observabilidad». Elígelos por su valor presente, mantenlos reemplazables y no les tengas ninguna lealtad.
+
+Es también la forma honesta de mirar la ola agéntica. No puedo decirte qué framework de agentes ganará; nadie puede, y quien lo asegure está vendiendo uno. Sí puedo decirte que los datos legibles por un agente — definiciones gobernadas, permisos explícitos, lineage limpio — tendrán valor gane quien gane. Construye la capa duradera; no te ates a ningún framework.
+
+<EssayDiagram scene="durable-layer-vs-rented-stack" locale="es" caption="Las capas que merece la pena poseer están debajo de las que conviene alquilar." />
+
+## La incómoda consecuencia presupuestaria
+
+Si la vida media es de cuatro años, una plataforma de datos no es un proyecto de inversión con una cola de mantenimiento. Es un compromiso de ingeniería *continuo*: en torno al 15–20 % de la capacidad de la plataforma, de forma permanente, dedicado a evolucionar. No a mantener en marcha lo que ya existe, sino a retirar supuestos muertos antes de que se acumulen.
+
+Las organizaciones que presupuestan así migran por incrementos y apenas notan las transiciones. Las que no lo presupuestan hacen exactamente el mismo trabajo. Solo que lo hacen todo de golpe, cada cinco o seis años, dentro de un programa con la palabra «transformación» en el nombre, al triple de coste y con un cambio de dirección por el medio.
+
+<EssayDiagram scene="evolution-budget-vs-big-bang" locale="es" caption="El trabajo se hace de todos modos. Solo el precio y el drama son opcionales." />
+
+La pila que construyes este año es temporal. Las definiciones, los contratos y los formatos que hay debajo no tienen por qué serlo. Gasta en consecuencia.
+
+*Lectura relacionada: [Formatos de tabla abiertos](/es/concepts/open-table-formats), [El Modern Data Stack](/es/concepts/modern-data-stack), [Evolución de esquemas y compatibilidad hacia atrás](/es/concepts/schema-evolution-backwards-compat)*

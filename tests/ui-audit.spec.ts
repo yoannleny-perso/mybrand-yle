@@ -1,6 +1,17 @@
 import { expect, test, type Page } from '@playwright/test';
+import { readFileSync, readdirSync } from 'node:fs';
 
 const baseURL = 'http://127.0.0.1:4322';
+
+/** Essay slugs come from the canonical English folder, read from frontmatter. */
+const essaySlugs = readdirSync('src/content/insights/en')
+  .filter((file) => /\.mdx?$/.test(file))
+  .map((file) => {
+    const source = readFileSync(`src/content/insights/en/${file}`, 'utf8');
+    return (source.match(/^slug:\s*"([^"]+)"/m) || [])[1];
+  })
+  .filter((slug): slug is string => Boolean(slug))
+  .sort();
 
 const templateRoutes = [
   { path: '/', template: 'home-en' },
@@ -166,6 +177,83 @@ test('the concept toolbar never hides behind the fixed header', async ({ page })
     // Narrow viewports: wrapped chips make the bar too tall to pin, so it scrolls away.
     expect(geometry.toolsTop, 'non-sticky toolbar must scroll away rather than linger').toBeLessThan(0);
   }
+});
+
+// SVG <text> cannot wrap, and French and Spanish labels run ~20% longer than English.
+// Counting characters only approximates the risk; this measures the rendered geometry
+// of every label in every essay diagram, in every language.
+for (const locale of ['en', 'fr', 'es'] as const) {
+  test(`essay diagrams fit their canvas in ${locale}`, async ({ page }) => {
+    const problems: string[] = [];
+
+    for (const slug of essaySlugs) {
+      const path = locale === 'en' ? `/insights/${slug}` : `/${locale}/insights/${slug}`;
+      const response = await page.goto(path, { waitUntil: 'domcontentloaded' });
+      expect(response?.status(), `${path} must resolve`).toBe(200);
+
+      const found = await page.evaluate(() => {
+        const out: Array<{ scene: string; kind: string; detail: string }> = [];
+        for (const figure of document.querySelectorAll<SVGElement>('.essay-diagram')) {
+          const scene = (figure as HTMLElement).dataset.scene || '?';
+          const svg = figure.querySelector('svg')!;
+          const width = svg.viewBox.baseVal.width;
+          const labels = [...svg.querySelectorAll('text')].map((node) => ({ node, box: node.getBBox() }));
+
+          for (const { node, box } of labels) {
+            if (box.x < 0 || box.x + box.width > width) {
+              out.push({ scene, kind: 'overflow', detail: `"${node.textContent?.trim().slice(0, 46)}" spans ${Math.round(box.x)}..${Math.round(box.x + box.width)} of ${width}` });
+            }
+          }
+          for (let i = 0; i < labels.length; i++) {
+            for (let j = i + 1; j < labels.length; j++) {
+              const a = labels[i].box, b = labels[j].box;
+              if (!(a.x + a.width <= b.x || b.x + b.width <= a.x || a.y + a.height <= b.y || b.y + b.height <= a.y)) {
+                out.push({ scene, kind: 'collision', detail: `"${labels[i].node.textContent?.trim().slice(0, 26)}" over "${labels[j].node.textContent?.trim().slice(0, 26)}"` });
+              }
+            }
+          }
+
+          // A label belongs either fully inside a box or fully outside it. Straddling an
+          // edge is the failure that looks broken without ever leaving the canvas.
+          for (const rect of svg.querySelectorAll('rect')) {
+            const r = rect.getBBox();
+            for (const { node, box } of labels) {
+              const separated = box.x + box.width <= r.x || r.x + r.width <= box.x || box.y + box.height <= r.y || r.y + r.height <= box.y;
+              const contained = box.x >= r.x && box.x + box.width <= r.x + r.width && box.y >= r.y && box.y + box.height <= r.y + r.height;
+              if (!separated && !contained) {
+                out.push({ scene, kind: 'straddle', detail: `"${node.textContent?.trim().slice(0, 34)}" crosses a box edge` });
+              }
+            }
+          }
+        }
+        return out;
+      });
+
+      for (const problem of found) problems.push(`${path} [${problem.scene}] ${problem.kind}: ${problem.detail}`);
+    }
+
+    expect(problems, `essay diagram label geometry in ${locale}`).toEqual([]);
+  });
+}
+
+test('every essay carries its diagrams in every language', async ({ page }) => {
+  const counts: Record<string, number> = {};
+
+  for (const locale of ['en', 'fr', 'es'] as const) {
+    for (const slug of essaySlugs) {
+      const path = locale === 'en' ? `/insights/${slug}` : `/${locale}/insights/${slug}`;
+      await page.goto(path, { waitUntil: 'domcontentloaded' });
+      counts[`${locale}:${slug}`] = await page.locator('.essay-diagram').count();
+    }
+  }
+
+  // A translated essay must show the same diagrams as its English source; an
+  // untranslated one falls back to the English body and therefore matches too.
+  const mismatched = essaySlugs.filter(
+    (slug) => counts[`fr:${slug}`] !== counts[`en:${slug}`] || counts[`es:${slug}`] !== counts[`en:${slug}`],
+  );
+  expect(mismatched, 'diagram count must match across locales').toEqual([]);
+  expect(essaySlugs.filter((slug) => counts[`en:${slug}`] === 0), 'every essay must have diagrams').toEqual([]);
 });
 
 test('every concept filter label stays inside its group', async ({ page }) => {

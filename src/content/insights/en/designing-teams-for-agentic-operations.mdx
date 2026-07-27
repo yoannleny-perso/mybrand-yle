@@ -1,0 +1,55 @@
+---
+title: "Designing teams when agents do the work"
+slug: "designing-teams-for-agentic-operations"
+dek: "When agents handle the execution, the org chart you already have is wrong by default."
+cluster: "OPERATING MODEL"
+tags: ["operating-model"]
+publishedAt: "February 2026"
+readingTime: 6
+---
+
+import EssayDiagram from '../../../components/visuals/EssayDiagram.astro';
+
+Most companies rolling out AI agents are making one basic mistake. They drop the agents into an org chart designed for a world where people do all the doing. The result is predictable: the agents automate individual tasks, while the structure around them keeps producing exactly the coordination costs the agents were meant to remove.
+
+If agents genuinely handle the execution, three things about your team design are wrong by default.
+
+<EssayDiagram scene="org-chart-vs-agentic-work" locale="en" caption="The old chart asks who does the work. The new one has to answer who catches it when the work goes wrong." />
+
+## One person can now oversee far more
+
+Classic team design assumes a manager can look after five to eight people, because supervision is expensive: explaining the context, reviewing the output, giving feedback, unblocking. Someone overseeing agent-run workflows is doing something different — looking at the cases the system flagged, adjusting what it is allowed to do, improving the set of test cases used to check it. One skilled operator can govern a portfolio of agent-run processes that would have taken a team of ten to execute by hand.
+
+The conclusion is not "fire the team." It is that the scarce role changes: from people who *do* the process to people who can *specify it, check it and correct it*. That is a different skill, and most organisations have far fewer of these people than they think — because until now the org never had a reason to find out who they were.
+
+## The junior pipeline breaks, unless you stop it
+
+This is the uncomfortable one. The tasks agents take over first are exactly the tasks juniors used to learn on. If execution is automated and you keep hiring juniors into execution roles, you get bored juniors and no learning. If you react by not hiring juniors at all, you have just scheduled your senior shortage for five years from now.
+
+The design I have seen work: juniors start in the correction loop, not the execution loop. They check agent output against the known-correct answer, dig into the cases that went wrong, and maintain the test set. It is real work and it produces real judgment — arguably faster than execution ever did, because a junior reviewing a hundred agent-handled cases a week sees far more variety than one who processes twelve by hand. But it has to be designed on purpose. Left alone, nobody owns the junior pipeline and it quietly dies.
+
+<EssayDiagram scene="junior-path-correction-loop" locale="en" caption="Juniors now learn by correcting the system rather than by doing the work, and they see far more cases that way." />
+
+## The process owner becomes a system owner
+
+When a process is run by people, the owner writes the procedure and manages the team. When a process is run by agents, the owner manages a system: what it is allowed to touch, how it scores on its tests, what it costs as volume grows, where problems get escalated. That is much closer to running a product than to managing people — and it has to be someone's actual job, not a hobby.
+
+In the [skill-tracker system](/work/multi-agent-skill-tracker) I built for a consulting organisation, the system only became trustworthy when a named owner ran a monthly accuracy review with the regional managers. The agents were the same before and after. Ownership was the difference between a demo and an operation.
+
+## What I would change first
+
+If I were redesigning a function for agent-run operations tomorrow, in this order:
+
+**Name the exception path before automating anything.** The design question is not "what can the agent do" but "when it can't, who hears about it and how fast." Teams that answer this first deploy faster, not slower, because trust has an address.
+
+**Create the operator role explicitly.** A job description, criteria for judging it well, a career path. If "agent operations" is a side duty, it will be done at side-duty quality, and the collapse in trust follows.
+
+**Redesign the junior track around the correction loop.** On purpose, in writing, before the first decision not to replace a leaver quietly removes it.
+
+**Keep the structure review in the calendar.** What agents can do moves every quarter; a team design that was right in January can be wrong by September. A quarterly review with a single question — "is the structure still right for the work?" — costs an hour and catches the drift.
+
+<EssayDiagram scene="agentic-team-four-supports" locale="en" caption="Four deliberate design choices, in the order I would make them, hold an agent-run function up." />
+
+The pattern under all four: agents change *what the work is*, and team design follows from what the work is. Companies that redesign deliberately will compound the gains. Companies that bolt agents onto yesterday's org chart will get yesterday's output with a bigger AI bill.
+
+*Related: [Team Topologies for Data Orgs](/concepts/team-topologies), [Multi-Agent Orchestration](/concepts/multi-agent-orchestration), [Production Patterns for Agentic Systems](/concepts/production-patterns-agentic-systems)*

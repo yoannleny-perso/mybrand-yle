@@ -1,0 +1,47 @@
+---
+title: "Data as a product, three years on"
+slug: "data-as-a-product-three-years-on"
+dek: "What worked, what didn't, and what the standard advice still gets wrong."
+cluster: "OPERATING MODEL"
+tags: ["operating-model"]
+publishedAt: "November 2025"
+readingTime: 6
+---
+
+import EssayDiagram from '../../../components/visuals/EssayDiagram.astro';
+
+Three years ago I started running data teams on the "data as a product" model. The idea is simple: treat every important set of data the way a company treats a product. One person owns it. It comes with a written promise about what it contains. It has a service level, and it has a retirement date. Owners, contracts, SLAs, deprecation policies — the whole catechism.
+
+I have now run that model through several annual cycles, a team that doubled, and one genuine reorganisation. Here is what the experience actually taught me, including the parts that contradict the literature.
+
+<EssayDiagram scene="data-product-what-held" locale="en" caption="Three years in, what held up was a way of managing, not a piece of technology." />
+
+## What worked better than promised
+
+**Putting a name on things changed behaviour more than any tool did.** The single highest-leverage move was writing one name — a person, not a team alias — next to every data product. Quality arguments that used to climb through three managers became a Slack message to the owner. This is not accountability theatre. Most data quality failures come from ambiguity rather than bad intent, and a name deletes the ambiguity.
+
+**Retirement dates paid for themselves instantly.** The unglamorous twin of ownership. Before: two hundred tables, nobody deletes anything, and every migration drags the corpse pile along. After: each product has a lifecycle, and its shutdown date is announced in advance — the way a software company announces that an old feature is going away. Here was the surprise: *consumers barely objected*. Most of the zombie tables had no readers at all. We had been maintaining them out of fear, not demand.
+
+**Contracts made incidents boring.** A contract is a written agreement about the shape of the data a team publishes — which fields exist, what they mean, what they are allowed to contain. When a producing team breaks that shape, the contract turns a whodunit into a diff: a plain before-and-after comparison. The time it takes for a conversation to move from "whose fault is this" to "what changed" dropped dramatically. In the [40-person scaling model](/work/global-data-ops-scaling-model) I ran, that cultural shift outlasted the tooling that produced it.
+
+## What did not survive contact with reality
+
+**Full product-management ceremony for every data product.** The literature implies that each data product deserves a roadmap, user interviews and a satisfaction score. At forty products, that is a bureaucracy, not a practice. What survives is a two-tier model: the five to eight products that genuinely move the P&L get real product management; the rest get an owner, a contract and a quarterly review. Pretending all products are equal is how the important ones end up getting average attention.
+
+**Internal chargeback.** We tried pricing data products to the teams that consumed them. In theory that disciplines demand. In practice it generated accounting overhead and turf disputes while changing exactly zero consumption decisions. Simple visibility of cost — a monthly note saying what each product costs to run — achieved the discipline without the theatre.
+
+**"Every domain will serve itself."** Some will. Finance built excellent products. Two other domains never developed the muscle and were never going to; pretending otherwise just delayed their products by a year. A small central bench that builds *for* the weaker domains, held to the same contracts as everyone else, is not a failure of the model. It is the model, adapted to the organisation you actually have.
+
+<EssayDiagram scene="data-product-dropped" locale="en" caption="Three practices the books insist on that I stopped running, and what each one actually cost." />
+
+## What the literature still gets wrong
+
+The framing error is treating data as a product as an *architecture*, when it is a *management system*. Companies keep buying catalogues and mesh platforms, expecting the operating model to emerge from the tooling. It works the other way round. Ownership, contracts and lifecycle discipline can run on a shared drive if they have to; no platform can supply them if the management system is absent.
+
+And there is a new reason to get this right that was not in the original literature at all: **agents are now consumers.** An LLM reading your data inherits every ambiguity in it — at scale, in front of executives, with no colleague to ask. Products with owners, contracts and honest documentation are the difference between agents that answer and agents that improvise.
+
+<EssayDiagram scene="data-product-agents-inherit" locale="en" caption="An agent cannot ask what a badly named column means, so it guesses — confidently." />
+
+Data as a product was good hygiene in 2022. In the agentic era it is a precondition. Three years in, I would not run a data function any other way. I would just run it with fewer ceremonies and more names next to things.
+
+*Related: [Data as a Product](/concepts/data-as-a-product), [Data Contracts](/concepts/data-contracts), [DataOps Maturity](/concepts/dataops-maturity)*

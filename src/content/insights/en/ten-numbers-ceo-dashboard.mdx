@@ -1,0 +1,57 @@
+---
+title: "Ten numbers that should be on every CEO's data dashboard"
+slug: "ten-numbers-ceo-dashboard"
+dek: "And the forty that should not."
+cluster: "EXECUTIVE"
+tags: ["executive"]
+publishedAt: "January 2026"
+readingTime: 6
+---
+
+import EssayDiagram from '../../../components/visuals/EssayDiagram.astro';
+
+Every executive dashboard I have been asked to rescue had the same disease: fifty tiles, and not one of them had ever changed a decision. Dashboards accrete. Each stakeholder adds their number, nobody ever removes one, and eventually the CEO has a cockpit with the information density of an airport departure board and the decision value of one.
+
+A dashboard is not a display of what you can measure. It is a list of the decisions you have promised to make. Here are the ten numbers I defend, and the logic I use to delete the other forty.
+
+<EssayDiagram scene="ten-numbers-vs-fifty-tiles" locale="en" caption="A number earns its place by changing what someone does, not by existing." />
+
+## The ten
+
+**1. Revenue against plan, with a forecast band.** Not last month's revenue — the *trajectory* against what you committed to, with the uncertainty drawn in. A single figure with no range around it is a guess in a suit.
+
+**2. Gross margin trend.** Gross margin is what is left of a sale once you have paid the direct cost of delivering it. Revenue tells you the engine is turning; margin tells you whether it is burning oil.
+
+**3. Cash runway or free cash flow,** depending on stage. How long the money lasts. It is the number that decides how many mistakes you can afford.
+
+**4. Customer acquisition cost payback, in months.** How long it takes a new customer to repay what you spent to win them. The single cleanest read on whether growth is bought or earned.
+
+**5. Net revenue retention.** What last year's customers are worth this year — what they added, minus what they cut or cancelled. It is what your existing customers think of you, expressed in the only currency that compounds.
+
+**6. The one operational constraint metric.** Every business has a current bottleneck: utilization, fill rate, capacity, lead time. It changes as the constraint moves, so the dashboard should track *today's* constraint, not 2019's.
+
+**7. Decision latency on the top workflow.** How long from *question asked* to *decision made* on the process that drives the P&L. Almost nobody measures this. It is also the metric that agentic systems — AI that carries out a task in steps rather than just answering — most directly improve.
+
+**8. Data trust incidents this quarter.** The number of times a figure in an executive document was materially wrong. If this is not zero, every other tile has an asterisk on it. After building the [semantic layer](/work/ai-ready-semantic-layer) — one agreed definition per business term, used by every report — that took a client's count to zero, I consider this the cheapest credibility metric that exists.
+
+**9. AI system cost per outcome.** Not *AI spend* — cost per resolved ticket, per qualified lead, per closed book. Spend without a denominator is theater.
+
+**10. One leading people metric,** chosen deliberately: regretted attrition, or the share of job offers that get accepted. Organizations run on people, and one honest number keeps the operating review honest.
+
+## The forty to delete
+
+The deletion rule is simpler than people want it to be. For each tile, ask: **what would we do differently if this number moved 20%?** If the room cannot name the action, the tile is decoration.
+
+That test eliminates vanity aggregates (total users ever), the same number repeated at different grains (revenue by week *and* month *and* quarter), inputs masquerading as outcomes (emails sent, models trained, dashboards built — I have seen all three presented to boards), and anything whose owner cannot be named in five seconds. If nobody owns the number, nobody believes it. And a number nobody believes is worse than nothing: it teaches the room that the dashboard can be ignored.
+
+<EssayDiagram scene="how-a-metric-earns-its-place" locale="en" caption="A tile survives only if a 20 percent move names an action and a person." />
+
+## The deeper point
+
+The hard part of executive metrics is not selection; it is subtraction, sustained over time. The fiftieth tile did not arrive by mistake. It arrived because saying no to a stakeholder is more expensive in the moment than adding a tile. That is how every dashboard dies: one reasonable accommodation at a time.
+
+<EssayDiagram scene="how-a-dashboard-dies" locale="en" caption="No single tile kills a dashboard — the missing habit of removal does." />
+
+So the real recommendation is not a list of ten numbers. It is a ritual: once a quarter, every tile re-justifies its existence against the 20% test, and the default is deletion. Ten numbers with owners, bands and consequences beat fifty tiles every time — because the purpose of an executive dashboard is not to inform. It is to decide.
+
+*Related: [Executive Metric Design](/concepts/executive-metric-design), [Dashboard Design Principles](/concepts/dashboard-design-principles), [Decision Intelligence](/concepts/decision-intelligence)*

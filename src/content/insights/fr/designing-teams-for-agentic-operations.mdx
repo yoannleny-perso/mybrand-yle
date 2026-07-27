@@ -1,0 +1,55 @@
+---
+title: "Concevoir les équipes quand ce sont les agents qui exécutent"
+slug: "designing-teams-for-agentic-operations"
+dek: "Dès que les agents prennent en charge l'exécution, votre organigramme actuel est faux par défaut."
+cluster: "OPERATING MODEL"
+tags: ["operating-model"]
+publishedAt: "Février 2026"
+readingTime: 6
+---
+
+import EssayDiagram from '../../../components/visuals/EssayDiagram.astro';
+
+La plupart des entreprises qui déploient des agents IA commettent la même erreur de base : elles insèrent ces agents dans un organigramme conçu pour un monde où ce sont les humains qui font tout. Le résultat est prévisible. Les agents automatisent des tâches isolées pendant que la structure autour d'eux continue de produire exactement les coûts de coordination qu'ils étaient censés supprimer.
+
+Si les agents prennent réellement en charge l'exécution, trois choses dans l'organisation de vos équipes deviennent fausses par défaut.
+
+<EssayDiagram scene="org-chart-vs-agentic-work" locale="fr" caption="L'ancien organigramme dit qui fait le travail. Le nouveau doit dire qui voit passer les ratés." />
+
+## Une seule personne peut désormais superviser bien plus
+
+L'organisation classique part du principe qu'un manager peut encadrer cinq à huit personnes, parce que l'encadrement coûte cher : transmettre le contexte, relire, donner un retour, débloquer. Superviser des processus confiés à des agents, c'est autre chose : examiner les cas que le système a signalés, ajuster ce qu'il a le droit de faire, améliorer le jeu de cas de test qui sert à le contrôler. Un bon opérateur peut piloter un portefeuille de processus qui, exécutés à la main, auraient mobilisé une équipe de dix personnes.
+
+La conclusion n'est pas « licenciez l'équipe ». C'est que le profil rare change : on passe des gens qui *font* le processus à ceux qui savent le *spécifier, le contrôler et le corriger*. C'est une compétence différente, et la plupart des organisations en comptent beaucoup moins qu'elles ne le croient — parce que jusqu'ici, personne n'avait eu de raison d'identifier ces personnes.
+
+## Le vivier de juniors se tarit, sauf si vous l'en empêchez
+
+C'est le point inconfortable. Les tâches que les agents absorbent en premier sont précisément celles sur lesquelles les juniors apprenaient. Si l'exécution est automatisée et que vous continuez de recruter des juniors sur des postes d'exécution, vous obtenez des juniors qui s'ennuient et qui n'apprennent rien. Si vous réagissez en ne recrutant plus de juniors du tout, vous venez de programmer votre pénurie de seniors dans cinq ans.
+
+Le schéma qui marche, d'après ce que j'ai vu : les juniors démarrent dans la boucle de correction, pas dans la boucle d'exécution. Ils comparent les résultats de l'agent à la bonne réponse connue, creusent les cas qui ont dérapé et entretiennent le jeu de tests. C'est du vrai travail, et il produit un vrai jugement — sans doute plus vite que l'exécution ne le faisait, car un junior qui relit cent cas traités par des agents chaque semaine voit bien plus de variété que celui qui en traite douze à la main. Mais il faut le concevoir délibérément. Par défaut, personne n'est responsable du vivier de juniors, et il s'éteint en silence.
+
+<EssayDiagram scene="junior-path-correction-loop" locale="fr" caption="Les juniors apprennent désormais en corrigeant le système plutôt qu'en faisant le travail, et ils voient bien plus de cas." />
+
+## Le responsable de processus devient responsable de système
+
+Quand un processus est exécuté par des humains, son responsable rédige la procédure et encadre l'équipe. Quand il est exécuté par des agents, ce responsable pilote un système : ce à quoi il a le droit de toucher, ses résultats aux tests, ce qu'il coûte quand les volumes montent, vers qui les problèmes remontent. On est bien plus près du pilotage d'un produit que du management d'équipe — et cela doit être le vrai poste de quelqu'un, pas un passe-temps.
+
+Dans le [système de suivi des compétences](/fr/work/multi-agent-skill-tracker) que j'ai construit pour un cabinet de conseil, le système n'est devenu digne de confiance que le jour où un responsable désigné a tenu une revue mensuelle de précision avec les directeurs régionaux. Les agents étaient les mêmes avant et après. Ce qui a fait la différence entre une démo et une opération, c'est d'avoir un responsable.
+
+## Ce que je changerais en premier
+
+Si je devais reconcevoir demain une fonction pour des opérations confiées à des agents, dans cet ordre :
+
+**Nommer la voie d'exception avant d'automatiser quoi que ce soit.** La question de conception n'est pas « que sait faire l'agent » mais « quand il échoue, qui l'apprend, et en combien de temps ». Les équipes qui y répondent d'abord déploient plus vite, pas plus lentement, parce que la confiance a une adresse.
+
+**Créer explicitement le rôle d'opérateur.** Une fiche de poste, des critères d'évaluation, une perspective d'évolution. Si « l'exploitation des agents » est une mission annexe, elle sera faite avec la qualité d'une mission annexe, et l'effondrement de la confiance ne tarde pas.
+
+**Repenser le parcours junior autour de la boucle de correction.** Volontairement, par écrit, avant que la première décision de ne pas remplacer un départ ne le supprime en silence.
+
+**Garder la revue de structure au calendrier.** Ce que les agents savent faire évolue chaque trimestre ; une organisation d'équipe pertinente en janvier peut être inadaptée en septembre. Une revue trimestrielle avec une seule question — « la structure est-elle encore adaptée au travail ? » — coûte une heure et détecte la dérive.
+
+<EssayDiagram scene="agentic-team-four-supports" locale="fr" caption="Quatre choix d'organisation délibérés, dans l'ordre où je les ferais, soutiennent une fonction confiée à des agents." />
+
+Le point commun aux quatre : les agents changent *la nature du travail*, et l'organisation découle de la nature du travail. Les entreprises qui repensent délibérément leur organisation cumuleront les gains. Celles qui greffent des agents sur l'organigramme d'hier obtiendront le rendement d'hier, avec une facture d'IA plus lourde.
+
+*À lire aussi : [Topologies d'équipes data](/fr/concepts/team-topologies), [Orchestration multi-agents](/fr/concepts/multi-agent-orchestration), [Patterns de production pour systèmes agentiques](/fr/concepts/production-patterns-agentic-systems)*

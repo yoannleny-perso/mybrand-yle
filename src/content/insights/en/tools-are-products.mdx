@@ -1,0 +1,59 @@
+---
+title: "Tool calls are not features. Tools are products."
+slug: "tools-are-products"
+dek: "Treating tools as products is the difference between a clever demo and a system a company can keep under control."
+cluster: "AGENTIC AI"
+tags: ["agentic-ai"]
+publishedAt: "December 2025"
+readingTime: 6
+---
+
+import EssayDiagram from '../../../components/visuals/EssayDiagram.astro';
+
+A *tool*, in an AI agent, is one specific action the system is allowed to take: look up an order, issue a refund, book a room. The model decides what should happen; the tool is what actually makes it happen.
+
+The fastest way to predict whether such a system will survive real use is to listen to how the team talks about those tools. If tools are "the functions we wired up so the agent can do stuff," it is a demo, whatever its official status. If tools have owners, contracts, versions and users — if tools are *products* — the system has a chance.
+
+This sounds like fussing over words. It is the most useful architectural idea I have taken from the last two years of building these systems.
+
+<EssayDiagram scene="tool-as-feature-vs-product" locale="en" caption="A feature only has to run. A product has to hold up the people who depend on it." />
+
+## The tool is where two worlds meet
+
+An AI agent is a machine that reasons in likelihoods bolted onto machinery that does not. The model produces probable answers, not certain ones. The systems it touches — your billing platform, your customer database — do exactly what they are told, and the consequences are real. The tool layer is where those two worlds meet: the only place where a fuzzy intention turns into a concrete action.
+
+Everything that makes an agent safe and useful in production lives at that boundary. Checking that the request is well formed. Permissions. Caps on how often it can act. A record of what it did. And a clear meaning for failure.
+
+When you treat a tool as a feature, you write the function and move on. When you treat it as a product, you ask product questions — and every one of them turns out to be load-bearing. Who are this tool's users: which agents, in which situations? What does it guarantee, and what does it explicitly not guarantee? What happens when it half-works? How does it describe itself to a model — is that description honest about its limits, or does it oversell like a badly written manual? And whose phone rings when it breaks?
+
+## Error messages are prompts
+
+Here is the detail that changed how I build. A tool's error message is not diagnostics for an engineer. It is an instruction that steers the model's next move, and often the only thing the model has to go on.
+
+"Error 500" teaches the model nothing and invites a blind retry loop: the same failing call, again and again, at full cost.
+
+"Refund rejected: amount exceeds your $500 limit; amounts above this require the escalate_refund tool" teaches the model both the boundary and the way out, in one sentence.
+
+Well-designed tool errors are the cheapest capability upgrade available in agentic systems. I have seen a week of rewriting error messages outperform a model upgrade. That is what "tools are products" means concretely: someone sat down and designed the failure experience for the tool's actual user — a language model.
+
+<EssayDiagram scene="tool-error-as-next-instruction" locale="en" caption="The model has nothing but the error text to decide what to do next." />
+
+## Versioning, or the outage you scheduled
+
+Tools drift. The system underneath changes, someone tightens an argument, a description gets "improved." In feature-world, you edit the function and redeploy. In production, that silently changes the behavior of every agent that uses the tool — and you find out through an incident that looks, maddeningly, like "the model got worse."
+
+Product discipline fixes this the boring way. Each tool has a contract with a version number. Changes are written down. An old version gets a notice period before it disappears. And before anything ships, a test run puts every tool through the agent to check that nothing that used to work has stopped working.
+
+The [skill-tracker system](/work/multi-agent-skill-tracker) I ran had a rule I now apply everywhere: a tool change without a test run is an outage you scheduled but did not put on the calendar.
+
+## The portfolio effect
+
+The compounding benefit arrives once tools are products with clear contracts: they become reusable across agents. The refund tool built for the support agent can safely be called by the finance-close agent, because its limits and its meaning are written down rather than implied by the one prompt it was born inside.
+
+Teams that get here stop building agents from scratch and start composing them from a governed catalog of tools. That is the point where agentic development stops being a series of pilots and becomes a capability the company owns.
+
+<EssayDiagram scene="governed-tool-catalog" locale="en" caption="Write the contract once and every agent that comes later inherits it." />
+
+Cheap models made reasoning abundant. The scarce, durable asset is a catalog of tools that are well owned, well described and well guarded. Build that like it is the product — because it is.
+
+*Related: [Tool Use and Function Calling](/concepts/tool-use-function-calling), [MCP: Model Context Protocol](/concepts/mcp-model-context-protocol), [Agent Evaluation Frameworks](/concepts/agent-evaluation-frameworks)*

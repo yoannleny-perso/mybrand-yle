@@ -1,0 +1,57 @@
+---
+title: "Por qué los agentes de IA necesitan límites estrictos, no mejores instrucciones"
+slug: "the-case-for-deterministic-guardrails"
+dek: "La mitad aburrida del diseño de un agente es la que decide si la mitad mágica llega alguna vez a producción."
+cluster: "AGENTIC AI"
+tags: ["agentic-ai"]
+publishedAt: "Marzo 2026"
+readingTime: 6
+---
+
+import EssayDiagram from '../../../components/visuals/EssayDiagram.astro';
+
+Llega un momento, en todo proyecto de agentes de IA, en que alguien propone resolver un problema de seguridad con una instrucción mejor. *Basta con decirle que no lo haga.* He aprendido a oír esa frase como una alarma de incendios.
+
+Una instrucción es una sugerencia. Un límite es pura física. Esa diferencia decide si tu sistema puede desplegarse en una organización con auditores, con reguladores o simplemente con poca tolerancia a las sorpresas — es decir, en cualquier organización en la que merezca la pena desplegar algo.
+
+<EssayDiagram scene="prompt-vs-boundary" locale="es" caption="A una instrucción se le puede dar la vuelta. A un límite escrito en código, no." />
+
+## Qué significa determinista
+
+Determinista significa: misma situación, mismo resultado, siempre. Sin juicio de por medio.
+
+Así que un límite determinista es una restricción impuesta *fuera* del modelo, en código corriente al que le da igual lo convincente que suene la respuesta del modelo. El agente puede querer conceder un reembolso de cualquier importe; la herramienta de pago a la que llama rechaza todo lo que supere un umbral y lo deriva a una persona. El agente puede redactar cualquier correo; el envío solo funciona hacia direcciones de una lista aprobada. El modelo propone. El límite dispone.
+
+La idea es antigua. Es como siempre hemos tratado a los actores poderosos pero falibles, humanos incluidos. Alguien recién incorporado puede redactar el contrato; no puede firmarlo. Nadie lo vive como un insulto.
+
+## Las tres capas que importan
+
+En los sistemas en producción construyo tres capas de determinismo, en este orden de importancia.
+
+**Los límites de acción.** La lista completa de herramientas que el agente puede usar, con permisos para cada una, comprobaciones sobre los valores que les pasa y un tope a la frecuencia con que las llama. Es la capa que convierte «el modelo se descontroló» de riesgo existencial en una línea de registro. Si solo vas a construir una capa, construye esta.
+
+**Los puntos de control.** Las acciones que no se pueden deshacer — enviar, pagar, borrar, publicar — pasan por un punto de control. Las de más riesgo exigen que las apruebe una persona. Las intermedias reciben un plazo durante el cual la acción todavía se puede cancelar. Todo lo reversible puede ejecutarse solo. La irreversibilidad se gana, no se presupone.
+
+**El cumplimiento de presupuestos.** Los tokens (la unidad que factura un modelo de IA), el dinero, el tiempo transcurrido y el número de pasos, todos con tope por tarea y por cliente. Un bucle que se desboca deja de ser un incidente y pasa a ser un coste acotado más del negocio.
+
+Fíjate en lo que falta en esa lista: nada aquí limita lo que el modelo puede *pensar*. Los límites que pretenden restringir el razonamiento — «nunca consideres X» — son instrucciones disfrazadas de medida de seguridad. Se restringen las acciones, no los pensamientos.
+
+<EssayDiagram scene="three-layers-of-determinism" locale="es" caption="Tres capas de límites estrictos — la primera se construye antes que las demás." />
+
+## La objeción, respondida
+
+La objeción habitual: los límites maniatan al agente, el valor está en la autonomía y cada punto de control es fricción. Eso invierte la economía del asunto.
+
+A un agente con límites claros se le puede dar *más* libertad dentro de ellos, precisamente porque se sabe hasta dónde llega el daño posible. Mis sistemas en producción más autónomos son los más restringidos: el agente se mueve con libertad en un espacio donde el peor caso está calculado y aceptado. Mientras tanto, los prototipos «totalmente autónomos» se quedan eternamente en fase piloto, porque nadie es capaz de poner por escrito cuál es el peor caso — y, antes o después, alguien de riesgos o de legal lo pregunta.
+
+La autonomía no es la ausencia de restricciones. Es la presencia de restricciones fiables. Nadie entrega las llaves del coche quitándole los frenos.
+
+## Por dónde empezar
+
+Si heredas un sistema agéntico sin límites, este es el orden que funciona. Lista todas las acciones que el sistema puede ejecutar y marca las que no se pueden deshacer — esa lista suele ser más corta y más inquietante de lo esperado. Empieza poniendo un punto de control delante de las irreversibles. Añade después los topes de presupuesto y, en tercer lugar, las listas de acciones autorizadas. Solo entonces empieza a aflojar restricciones, de forma deliberada, de una en una, con una batería de pruebas vigilando.
+
+<EssayDiagram scene="guardrails-where-to-start" locale="es" caption="El orden que funciona cuando heredas un agente sin ningún límite." />
+
+La mitad mágica de la IA agéntica llena las conferencias. La mitad aburrida lleva los sistemas a producción. Elige lo aburrido primero: la magia llega antes, no después.
+
+*Lectura relacionada: [Límites deterministas](/es/concepts/deterministic-guardrails), [Presupuesto de coste y latencia](/es/concepts/cost-latency-budgeting), [Frameworks de gobernanza de la IA](/es/concepts/ai-governance-frameworks)*

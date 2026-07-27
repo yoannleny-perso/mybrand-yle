@@ -1,0 +1,59 @@
+---
+title: "A data platform ages faster than you think"
+slug: "half-life-of-data-stack"
+dek: "The architecture choices you make today hold up for about four years, not ten. Budget for that, or pay for the same work later at triple the price."
+cluster: "DATA ENGINEERING"
+tags: ["data-engineering"]
+publishedAt: "December 2025"
+readingTime: 6
+---
+
+import EssayDiagram from '../../../components/visuals/EssayDiagram.astro';
+
+Somewhere in your finance department there is a spreadsheet that spreads the cost of your data platform over ten years. That spreadsheet is fiction. Not because the supplier will disappear, but because of the *assumptions* the platform is built on. Every architecture encodes a set of beliefs about how the world works — what is expensive, what is cheap, who reads the data at the end. Those beliefs stop being true long before the accountants have finished writing the thing off.
+
+I have now built or rebuilt data platforms across three distinct eras — warehouse-centric, lake-centric, and whatever we are calling the current agentic turn. My working number is four years. That is roughly how long an architecture's core assumptions survive contact with the industry. Plan on ten and you will spend years six through nine paying interest on assumptions everybody can see are dead.
+
+<EssayDiagram scene="data-stack-four-year-eras" locale="en" caption="Three eras in fifteen years — each one built on beliefs the next one broke." />
+
+## Why four years
+
+Look at the actual history.
+
+**2010 to 2015, the Hadoop era.** Storage was expensive, so you moved the calculation to wherever the data already sat, and you processed everything overnight in large batches. Then cloud warehouses made storage cheap and inverted all three assumptions.
+
+**2016 to 2021, the modern data stack.** The warehouse sat at the centre of everything, you loaded raw data into it and transformed it there, and the thing reading the result at the end was a dashboard. Then open table formats — ways of storing data that any tool can read, not just the one that wrote it — and machine learning workloads pulled the centre of gravity back out of the warehouse.
+
+**Now.** The current assumptions: a lakehouse underneath — one pool of storage that dashboards and machine learning both read directly — the meaning of the data governed in one place, and humans as the primary consumers. That set is already being stressed by its successor: systems where *agents* are the highest-volume consumers of data, and where "can an LLM safely read this?" is an architectural requirement rather than a curiosity.
+
+None of these transitions destroyed the previous stack overnight, which is why half-life is the right metaphor. It is the term physicists use for how long it takes half of a radioactive material to decay — nothing explodes, it simply becomes less of itself. The old assumptions decay workload by workload, until maintaining them costs more than migrating.
+
+## Buy what lasts, rent what does not
+
+The four-year horizon does not mean "do not invest". It means invest in the parts that survive transitions, and rent the parts that do not.
+
+Three things have survived every transition I have lived through.
+
+**Open formats.** Data held in Parquet or Iceberg-style storage crossed eras intact. Data locked inside a proprietary engine paid an exit tax each time.
+
+**Semantic definitions.** What "revenue" means outlives every engine that computes it. Definitions written as portable code moved across; definitions embedded in a BI tool — the software that draws the dashboards — died with the tool.
+
+**Contracts and lineage.** The discipline of knowing who produces what for whom transfers completely, because it is organisational knowledge wearing technical clothes.
+
+What does *not* survive: engine choices, orchestration frameworks, and whatever sits in the "reverse ETL / activation / observability" aisle this year. Choose them for present value, keep them replaceable, and feel no loyalty.
+
+This is also the honest frame for the agentic wave. I cannot tell you which agent framework wins; nobody can, and the ones who claim to are selling one. I can tell you that agent-readable data — governed definitions, explicit permissions, clean lineage — will be valuable under every possible winner. Build the durable layer; hold the framework loosely.
+
+<EssayDiagram scene="durable-layer-vs-rented-stack" locale="en" caption="The layers worth owning sit underneath the ones worth renting." />
+
+## The uncomfortable budgeting implication
+
+If the half-life is four years, a data platform is not a capital project with a maintenance tail. It is a *continuous* engineering commitment: roughly 15–20% of platform capacity, permanently, spent on evolution. Not on keeping the lights on — on retiring dead assumptions before they compound.
+
+Organisations that budget this way migrate in increments and barely notice the transitions. Organisations that do not budget it do the same work anyway. They just do it all at once, every five or six years, under a programme with the word "transformation" in it, at triple the cost and with a leadership change in the middle.
+
+<EssayDiagram scene="evolution-budget-vs-big-bang" locale="en" caption="The work happens either way. Only the price and the drama are optional." />
+
+The stack you build this year is temporary. The definitions, contracts and formats underneath it do not have to be. Spend accordingly.
+
+*Related: [Open Table Formats](/concepts/open-table-formats), [The Modern Data Stack](/concepts/modern-data-stack), [Schema Evolution and Backwards Compatibility](/concepts/schema-evolution-backwards-compat)*
