@@ -1,12 +1,12 @@
 ---
-import type { CollectionEntry } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Container from '../layout/Container.astro';
 import CinematicIntro from '../brand/CinematicIntro.astro';
 import { localizedPath, type Locale } from '../../data/localized-site';
+import type { LocalizedInsight } from '../../data/insights';
 
-interface Props { locale: Locale; entries: CollectionEntry<'insights'>[]; }
-const { locale, entries } = Astro.props;
+interface Props { locale: Locale; insights: LocalizedInsight[]; }
+const { locale, insights } = Astro.props;
 const pathFor = (path: string) => localizedPath(locale, path);
 
 const copy = {
@@ -57,29 +57,34 @@ const translated: Record<'fr' | 'es', Record<string, { title: string; dek: strin
 };
 
 const order = ['the-case-for-deterministic-guardrails', 'lakehouse-warehouse-mesh', 'designing-teams-for-agentic-operations', 'the-semantic-layer-is-the-new-data-api', 'ten-numbers-ceo-dashboard', 'half-life-of-data-stack', 'tools-are-products', 'data-as-a-product-three-years-on'];
-const slugFor = (entry: CollectionEntry<'insights'>) => entry.data.slug || entry.id;
 const featuredSlug = 'why-most-agent-demos-collapse-in-production';
-const rankFor = (entry: CollectionEntry<'insights'>) => { const rank = order.indexOf(slugFor(entry)); return rank === -1 ? Number.MAX_SAFE_INTEGER : rank; };
-const essays = entries.filter((entry) => slugFor(entry) !== featuredSlug).sort((a, b) => rankFor(a) - rankFor(b));
+const rankFor = (slug: string) => { const rank = order.indexOf(slug); return rank === -1 ? Number.MAX_SAFE_INTEGER : rank; };
+const essays = insights.filter((item) => item.slug !== featuredSlug).sort((a, b) => rankFor(a.slug) - rankFor(b.slug));
+const featured = insights.find((item) => item.slug === featuredSlug);
 const c = copy[locale];
-const englishEntry = (entry: CollectionEntry<'insights'>) => {
+
+const fromEntry = ({ entry }: LocalizedInsight) => {
   const metadata = [
     entry.data.readingTime && `${entry.data.readingTime} MIN`,
     entry.data.publishedAt?.toUpperCase(),
   ].filter((item): item is string => Boolean(item));
   return { title: entry.data.title, dek: entry.data.dek || '', meta: metadata.length > 0 ? metadata.join(' · ') : undefined };
 };
-const localEntry = (entry: CollectionEntry<'insights'>) => locale === 'en' ? englishEntry(entry) : translated[locale][slugFor(entry)] || englishEntry(entry);
+
+// A real translation is authoritative. The hand-written maps below only cover essays
+// that have not been translated yet, and retire as each one lands.
+const localEntry = (item: LocalizedInsight) =>
+  item.translated ? fromEntry(item) : (translated[locale as 'fr' | 'es']?.[item.slug] || fromEntry(item));
 ---
 
 <Layout title={c.title} description={c.description}>
   <section class="knowledge-intro"><Container size="wide"><CinematicIntro eyebrow={c.eyebrow} title={c.heading} summary={c.summary} variant="utility" accent="intelligence"><p>{c.conceptLead} <a href={pathFor('/concepts')}>{c.conceptLink}</a>.</p></CinematicIntro></Container></section>
 
-  <section class="featured"><Container><a href={pathFor('/insights/why-most-agent-demos-collapse-in-production')}><p>{c.featured}</p><h2>{c.featuredTitle}</h2><span class="featured__dek">{c.featuredDek}</span><span class="featured__meta">{c.featuredMeta}</span><span class="featured__action">{c.read} <span aria-hidden="true">→</span></span></a></Container></section>
+  <section class="featured"><Container><a href={pathFor(`/insights/${featuredSlug}`)}><p>{c.featured}</p><h2>{featured?.translated ? featured.entry.data.title : c.featuredTitle}</h2><span class="featured__dek">{featured?.translated ? featured.entry.data.dek : c.featuredDek}</span><span class="featured__meta">{featured?.translated ? localEntry(featured).meta : c.featuredMeta}</span><span class="featured__action">{c.read} <span aria-hidden="true">→</span></span></a></Container></section>
 
   <section class="insight-register" aria-label={c.eyebrow}><Container>
     <div class="filter-row" id="insight-filters" aria-label={c.eyebrow}>{c.filters.map(([key, label], index) => <button class="filter-btn" class:list={{ 'is-active': index === 0 }} data-filter={key} type="button" aria-pressed={index === 0 ? 'true' : 'false'}>{label}</button>)}</div>
-    <div class="insight-rows">{essays.map((entry, index) => { const local = localEntry(entry); return <a class="insight-card" href={pathFor(`/insights/${slugFor(entry)}`)} data-cluster={entry.data.cluster}><span class="insight-card__index">{String(index + 1).padStart(2, '0')}</span><div><p class="insight-card__cluster">{entry.data.cluster}</p><h2>{local.title}</h2></div><p class="insight-card__dek">{local.dek}</p>{local.meta && <span class="insight-card__meta">{local.meta}</span>}<span class="insight-card__arrow" aria-hidden="true">↗</span></a>})}</div>
+    <div class="insight-rows">{essays.map((item, index) => { const local = localEntry(item); return <a class="insight-card" href={pathFor(`/insights/${item.slug}`)} data-cluster={item.entry.data.cluster}><span class="insight-card__index">{String(index + 1).padStart(2, '0')}</span><div><p class="insight-card__cluster">{item.entry.data.cluster}</p><h2>{local.title}</h2></div><p class="insight-card__dek">{local.dek}</p>{local.meta && <span class="insight-card__meta">{local.meta}</span>}<span class="insight-card__arrow" aria-hidden="true">↗</span></a>})}</div>
   </Container></section>
 
   <section class="reference"><Container><div><p>{c.reference}</p><h2>{c.referenceTitle}</h2><span>{c.referenceBody}</span><a href={pathFor('/concepts')}>{c.browse} <span aria-hidden="true">→</span></a></div></Container></section>

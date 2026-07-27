@@ -1,0 +1,61 @@
+---
+title: "Why most AI demos never reach production"
+slug: "why-most-agent-demos-collapse-in-production"
+dek: "You can build something impressive in a weekend. Building something a company can rely on takes a year. Most projects die in the gap between the two."
+cluster: "AGENTIC AI"
+tags: ["agentic-ai"]
+publishedAt: "March 2026"
+readingTime: 6
+---
+
+import EssayDiagram from '../../../components/visuals/EssayDiagram.astro';
+
+Every AI demo I have watched in the last two years follows the same arc. The room is impressed. The prototype books a meeting, writes a summary, or checks an invoice. Someone says "this would save us thousands of hours." A pilot gets approved.
+
+Then, somewhere between month three and month nine, the project quietly drops off the agenda.
+
+The post-mortem almost always blames the model. In my experience, the model was almost never the problem.
+
+<EssayDiagram variant="demo-vs-production" locale="en" caption="A demo asks whether it can. Production asks what happens when it can't." />
+
+## A demo shows the easy path
+
+A demo is the system on its best day: clean input, a friendly operator, and a task chosen precisely because it works. Real use is the opposite. Requests are vague. Nobody has read the manual. People ask for things the system was never built to do.
+
+So a demo answers one question — *can it do the task?* Real use asks a completely different one: **what happens when it doesn't?** Who notices, how quickly, and what has it cost by the time they do?
+
+Most teams cannot answer that, because answering it needs things the demo never needed: a way to test the system, a record of what it did, limits on what it is allowed to touch, and a way to undo a mistake. That is roughly 80% of the real work and 0% of the demo.
+
+## Three ways it falls apart
+
+The projects I have watched fail did so in one of three ways — loudest first.
+
+**Trust.** The system makes one visible mistake in front of the wrong people: an invented number in a report to the board, an email that should never have reached a customer. One of those erases months of goodwill. The system might be right 97% of the time, but the organisation remembers the 3%. That is not irrational — a new colleague who was confidently wrong 3% of the time, in writing, would also lose the room.
+
+**Money.** The pilot ran with twenty people. Production means two thousand. Now someone in finance is asking why the bill has a comma in it, because nobody worked out the cost per task, stored anything for reuse, or sent the easy requests to a cheaper model. A system clearly worth it at demo scale can be clearly not worth it at full scale.
+
+**Ownership.** The quiet one. An innovation team built the prototype, and once it worked nobody could answer the dull questions: who gets called when it breaks? Who checks what it is allowed to do? Who updates it when something underneath changes? A system with no owner slowly rots until somebody switches it off — usually blaming one of the first two, which by then have both happened.
+
+<EssayDiagram variant="three-collapses" locale="en" caption="Three ways an AI project dies — the quietest one is the most common." />
+
+## What the survivors have in common
+
+The systems I have built that are still running share four things. None of them is the choice of model.
+
+**They have fixed limits.** Every action the system can take is listed in advance and enforced outside the model. The model chooses among allowed actions; it never gets to decide what those actions are.
+
+**They are tested on every change.** A set of real tasks with known-good answers, run the way a software team runs tests — because that is exactly what it is.
+
+**They learn from being overruled.** When a person corrects the system, that correction is captured and becomes a new test. The correction path is a feature, not an embarrassment.
+
+**They have an owner with a budget.** A named person whose job includes this system, and a cost line somebody actually reads each month.
+
+<EssayDiagram variant="what-survives" locale="en" caption="Four supports. Not one of them is the model." />
+
+## The uncomfortable part
+
+None of this is exciting, and that is exactly the point. The demo is the easy part now — models are good enough that impressive is cheap. What separates the projects that compound from the ones that collapse is everything around the model: the limits, the testing, the economics, the ownership.
+
+You can build something impressive in a weekend. Building something a company can rely on takes a year. If your plan does not contain that year, you do not have an AI strategy. You have a demo.
+
+*Related: [Deterministic Guardrails](/concepts/deterministic-guardrails), [Agent Evaluation Frameworks](/concepts/agent-evaluation-frameworks), [Production Patterns for Agentic Systems](/concepts/production-patterns-agentic-systems)*

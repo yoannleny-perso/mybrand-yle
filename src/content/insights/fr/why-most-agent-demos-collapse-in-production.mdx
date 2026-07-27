@@ -1,0 +1,61 @@
+---
+title: "Pourquoi la plupart des démos d'IA n'arrivent jamais en production"
+slug: "why-most-agent-demos-collapse-in-production"
+dek: "On construit quelque chose d'impressionnant en un week-end. Construire quelque chose sur quoi une entreprise peut compter prend un an. La plupart des projets meurent entre les deux."
+cluster: "AGENTIC AI"
+tags: ["agentic-ai"]
+publishedAt: "Mars 2026"
+readingTime: 6
+---
+
+import EssayDiagram from '../../../components/visuals/EssayDiagram.astro';
+
+Toutes les démos d'IA que j'ai vues ces deux dernières années suivent le même déroulé. La salle est impressionnée. Le prototype cale un rendez-vous, rédige une synthèse ou vérifie une facture. Quelqu'un lance : « ça nous ferait gagner des milliers d'heures. » Un pilote est validé.
+
+Puis, quelque part entre le troisième et le neuvième mois, le projet disparaît discrètement de l'ordre du jour.
+
+Le bilan accuse presque toujours le modèle. D'après mon expérience, le modèle n'a presque jamais été le problème.
+
+<EssayDiagram variant="demo-vs-production" locale="fr" caption="Une démo demande s'il sait faire. La production demande ce qui se passe quand il échoue." />
+
+## Une démo montre le chemin facile
+
+Une démo, c'est le système dans son meilleur jour : une entrée propre, un opérateur bienveillant et une tâche choisie précisément parce qu'elle fonctionne. La réalité est l'inverse. Les demandes sont floues. Personne n'a lu la notice. On demande au système des choses pour lesquelles il n'a jamais été conçu.
+
+Une démo répond donc à une seule question — *sait-il faire la tâche ?* La réalité en pose une tout autre : **que se passe-t-il quand il échoue ?** Qui s'en aperçoit, en combien de temps, et combien cela a-t-il coûté d'ici là ?
+
+La plupart des équipes ne savent pas répondre, parce que répondre exige ce dont la démo n'a jamais eu besoin : de quoi tester le système, une trace de ce qu'il a fait, des limites sur ce à quoi il a le droit de toucher, et un moyen d'annuler une erreur. Cela représente environ 80 % du vrai travail et 0 % de la démo.
+
+## Trois façons de s'effondrer
+
+Les projets que j'ai vus échouer l'ont fait de trois façons — de la plus bruyante à la plus discrète.
+
+**La confiance.** Le système commet une erreur visible devant les mauvaises personnes : un chiffre inventé dans un rapport au conseil, un e-mail qui n'aurait jamais dû partir chez un client. Une seule suffit à effacer des mois de crédit accumulé. Le système a peut-être raison 97 % du temps, mais l'organisation retient les 3 %. Ce n'est pas irrationnel : un nouveau collègue qui se tromperait 3 % du temps, avec aplomb et par écrit, perdrait lui aussi la salle.
+
+**L'argent.** Le pilote tournait avec vingt personnes. La production, c'est deux mille. Quelqu'un à la finance demande alors pourquoi la facture comporte une virgule — parce que personne n'a calculé le coût par tâche, rien mis en cache, ni envoyé les demandes simples vers un modèle moins cher. Un système clairement rentable à l'échelle d'une démo peut être clairement non rentable à pleine échelle.
+
+**La propriété.** La plus silencieuse. Une équipe innovation a construit le prototype et, une fois qu'il a marché, personne n'a su répondre aux questions ennuyeuses : qui appelle-t-on quand il tombe ? Qui vérifie ce qu'il a le droit de faire ? Qui le met à jour quand une brique en dessous change ? Un système sans responsable se dégrade lentement jusqu'à ce qu'on l'éteigne — en invoquant généralement l'une des deux premières raisons, qui entre-temps se sont toutes les deux produites.
+
+<EssayDiagram variant="three-collapses" locale="fr" caption="Trois façons dont meurt un projet d'IA — la plus silencieuse est la plus fréquente." />
+
+## Ce qu'ont en commun les systèmes qui survivent
+
+Les systèmes que j'ai construits et qui tournent encore partagent quatre traits. Aucun ne concerne le choix du modèle.
+
+**Ils ont des limites fixes.** Chaque action possible est listée à l'avance et imposée à l'extérieur du modèle. Le modèle choisit parmi les actions permises ; il ne décide jamais quelles sont ces actions.
+
+**Ils sont testés à chaque changement.** Un jeu de tâches réelles avec des réponses connues, exécuté comme une équipe logicielle lance ses tests — parce que c'est exactement de cela qu'il s'agit.
+
+**Ils apprennent quand on les corrige.** Quand une personne corrige le système, cette correction est enregistrée et devient un nouveau test. Le chemin de correction est une fonctionnalité, pas une gêne.
+
+**Ils ont un responsable et un budget.** Une personne nommée dont la fiche de poste inclut ce système, et une ligne de coût que quelqu'un lit vraiment chaque mois.
+
+<EssayDiagram variant="what-survives" locale="fr" caption="Quatre appuis. Aucun n'est le modèle." />
+
+## La partie inconfortable
+
+Rien de tout cela n'est spectaculaire, et c'est précisément le sujet. La démo est devenue la partie facile — les modèles sont assez bons pour que l'impressionnant soit bon marché. Ce qui sépare les projets qui capitalisent de ceux qui s'effondrent, c'est tout ce qui entoure le modèle : les limites, les tests, l'économie, la propriété.
+
+On construit quelque chose d'impressionnant en un week-end. Construire quelque chose sur quoi une entreprise peut compter prend un an. Si votre plan ne contient pas cette année-là, vous n'avez pas de stratégie IA. Vous avez une démo.
+
+*À lire aussi : [Garde-fous déterministes](/fr/concepts/deterministic-guardrails), [Frameworks d'évaluation des agents](/fr/concepts/agent-evaluation-frameworks), [Patterns de production pour systèmes agentiques](/fr/concepts/production-patterns-agentic-systems)*

@@ -1,0 +1,61 @@
+---
+title: "Por qué la mayoría de las demos de IA nunca llegan a producción"
+slug: "why-most-agent-demos-collapse-in-production"
+dek: "Construir algo impresionante lleva un fin de semana. Construir algo en lo que una empresa pueda confiar lleva un año. La mayoría de los proyectos mueren entre ambos."
+cluster: "AGENTIC AI"
+tags: ["agentic-ai"]
+publishedAt: "Marzo 2026"
+readingTime: 6
+---
+
+import EssayDiagram from '../../../components/visuals/EssayDiagram.astro';
+
+Todas las demos de IA que he visto en los dos últimos años siguen el mismo guion. La sala queda impresionada. El prototipo agenda una reunión, redacta un resumen o revisa una factura. Alguien dice: «esto nos ahorraría miles de horas». Se aprueba un piloto.
+
+Después, en algún punto entre el tercer y el noveno mes, el proyecto desaparece discretamente del orden del día.
+
+El balance casi siempre culpa al modelo. En mi experiencia, el modelo casi nunca fue el problema.
+
+<EssayDiagram variant="demo-vs-production" locale="es" caption="Una demo pregunta si sabe hacerlo. Producción pregunta qué pasa cuando falla." />
+
+## Una demo enseña el camino fácil
+
+Una demo es el sistema en su mejor día: entrada limpia, un operador amable y una tarea elegida precisamente porque funciona. La realidad es lo contrario. Las peticiones son ambiguas. Nadie ha leído el manual. Se le pide al sistema cosas para las que nunca se diseñó.
+
+Así que una demo responde a una sola pregunta — *¿sabe hacer la tarea?* La realidad plantea otra muy distinta: **¿qué pasa cuando no sabe?** Quién se da cuenta, con qué rapidez y cuánto ha costado para entonces.
+
+La mayoría de los equipos no sabe responder, porque responder exige lo que la demo nunca necesitó: una forma de probar el sistema, un registro de lo que hizo, límites sobre lo que puede tocar y una forma de deshacer un error. Eso es aproximadamente el 80 % del trabajo real y el 0 % de la demo.
+
+## Tres formas de derrumbarse
+
+Los proyectos que he visto fracasar lo hicieron de tres maneras — de la más ruidosa a la más silenciosa.
+
+**La confianza.** El sistema comete un error visible ante las personas equivocadas: una cifra inventada en un informe al consejo, un correo que nunca debió llegar a un cliente. Uno solo borra meses de crédito acumulado. El sistema puede acertar el 97 % de las veces, pero la organización recuerda el 3 %. No es irracional: un compañero nuevo que se equivocara el 3 % de las veces, con aplomo y por escrito, también perdería a la sala.
+
+**El dinero.** El piloto funcionaba con veinte personas. Producción son dos mil. Entonces alguien de finanzas pregunta por qué la factura lleva una coma, porque nadie calculó el coste por tarea, ni guardó nada para reutilizarlo, ni envió las peticiones fáciles a un modelo más barato. Un sistema claramente rentable a escala de demo puede ser claramente no rentable a escala real.
+
+**La propiedad.** La silenciosa. Un equipo de innovación construyó el prototipo y, una vez que funcionó, nadie supo responder a las preguntas aburridas: ¿a quién se llama cuando se cae? ¿Quién revisa lo que tiene permitido hacer? ¿Quién lo actualiza cuando cambia algo por debajo? Un sistema sin responsable se degrada lentamente hasta que alguien lo apaga, culpando normalmente a una de las dos primeras razones, que para entonces ya han ocurrido las dos.
+
+<EssayDiagram variant="three-collapses" locale="es" caption="Tres formas en que muere un proyecto de IA — la más silenciosa es la más frecuente." />
+
+## Qué tienen en común los que sobreviven
+
+Los sistemas que he construido y siguen funcionando comparten cuatro rasgos. Ninguno es la elección del modelo.
+
+**Tienen límites fijos.** Cada acción que el sistema puede ejecutar está listada de antemano y se impone fuera del modelo. El modelo elige entre las acciones permitidas; nunca decide cuáles son.
+
+**Se prueban en cada cambio.** Un conjunto de tareas reales con respuestas conocidas, ejecutado como un equipo de software ejecuta sus pruebas — porque es exactamente eso.
+
+**Aprenden cuando se les corrige.** Cuando una persona corrige al sistema, esa corrección se registra y se convierte en una prueba nueva. La vía de corrección es una función, no una vergüenza.
+
+**Tienen un responsable y un presupuesto.** Una persona con nombre cuyo puesto incluye este sistema, y una línea de coste que alguien lee de verdad cada mes.
+
+<EssayDiagram variant="what-survives" locale="es" caption="Cuatro apoyos. Ninguno es el modelo." />
+
+## La parte incómoda
+
+Nada de esto es espectacular, y ese es justo el punto. La demo es ahora la parte fácil — los modelos son lo bastante buenos como para que impresionar salga barato. Lo que separa a los proyectos que capitalizan de los que se derrumban es todo lo que rodea al modelo: los límites, las pruebas, la economía, la propiedad.
+
+Construir algo impresionante lleva un fin de semana. Construir algo en lo que una empresa pueda confiar lleva un año. Si tu plan no contiene ese año, no tienes una estrategia de IA. Tienes una demo.
+
+*Lectura relacionada: [Límites deterministas](/es/concepts/deterministic-guardrails), [Frameworks de evaluación de agentes](/es/concepts/agent-evaluation-frameworks), [Patrones de producción para sistemas agénticos](/es/concepts/production-patterns-agentic-systems)*

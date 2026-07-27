@@ -9,9 +9,11 @@ import type { Locale } from '../../data/localized-site';
 interface Props {
   locale: Locale;
   entry: CollectionEntry<'insights'>;
+  /** False when this locale falls back to the English source; drives the language notice. */
+  translated?: boolean;
 }
 
-const { locale, entry } = Astro.props;
+const { locale, entry, translated = true } = Astro.props;
 const { Content } = await render(entry);
 
 const detailCopy = {
@@ -55,13 +57,13 @@ const metadata = [
       <ArticleFrame eyebrow={copy.kind} title={entry.data.title} dek={entry.data.dek} metadata={metadata} accent="intelligence">
         {entry.data.heroImage && <figure class="article-image"><img src={entry.data.heroImage} alt="" /></figure>}
 
-        {copy.notice && (
+        {!translated && copy.notice && (
           <aside class="language-notice" aria-label={copy.noticeLabel}>
             <span lang="en">EN</span><p>{copy.notice}</p>
           </aside>
         )}
 
-        <div lang="en"><Prose><Content /></Prose></div>
+        {translated ? <Prose><Content /></Prose> : <div lang="en"><Prose><Content /></Prose></div>}
 
         <footer class="article-footer">
           <img src="/images/portrait-960.webp" alt="Yoann Leny" width="960" height="1280" loading="lazy" decoding="async" />

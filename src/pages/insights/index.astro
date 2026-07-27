@@ -1,6 +1,6 @@
 ---
-import { getCollection } from 'astro:content';
 import InsightsIndex from '../../components/pages/InsightsIndex.astro';
-const entries = await getCollection('insights');
+import { localizedInsights } from '../../data/insights';
+const insights = await localizedInsights('en');
 ---
-<InsightsIndex locale="en" entries={entries} />
+<InsightsIndex locale="en" insights={insights} />

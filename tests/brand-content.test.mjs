@@ -84,7 +84,9 @@ test('keeps knowledge routes collection-backed and delegates content rendering',
     'src/pages/es/insights/index.astro',
   ]) {
     const route = read(routePath);
-    assert.ok(route.includes("getCollection('insights')"), `${routePath} must resolve insights`);
+    // Insights resolve through the shared locale helper so each locale gets its own
+    // translation, falling back to the English source when one does not exist yet.
+    assert.ok(route.includes('localizedInsights('), `${routePath} must resolve insights`);
     assert.ok(route.includes('InsightsIndex'), `${routePath} must delegate the index`);
   }
 
@@ -153,8 +155,11 @@ test('contains long knowledge code blocks without page-level overflow', () => {
 
 test('keeps the insights collection authoritative beyond the legacy ordering', () => {
   const index = read('src/components/pages/InsightsIndex.astro');
-  assert.ok(index.includes("entries.filter((entry) => slugFor(entry) !== featuredSlug)"));
-  assert.ok(index.includes('translated[locale][slugFor(entry)] ||'));
+  assert.ok(index.includes('insights.filter((item) => item.slug !== featuredSlug)'));
+  // A real translation always wins; the hand-written maps only cover essays not yet
+  // translated, so they must stay a fallback rather than the primary source.
+  assert.ok(index.includes('item.translated ? fromEntry(item)'));
+  assert.match(index, /translated\[locale as 'fr' \| 'es'\]\?\.\[item\.slug\] \|\| fromEntry\(item\)/);
 });
 
 test('initializes knowledge filters once per view-transition document', () => {
@@ -558,6 +563,46 @@ test('keeps controlled-vibrant product source free of legacy glass and glow', ()
   ]) assert.equal(existsSync(dormant), false, `${dormant} must not retain unreachable legacy styling`);
 });
 
+test('keeps every essay reachable in every locale', () => {
+  const slugOf = (file) => (read(file).match(/^slug:\s*"([^"]+)"/m) || [])[1];
+  const english = walk('src/content/insights/en').filter((path) => /\.mdx?$/.test(path));
+
+  assert.ok(english.length > 0, 'the English set is the canonical essay list');
+
+  for (const locale of ['fr', 'es']) {
+    const dir = `src/content/insights/${locale}`;
+    if (!existsSync(dir)) continue;
+    // A translation may be missing — the route falls back to English and shows a notice.
+    // What must never happen is a translation whose slug no consumer can resolve.
+    const englishSlugs = new Set(english.map(slugOf));
+    for (const file of walk(dir).filter((path) => /\.mdx?$/.test(path))) {
+      const slug = slugOf(file);
+      assert.ok(slug, `${file} must declare a slug`);
+      assert.ok(englishSlugs.has(slug), `${file} has slug "${slug}" with no English source`);
+    }
+  }
+});
+
+test('localizes essay diagrams rather than hardcoding one language', () => {
+  const diagram = read('src/components/visuals/EssayDiagram.astro');
+
+  for (const locale of ['en', 'fr', 'es']) {
+    assert.match(diagram, new RegExp(`^\\s{2}${locale}: \\{`, 'm'), `${locale} label dictionary`);
+  }
+  assert.ok(diagram.includes('const L = dict[locale] ?? dict.en'), 'labels resolve per locale');
+  // Same motion grammar as CaseDiagram, so the global reduced-motion and no-JS
+  // fallbacks already cover these diagrams too.
+  assert.ok(diagram.includes('diagram-draw'), 'draw-in animation hook');
+  assert.ok(diagram.includes('aria-hidden="true"'), 'decorative svg is hidden from assistive tech');
+  assert.ok(diagram.includes('figcaption'), 'the caption carries the meaning instead');
+
+  for (const locale of ['en', 'fr', 'es']) {
+    const essay = read(`src/content/insights/${locale}/why-most-agent-demos-collapse-in-production.mdx`);
+    assert.ok(essay.includes(`locale="${locale}"`), `${locale} essay passes its own locale to diagrams`);
+    assert.equal((essay.match(/<EssayDiagram/g) || []).length, 3, `${locale} essay keeps all three diagrams`);
+  }
+});
+
 test('names both concept filter dimensions in every locale', () => {
   const source = read('src/components/pages/ConceptsIndex.astro');
 
@@ -575,7 +620,8 @@ test('names both concept filter dimensions in every locale', () => {
 });
 
 test('gives every shared component a live consumer', () => {
-  const sources = walk('src').filter((path) => /\.(astro|tsx|ts)$/.test(path));
+  // .mdx counts as a consumer: essays import diagram components directly.
+  const sources = walk('src').filter((path) => /\.(astro|tsx|ts|mdx)$/.test(path));
   const specifiers = new Set(
     sources
       .flatMap((path) => [...read(path).matchAll(/from\s+'([^']+)'/g)].map(([, specifier]) => specifier))

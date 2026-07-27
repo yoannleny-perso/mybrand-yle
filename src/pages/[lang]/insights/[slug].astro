@@ -1,12 +1,22 @@
 ---
-import { getCollection } from 'astro:content';
 import InsightDetail from '../../../components/pages/InsightDetail.astro';
+import { localizedInsights } from '../../../data/insights';
 import type { Locale } from '../../../data/localized-site';
 
 export async function getStaticPaths() {
-  const insights = await getCollection('insights');
-  return (['fr', 'es'] as const).flatMap((locale) => insights.map((entry) => ({ params: { lang: locale, slug: entry.data.slug || entry.id }, props: { entry, locale } })));
+  const locales = ['fr', 'es'] as const satisfies readonly Locale[];
+  const perLocale = await Promise.all(
+    locales.map(async (locale) => {
+      const insights = await localizedInsights(locale);
+      return insights.map(({ entry, slug, translated }) => ({
+        params: { lang: locale, slug },
+        props: { entry, locale, translated },
+      }));
+    }),
+  );
+  return perLocale.flat();
 }
-const { entry, locale } = Astro.props as { entry: Awaited<ReturnType<typeof getCollection<'insights'>>>[number]; locale: Locale };
+
+const { entry, locale, translated } = Astro.props;
 ---
-<InsightDetail locale={locale} entry={entry} />
+<InsightDetail locale={locale} entry={entry} translated={translated} />

@@ -32,7 +32,14 @@ const caseStudiesCollection = defineCollection({
 });
 
 const insightsCollection = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: "./src/content/insights" }),
+  // Essays are translated, so the same `slug` appears once per locale folder. The loader
+  // would otherwise derive the id from that shared `slug` and collapse all three into one
+  // entry, so ids stay path-based (`fr/<slug>`) to keep every translation distinct.
+  loader: glob({
+    pattern: '**/*.{md,mdx}',
+    base: "./src/content/insights",
+    generateId: ({ entry }) => entry.replace(/\.(md|mdx)$/, ''),
+  }),
   schema: z.object({
     title: z.string(),
     slug: z.string().optional(),

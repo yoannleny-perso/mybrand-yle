@@ -1,11 +1,11 @@
 ---
-import { getCollection } from 'astro:content';
 import InsightDetail from '../../components/pages/InsightDetail.astro';
+import { localizedInsights } from '../../data/insights';
 
 export async function getStaticPaths() {
-  const insights = await getCollection('insights');
-  return insights.map((entry) => ({ params: { slug: entry.data.slug || entry.id }, props: { entry } }));
+  const insights = await localizedInsights('en');
+  return insights.map(({ entry, slug, translated }) => ({ params: { slug }, props: { entry, translated } }));
 }
-const { entry } = Astro.props;
+const { entry, translated } = Astro.props;
 ---
-<InsightDetail locale="en" entry={entry} />
+<InsightDetail locale="en" entry={entry} translated={translated} />
