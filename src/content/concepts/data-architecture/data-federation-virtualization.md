@@ -3,7 +3,7 @@ title: "Data Federation and Virtualization"
 slug: "data-federation-virtualization"
 cluster: "data-architecture"
 depth: "intermediate"
-definition: "Querying data where it lives across multiple systems through a unified virtual layer, instead of physically copying it into a central warehouse."
+definition: "Federation lets one query combine data from several systems. Virtualization presents them through a common interface."
 readingTime: "8 min"
 lastReviewed: "2026-Q2"
 ---

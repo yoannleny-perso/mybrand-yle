@@ -3,7 +3,7 @@ title: "Open Table Formats — Iceberg, Delta, Hudi"
 slug: "open-table-formats"
 cluster: "data-architecture"
 depth: "advanced"
-definition: "Open metadata layers built on top of Parquet that bring transactional guarantees, schema evolution, time travel, and indexing to lakehouse storage."
+definition: "Iceberg, Delta Lake and Hudi use metadata to turn collections of files into tables with version history and transactional updates."
 readingTime: 12
 lastReviewed: "2026-03-15"
 ---
@@ -61,7 +61,7 @@ Hudi was designed at Uber for a specific use case: incremental ingestion with fr
 | **Streaming + batch unification** | Strong via Flink + Spark | Strongest within Databricks | Strong (designed for it) |
 | **Future trajectory** | Industry-default open standard | Catching up via UniForm interop | Specialized — high-mutation workloads |
 
-**Iceberg.** The clearest winner of the open-format war as of 2026, by virtue of broadest engine support and vendor neutrality. Both Snowflake and Databricks have publicly committed to first-class Iceberg support; AWS, GCP, and most independent vendors already provide it. The bet has narrowed: choosing Iceberg in 2026 is the lowest-regret decision for new builds.
+**Iceberg.** A strong choice when several query engines need to read the same tables. Both Snowflake and Databricks have publicly committed to first-class Iceberg support; AWS, GCP, and most independent vendors already provide it. The bet has narrowed: choosing Iceberg in 2026 is the lowest-regret decision for new builds.
 
 **Delta Lake.** Still the right answer if you are committed to the Databricks platform — performance, tooling, and Unity Catalog integration are tightest there. Delta UniForm (which exposes Delta tables as Iceberg-compatible) softens the lock-in concern significantly. For any non-Databricks centric build in 2026, Iceberg is the safer choice.
 

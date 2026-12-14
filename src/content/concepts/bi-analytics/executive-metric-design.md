@@ -3,7 +3,7 @@ title: "Executive Metric Design"
 slug: "executive-metric-design"
 cluster: "bi-analytics"
 depth: "intermediate"
-definition: "Selecting, defining, and operationalizing the small set of metrics that drive executive decisions — distinct from the operational metrics teams use day-to-day."
+definition: "An executive metric should have a precise definition, a named owner and a decision it can change."
 readingTime: "8 min"
 lastReviewed: "2026-Q2"
 ---
@@ -38,7 +38,7 @@ The structure I use, in roughly this order.
 
 **Pair every metric with a benchmark.** Plan, prior period, peer set. A number with no benchmark is decoration.
 
-**Define the change-management process.** Metrics change. New ones are added; old ones are deprecated. Have a process — quarterly review, formal proposal, named approval. Otherwise the set drifts.
+**Define the change-management process.** Metrics change. New ones are added; old ones are deprecated. Have a process — quarterly review, formal proposal, named approval. Otherwise, the set drifts.
 
 ## Vendor comparison
 

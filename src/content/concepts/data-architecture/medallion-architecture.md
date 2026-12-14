@@ -3,7 +3,7 @@ title: "Medallion Architecture"
 slug: "medallion-architecture"
 cluster: "data-architecture"
 depth: "intermediate"
-definition: "A three-zone data architecture — bronze, silver, gold — that separates raw, refined, and business-ready data within a single lakehouse."
+definition: "A lakehouse organized in three layers keeps raw records, validated data and business metrics separate."
 readingTime: 11
 lastReviewed: "2026-03-15"
 ---
@@ -16,7 +16,7 @@ The pattern was popularized by Databricks but the underlying idea predates the n
 
 ## Why it matters
 
-Most lakehouse implementations fail not because the technology is wrong but because there is no architectural discipline about *where data lives in its lifecycle*. Without zones, raw data, half-cleaned data, and trusted KPIs all sit in the same flat namespace, and consumers cannot tell which is which. Trust collapses. Costs rise. Re-processing becomes a nightmare because nobody knows what is safe to drop.
+A lakehouse becomes hard to use when teams cannot tell how far a dataset has progressed through the checks it needs. Without zones, raw data, half-cleaned data, and trusted KPIs all sit in the same flat namespace, and consumers cannot tell which is which. Trust collapses. Costs rise. Re-processing becomes a nightmare because nobody knows what is safe to drop.
 
 The medallion architecture solves this with three guarantees:
 
@@ -56,9 +56,9 @@ The medallion pattern is implementable on any modern lakehouse. The differences 
 
 | Aspect | Databricks | Snowflake | BigQuery |
 |---|---|---|---|
-| **Storage model** | Delta Lake (open) on cloud object storage | Proprietary FDN format on cloud object storage; Iceberg tables in preview/GA | BigLake on GCS, with native BigQuery storage; supports Iceberg |
+| **Storage model** | Delta Lake (open) on cloud object storage | Native Snowflake tables or Apache Iceberg tables | Native BigQuery storage or Iceberg tables on Cloud Storage |
 | **Compute model** | Spark-based clusters; serverless SQL warehouses; Photon engine | Auto-scaling virtual warehouses; serverless and dedicated | Fully serverless; slot-based billing or on-demand |
-| **Pricing posture** | DBU consumption + cloud infra | Credit consumption (compute) + storage | On-demand bytes scanned or flat-rate slots |
+| **Pricing posture** | DBU consumption + cloud infra | Credit consumption (compute) + storage | On-demand bytes scanned or reserved capacity |
 | **Best for** | Heavy ML/AI workloads, data engineering teams comfortable with code | Analytics teams that prize SQL ergonomics and zero-ops | Teams already on GCP, ad-hoc analytics, ML through Vertex |
 | **Watch out for** | Cluster management overhead; ML/SQL split if not careful | Egress and storage cost on very large bronze layers | Slot contention under concurrent load; pricing surprises |
 | **My experience** | Primary platform on most engagements | Used as the warehouse layer in hybrid stacks | Used in GCP-native organizations |

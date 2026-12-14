@@ -7,5 +7,10 @@
     "strict": true,
     "target": "ES2022"
   },
-  "files": ["decision-trace.contract.ts"]
+  "files": [
+    "decision-trace.contract.ts",
+    "../../src/components/visuals/polaris-tour.ts",
+    "../../src/data/achievements.ts",
+    "../../src/data/polaris.ts"
+  ]
 }

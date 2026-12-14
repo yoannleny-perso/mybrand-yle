@@ -3,7 +3,7 @@ title: "Multi-Agent Orchestration"
 slug: "multi-agent-orchestration"
 cluster: "agentic-ai"
 depth: "core"
-definition: "Coordinating multiple specialized agents to solve a problem together — through hierarchical orchestrator-worker patterns, peer-to-peer collaboration, or graph-based state machines."
+definition: "Orchestration divides a task among specialized agents and brings their results together."
 readingTime: "10 min"
 lastReviewed: "2026-Q2"
 ---
@@ -55,7 +55,7 @@ The cross-cutting concerns:
 | **Anthropic / MCP-native** | Single-agent + tool-rich; orchestrator pattern via app code | Tool-heavy multi-agent backed by Claude |
 | **Temporal + LLM** | Graph + durable workflows | Long-running multi-agent with replay and durability |
 
-**LangGraph** is the production default for multi-agent in 2026. The graph state machine model handles the things that matter in production — explicit state, durability, retry semantics, observability — better than the alternatives. The learning curve is real but pays back.
+**LangGraph** is my starting point for multi-agent workflows in production. The graph state machine model handles the things that matter in production — explicit state, durability, retry semantics, observability — better than the alternatives. The learning curve is real but pays back.
 
 **CrewAI** is the right answer for prototyping multi-agent ideas quickly. Role-based agents with sensible defaults get you to a demo fast. I treat CrewAI prototypes as exploration; for production I usually rebuild on LangGraph.
 

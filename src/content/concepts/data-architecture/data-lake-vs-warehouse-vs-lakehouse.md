@@ -3,7 +3,7 @@ title: "Data Lake vs Data Warehouse vs Lakehouse"
 slug: "data-lake-vs-warehouse-vs-lakehouse"
 cluster: "data-architecture"
 depth: "intermediate"
-definition: "Three storage and compute paradigms — schema-on-read, schema-on-write, and the convergent model that combines both — each fit for different organizational profiles."
+definition: "A lake stores files, a warehouse organizes analytical tables and a lakehouse adds table management to a lake."
 readingTime: 9
 lastReviewed: "2026-03-15"
 ---

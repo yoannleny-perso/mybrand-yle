@@ -1,0 +1,13 @@
+---
+import { getAchievements } from '../../data/achievements';
+import type { Locale } from '../../data/localized-site';
+
+interface Props { name: string; locale: Locale }
+const { name, locale } = Astro.props;
+const href = getAchievements(locale).find(project => project.name === name)?.href;
+---
+{href ? <a href={href}>{name}<span aria-hidden="true">↗</span></a> : name}
+<style>
+  a { display: inline-flex; align-items: center; gap: .35rem; min-height: 24px; color: var(--ink-1000); text-decoration: underline var(--signal-intelligence) 2px; text-underline-offset: .25rem; }
+  a:hover, a:focus-visible { text-decoration-color: currentColor; }
+</style>

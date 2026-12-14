@@ -3,7 +3,7 @@ title: "The Modern Data Stack"
 slug: "modern-data-stack"
 cluster: "data-architecture"
 depth: "foundational"
-definition: "The cloud-native, modular set of tools — ELT, warehouse, transformation, semantic layer, BI — that replaced monolithic data platforms in the 2015-2020 decade."
+definition: "A modular data platform separates ingestion, storage, transformation and reporting so teams can change one part at a time."
 readingTime: 7
 lastReviewed: "2026-03-15"
 ---

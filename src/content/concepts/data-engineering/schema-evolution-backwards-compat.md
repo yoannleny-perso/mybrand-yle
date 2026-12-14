@@ -3,7 +3,7 @@ title: "Schema Evolution and Backwards Compatibility"
 slug: "schema-evolution-backwards-compat"
 cluster: "data-engineering"
 depth: "intermediate"
-definition: "How to change the shape of data over time — adding columns, renaming fields, deprecating tables — without breaking the consumers downstream."
+definition: "Backward compatibility lets a data structure evolve while existing applications continue to read it correctly."
 readingTime: "7 min"
 lastReviewed: "2026-Q2"
 ---
@@ -66,7 +66,7 @@ For event streaming, **Confluent Schema Registry** remains the practical default
 
 ## Yoann's take
 
-*The discipline I enforce: every schema change is a pull request, every breaking change is parallel-pattern migration, every consumer-facing schema has a contract in the producer's repo. The tooling helps but does not substitute for the discipline. I have seen teams with Schema Registry deployed and ignored — producers find ways around it because nobody enforces the operating model. The unlock is making schema discipline part of code review culture, not a tool you install. On lakehouse platforms my default is Iceberg specifically because its schema evolution model is the most forgiving, which lowers the cost of mistakes.*
+*The discipline I enforce: every schema change is a pull request, every breaking change is parallel-pattern migration, every consumer-facing schema has a contract in the producer's repo. The tooling helps but does not substitute for the discipline. I have seen teams with Schema Registry deployed and ignored — producers find ways around it because nobody enforces the operating model. The key is to review schema changes during code review culture, not a tool you install. On lakehouse platforms my default is Iceberg specifically because its schema evolution model is the most forgiving, which lowers the cost of mistakes.*
 
 *— Yoann*
 

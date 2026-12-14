@@ -3,7 +3,7 @@ title: "Memory in Agents"
 slug: "memory-in-agents"
 cluster: "agentic-ai"
 depth: "core"
-definition: "How agentic systems remember — within a single run (working memory), across runs (long-term memory), and across users (shared knowledge) — and what each layer is good and bad at."
+definition: "An agent’s memory determines which information stays available during a task, across visits or within an authorized group."
 readingTime: "9 min"
 lastReviewed: "2026-Q2"
 ---

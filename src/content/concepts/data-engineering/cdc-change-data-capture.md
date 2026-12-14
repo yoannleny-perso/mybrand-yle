@@ -3,7 +3,7 @@ title: "Change Data Capture (CDC)"
 slug: "cdc-change-data-capture"
 cluster: "data-engineering"
 depth: "core"
-definition: "Capturing every insert, update, and delete from an operational database in near real-time, instead of polling for changes on a schedule."
+definition: "Change data capture (CDC) records inserts, updates and deletions so other systems can follow changes in a database."
 readingTime: "8 min"
 lastReviewed: "2026-Q2"
 ---

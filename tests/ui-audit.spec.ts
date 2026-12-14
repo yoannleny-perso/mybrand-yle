@@ -20,6 +20,9 @@ const templateRoutes = [
   { path: '/work', template: 'work-index-en' },
   { path: '/fr/work', template: 'work-index-fr' },
   { path: '/es/work', template: 'work-index-es' },
+  { path: '/work/polaris/', template: 'polaris-en' },
+  { path: '/fr/work/polaris/', template: 'polaris-fr' },
+  { path: '/es/work/polaris/', template: 'polaris-es' },
   { path: '/work/enterprise-medallion-stack', template: 'work-detail-en' },
   { path: '/fr/work/enterprise-medallion-stack', template: 'work-detail-fr' },
   { path: '/es/work/enterprise-medallion-stack', template: 'work-detail-es' },
@@ -51,6 +54,8 @@ const templateRoutes = [
   { path: '/fr/concepts/medallion-architecture', template: 'concept-detail-fr' },
   { path: '/es/concepts/medallion-architecture', template: 'concept-detail-es' },
   { path: '/decisions', template: 'decisions' },
+  { path: '/fr/decisions', template: 'decisions-fr' },
+  { path: '/es/decisions', template: 'decisions-es' },
   { path: '/privacy', template: 'privacy-en' },
   { path: '/fr/privacy', template: 'privacy-fr' },
   { path: '/es/privacy', template: 'privacy-es' },
@@ -150,6 +155,77 @@ for (const { path, template } of templateRoutes) {
     expect(errors, `${path} runtime errors`).toEqual([]);
   });
 }
+
+test('Polaris links to the localized tour and shows what the evidence changes', async ({ page }) => {
+  const errors = collectRuntimeErrors(page);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const prefix of ['', '/fr', '/es']) {
+    await page.goto(prefix + '/work/');
+    const polaris = page.locator('a.mission-row', { hasText: 'Polaris' });
+    await expect(polaris).toHaveAttribute('href', prefix + '/work/polaris/');
+    await polaris.click();
+    const tour = page.locator('polaris-tour[data-ready]');
+    await expect(page.locator('a[download]')).toHaveAttribute('href', '/media/polaris/Polaris-' + (prefix.slice(1) || 'en') + '.mp4');
+    await expect(tour.locator('[data-play]')).toBeHidden();
+    await expect(tour.locator('.results li')).toHaveCount(4);
+    await tour.locator('[data-step="0"]').press('ArrowRight');
+    await expect(tour.locator('[data-evidence="0"]')).toContainText('Use SQL');
+    await tour.locator('[data-probe="1"]').click();
+    await expect(tour.locator('[data-evidence="1"]')).toContainText('Tableau is not required.');
+    await expect(tour.locator('[data-verdict]')).toHaveAttribute('data-verdict', 'reject');
+    await tour.locator('[data-probe="2"]').click();
+    await expect(tour.locator('[data-evidence="2"]')).toBeVisible();
+    await expect(tour.locator('blockquote[lang="en"]:visible')).toHaveCount(0);
+    await tour.locator('[data-step="2"]').click();
+    const score = tour.locator('[data-score]');
+    await expect(score).toHaveText('51');
+    await tour.locator('[data-week]').click();
+    await expect(score).toHaveText('69');
+    await expect(page.locator('[data-profile]')).toHaveAttribute('src', /complete\.png$/);
+    await tour.locator('[data-week]').click();
+    await expect(score).toHaveText('51');
+    await expect(page.locator('[data-profile]')).toHaveAttribute('src', /unknown\.png$/);
+    const enlarge = page.locator('.shot button').nth(1);
+    await enlarge.click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog.locator('img')).toHaveAttribute('src', /skills\.png$/);
+    await dialog.locator('[data-zoom]').click();
+    await expect(dialog.locator('.viewer.actual')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await expect(enlarge).toBeFocused();
+  }
+  expect(errors).toEqual([]);
+});
+
+test('Polaris plays once, can pause and replay, and stops on interaction', async ({ page }) => {
+  await page.goto('/work/polaris/');
+  const tour = page.locator('polaris-tour[data-ready]');
+  const play = tour.locator('[data-play]');
+  await tour.scrollIntoViewIfNeeded();
+  await expect(play).toHaveAccessibleName('Pause animation');
+  await play.click();
+  await expect(play).toHaveAccessibleName('Play animation');
+  await play.click();
+  for (const frame of ['[data-evidence="0"]', '[data-evidence="1"]', '[data-evidence="2"]', '[data-week]', '[data-week] [data-filled]', '[data-replay]']) {
+    await tour.locator('[aria-pressed=true] .progress').evaluate(line => line.getAnimations()[0].finish());
+    await expect(tour.locator(frame)).toBeVisible();
+  }
+  await expect(play).toHaveAccessibleName('Replay animation');
+  await play.click();
+  await expect(tour.locator('.brief')).toBeVisible();
+  await tour.locator('[data-step="1"]').click();
+  await expect(play).toHaveAccessibleName('Play animation');
+});
+
+test('Polaris keeps the explanation and screenshots accessible without scripts', async ({ page }) => {
+  await page.route('**/*', route => route.request().resourceType() === 'script' ? route.abort() : route.continue());
+  await page.goto('/fr/work/polaris/');
+  await expect(page.locator('polaris-tour .scene:visible')).toHaveCount(3);
+  await expect(page.locator('[data-evidence]:visible')).toHaveCount(3);
+  await expect(page.locator('.shot img:visible')).toHaveCount(3);
+  await expect(page.locator('polaris-tour button:visible, .shot button:visible')).toHaveCount(0);
+});
 
 test('the concept toolbar never hides behind the fixed header', async ({ page }) => {
   await page.goto('/fr/concepts', { waitUntil: 'networkidle' });
@@ -490,4 +566,55 @@ test('the mobile menu enters the viewport, preserves scroll, and closes with Esc
 
   const afterCloseScrollY = await page.evaluate(() => window.scrollY);
   expect(Math.abs(afterCloseScrollY - beforeOpen.scrollY)).toBeLessThanOrEqual(2);
+});
+
+
+test('illustrated concepts support pointer, keyboard and section navigation', async ({ page }) => {
+  await page.goto('/fr/concepts/medallion-architecture/');
+  const example = page.locator('.example');
+  await example.locator('.pin').nth(1).click();
+  const options = example.getByRole('radio');
+  await expect(options.nth(1)).toBeChecked();
+  await options.nth(1).press('ArrowRight');
+  await expect(options.nth(2)).toBeChecked();
+  await expect(example.locator('.option p:visible')).toHaveCount(1);
+  await page.locator('.contents summary').click();
+  await page.locator('.contents ol a').nth(1).click();
+  await expect(page.locator('.prose-content h2').nth(1)).toBeInViewport();
+  if (await page.locator('#mobile-menu-btn').isVisible()) await page.locator('#mobile-menu-btn').click();
+  await page.locator('[data-lang-switch="es"]:visible').click();
+  await page.waitForURL(/\/es\/concepts\/medallion-architecture\//);
+  await expect(page.locator('.prose-content h2').nth(1)).toBeInViewport();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+});
+
+test('concept search accepts unaccented keywords and resets filters on topic jumps', async ({ page }) => {
+  await page.goto('/fr/concepts/');
+  const search = page.locator('#search-input');
+  await search.fill('medaillon');
+  await expect(page.locator('.concept-item[data-slug="medallion-architecture"]')).toBeVisible();
+  await search.fill('data mesh');
+  await expect(page.locator('.concept-item[data-slug="data-mesh"]')).toBeVisible();
+  await search.fill('nosuchconcept123');
+  await expect(page.locator('#no-results')).toBeVisible();
+  await page.locator('.concept-map a').last().click();
+  await expect(search).toHaveValue('');
+  await expect(page.locator('#cluster-04 h2')).toBeInViewport();
+});
+
+test('controls for decisions and diagrams work without JavaScript', async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+  await page.goto(baseURL + '/es/decisions/');
+  await page.locator('.verdicts label').last().click();
+  await expect(page.locator('.decision-register article:visible').first()).toHaveAttribute('data-grade', 'wrong');
+  await expect(page.locator('.decision-register article:not([data-grade="wrong"]):visible')).toHaveCount(0);
+  await page.goto(baseURL + '/es/work/enterprise-medallion-stack/');
+  const svg = page.locator('.case-diagram [data-canvas] svg');
+  const width = await svg.evaluate(node => node.getBoundingClientRect().width);
+  await page.locator('[data-enlarge]').check();
+  expect(await svg.evaluate(node => node.getBoundingClientRect().width)).toBeGreaterThan(width);
+  await page.goto(baseURL + '/es/concepts/medallion-architecture/');
+  await page.locator('.pin').last().click();
+  await expect(page.locator('.option p').last()).toBeVisible();
+  await page.close();
 });

@@ -1,6 +1,6 @@
 # Yoann Leny — Brand Site
 
-A multilingual, recruiter-first portfolio for Yoann Leny's Data & AI leadership practice. Built with Astro, TypeScript, React islands, and Tailwind CSS.
+A multilingual, recruiter-first portfolio for Yoann Leny's Data & AI leadership practice. Built with Astro, TypeScript and Tailwind CSS.
 
 ## Local development
 
@@ -16,21 +16,26 @@ The development server is available at `http://localhost:4321/` by default.
 ## Quality checks
 
 ```sh
-npm test
-npm run build
+npx playwright install chromium
+npm run test:all
 ```
 
-`npm test` validates the localized page-parity contract, achievement content, recruiter signals, browser-language routing, portrait delivery, accessibility hooks, social artwork, and responsive display scale. `npm run build` renders the complete English, French, and Spanish static site.
+This runs the content tests, TypeScript checks, production build, full static-site audit and Playwright interaction tests. The static audit uses a temporary preview server and checks every built route at 320 and 1440 pixels. The interaction suite uses port 4322.
+
+See the [website audit](docs/website-audit.md) and [per-page results](docs/page-audit.csv). To refresh the report after a build, run `npm run test:site -- --report=docs/page-audit.csv`.
 
 ## Content structure
 
-- `src/data/localized-site.ts` — shared English, French, and Spanish copy for the recruiter homepage and Work index.
-- `src/data/achievements.ts` — localized achievement placeholders shared by the homepage and Work index.
-- `src/components/pages/RecruiterHome.astro` and `WorkIndex.astro` — shared page renderers; locale routes remain thin wrappers so structure cannot drift.
-- `src/content/case-studies/` — production case studies.
-- `src/content/insights/` — long-form writing.
-- `src/content/concepts/` — concept library entries.
-- `src/pages/fr/` and `src/pages/es/` — localized route shells.
+- `src/data/localized-site.ts` holds the English, French and Spanish page copy.
+- `src/data/achievements.ts` contains the projects shown on the homepage and work index. Each unpublished project has a null link.
+- `src/data/polaris.ts` supplies the three editions of the interactive Polaris walkthrough. The example uses a fictional profile. Keep the localized videos in `public/media/polaris/` and the screenshots in `public/images/polaris/` free of personal records.
+- `src/data/decisions.ts` stores the dates, outcomes and localized decision notes.
+- `src/content/case-studies/` contains English case studies at the root and translations in `fr/` and `es/`.
+- `src/content/concepts/` groups English articles by discipline. French and Spanish use the `fr/` and `es/` directories. Add an example in `src/data/concept-examples.ts` for every new topic.
+- `src/content/insights/` stores essays in `en/`, `fr/` and `es/`. Diagram labels live in `src/data/essay-diagrams.ts`.
+- `src/components/pages/` contains shared renderers. The route files supply the locale and content.
+
+Use the same public slug for all three editions of an article. Keep the section order aligned so the language switch can preserve the reader’s position. Prefix internal Markdown links with the destination language on French and Spanish pages.
 
 On the bare `/` route, the first supported language in `navigator.languages` selects English, French, or Spanish. A language chosen from the header is stored as `preferred-lang` and takes precedence on later visits. Direct links to `/fr/` and `/es/` are never redirected.
 

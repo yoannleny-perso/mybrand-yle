@@ -3,7 +3,7 @@ const lang = Astro.currentLocale || 'en';
 
 const translations = {
   en: {
-    tagline: "Data and AI leadership, built for the way organizations really operate.",
+    tagline: "I lead data and AI teams with the day-to-day work of the business in mind.",
     sitemap: "Sitemap",
     work: "Work",
     capabilities: "Capabilities",
@@ -23,7 +23,7 @@ const translations = {
     sub: "Operator. Architect. Builder."
   },
   fr: {
-    tagline: "Leadership Data et IA, conçu pour la façon dont les organisations fonctionnent réellement.",
+    tagline: "Je dirige des équipes de données et d’IA en partant du travail quotidien des métiers.",
     sitemap: "Plan du site",
     work: "Projets",
     capabilities: "Compétences",
@@ -31,7 +31,7 @@ const translations = {
     concepts: "Concepts",
     insights: "Réflexions",
     hire: "Me recruter",
-    decisions: "Journal de décisions (EN)",
+    decisions: "Journal des décisions",
     direct: "Direct",
     email: "E-mail",
     linkedin: "LinkedIn",
@@ -43,7 +43,7 @@ const translations = {
     sub: "Opérateur. Architecte. Bâtisseur."
   },
   es: {
-    tagline: "Liderazgo en datos e IA, creado para la forma en que las organizaciones operan realmente.",
+    tagline: "Dirijo equipos de datos e IA a partir de las necesidades diarias de la empresa.",
     sitemap: "Mapa del sitio",
     work: "Proyectos",
     capabilities: "Competencias",
@@ -51,7 +51,7 @@ const translations = {
     concepts: "Conceptos",
     insights: "Reflexiones",
     hire: "Contrátame",
-    decisions: "Registro de decisiones (EN)",
+    decisions: "Registro de decisiones",
     direct: "Directo",
     email: "Correo",
     linkedin: "LinkedIn",
@@ -91,7 +91,7 @@ const getLangPath = (path: string) => {
         <a href={getLangPath('/about')} class="hover:text-paper-50 transition-colors">{t.about}</a>
         <a href={getLangPath('/concepts')} class="hover:text-paper-50 transition-colors">{t.concepts}</a>
         <a href={getLangPath('/insights')} class="hover:text-paper-50 transition-colors">{t.insights}</a>
-        <a href="/decisions" class="hover:text-paper-50 transition-colors">{t.decisions}</a>
+        <a href={getLangPath('/decisions')} class="hover:text-paper-50 transition-colors">{t.decisions}</a>
       </div>
       
       <!-- Column 2: Direct -->

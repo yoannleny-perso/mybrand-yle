@@ -1,0 +1,91 @@
+---
+interface Props { subject: string }
+const { subject } = Astro.props;
+---
+<svg class="topic-mark" viewBox="0 0 164 110" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <g fill="currentColor" opacity=".25" stroke="none">
+    {Array.from({ length: 77 }, (_, i) => <circle cx={7 + (i % 11) * 15} cy={10 + Math.floor(i / 11) * 15} r=".85" />)}
+  </g>
+  {subject === 'data-architecture' && <>
+    <path d="M17 69 82 38 147 69 82 101Z" fill="var(--surface)"/>
+    <path d="M17 53 82 22 147 53 82 85Z" fill="var(--surface)"/>
+    <g class="lift">
+      <path d="M17 37 82 6 147 37 82 69Z" fill="var(--signal-intelligence)"/>
+      <path d="M50 22 115 53M50 53 115 22M82 6V69"/>
+    </g>
+  </>}
+  {subject === 'data-engineering' && <>
+    <path d="M17 22H35Q50 22 50 37T65 52H142M17 84H35Q50 84 50 68T65 52M17 52H50" />
+    {[22,52,84].map((y) => <circle cx="17" cy={y} r="9" fill="var(--surface)"/>)}
+    <rect x="65" y="30" width="39" height="44" rx="5" fill="var(--signal-outcome)"/>
+    <path d="M77 44 85 52 77 60M90 44 98 52 90 60"/>
+    <circle class="slide" cx="137" cy="52" r="13" fill="var(--signal-change)"/>
+  </>}
+  {subject === 'bi-analytics' && <>
+    <path d="M18 15V92H150M18 35H142M18 65H142" opacity=".5"/>
+    <path d="M33 92V69H51V92M65 92V47H83V92M97 92V59H115V92M129 92V28H147V92" fill="var(--signal-outcome)"/>
+    <g class="lift"><path d="M42 53 74 29 106 41 138 13"/><circle cx="138" cy="13" r="6" fill="var(--signal-change)"/></g>
+  </>}
+  {subject === 'agentic-ai' && <>
+    <path d="M40 41C57-3 121 3 128 47L134 34M128 47 114 38M125 68C111 109 46 106 35 63L29 77M35 63 49 73"/>
+    <circle cx="32" cy="49" r="11" fill="var(--signal-intelligence)"/>
+    <circle cx="132" cy="62" r="11" fill="var(--signal-outcome)"/>
+    <path class="rotate" d="M82 27 109 54 82 81 55 54Z" fill="var(--signal-change)"/>
+    <circle cx="82" cy="54" r="7" fill="var(--surface)"/>
+  </>}
+  {subject === 'groupiq' && <>
+    <path d="M20 30H45V77H20ZM134 30H146V77H134M26 38H38M26 44H38" fill="var(--surface)"/>
+    <rect x="39" y="16" width="92" height="76" rx="5" fill="var(--surface)"/>
+    <path d="M39 32H131M48 24H61M91 45H119M91 55H111M91 65H119M91 75H105"/>
+    <path d="M52 77V60H59V77M64 77V52H71V77" fill="var(--signal-outcome)"/>
+    <path class="lift" d="M76 77V43H83V77Z" fill="var(--signal-intelligence)"/>
+  </>}
+  {subject === 'polaris' && <>
+    <path d="M34 63V49H130V63M82 49V62"/>
+    <path d="M63 23H101V39H63Z" fill="var(--signal-intelligence)"/>
+    <path d="M82 39V49"/>
+    {[34,82,130].map((x) => <g class:list={{ lift: x === 82 }}>
+      <circle cx={x} cy="69" r="9" fill="var(--surface)" />
+      <path d={'M'+(x-18)+' 94q18-32 36 0Z'} fill={x === 82 ? 'var(--signal-change)' : 'var(--surface)'}/>
+    </g>)}
+  </>}
+  {subject === 'lense-studio' && <>
+    <rect x="15" y="17" width="103" height="74" rx="5" fill="var(--surface)"/>
+    <path d="M15 33H118M25 25H38M28 74 46 54 61 66 80 44 98 54"/>
+    <g class="slide">
+      <path d="M121 76 145 98" stroke-width="8"/>
+      <circle cx="104" cy="57" r="28" fill="var(--surface)" stroke-width="4"/>
+      <path d="M90 57 100 67 118 46" stroke="var(--signal-outcome)" stroke-width="6"/>
+    </g>
+  </>}
+  {subject === 'cap-ostrea' && <>
+    <path d="M14 66q8-7 16 0t16 0t16 0M24 77q8-7 16 0t16 0M99 60q8-7 16 0t16 0t16 0M114 71q8-7 16 0t16 0" />
+    <rect x="52" y="6" width="60" height="98" rx="9" fill="var(--surface)"/>
+    <path d="M74 14H90M72 95H92"/>
+    <g class="lift">
+      <path d="M82 80Q47 48 69 39Q82 20 95 39Q117 48 82 80Z" fill="var(--signal-outcome)"/>
+      <path d="M82 80 69 39M82 80 95 39M82 80V34"/>
+      <circle cx="82" cy="64" r="8" fill="var(--surface)"/>
+    </g>
+  </>}
+  {subject === 'media-data-studio' && <>
+    <path d="M32 26H54V80H32M54 53H85"/>
+    <rect x="10" y="13" width="29" height="26" rx="4" fill="var(--surface)"/>
+    <rect x="10" y="67" width="29" height="26" rx="4" fill="var(--surface)"/>
+    <path d="M20 20 30 26 20 32Z" fill="var(--signal-change)"/>
+    <path d="M18 77V83M24 73V87M30 76V84" />
+    <circle class="slide" cx="85" cy="53" r="13" fill="var(--signal-intelligence)"/>
+    <path d="M108 53H146M100 43 110 26H134M100 63 110 80H134" />
+    {[26,53,80].map((y) => <circle cx="139" cy={y} r="9" fill="var(--surface)"/>)}
+  </>}
+</svg>
+
+<style>
+  .topic-mark { display: block; width: var(--mark-width, 9rem); max-width: 100%; --surface: var(--mark-surface, var(--paper-0)); }
+  @media (prefers-reduced-motion: no-preference) {
+    .lift, .slide, .rotate { transition: transform .5s var(--ease-cinematic); transform-origin: center; }
+    :global(:is(a, .mission-row):is(:hover, :focus-visible)) .lift { transform: translateY(-5px); }
+    :global(:is(a, .mission-row):is(:hover, :focus-visible)) .slide { transform: translateX(7px); }
+    :global(a:is(:hover, :focus-visible)) .rotate { transform: rotate(45deg); }
+  }
+</style>

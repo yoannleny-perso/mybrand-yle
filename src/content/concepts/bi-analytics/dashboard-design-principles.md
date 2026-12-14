@@ -3,7 +3,7 @@ title: "Dashboard Design Principles"
 slug: "dashboard-design-principles"
 cluster: "bi-analytics"
 depth: "core"
-definition: "The visual and structural choices that make a dashboard usable: clear hierarchy, deliberate metric selection, restraint in chart types, and an explicit answer to the question 'what decision does this support?'"
+definition: "A useful dashboard shows the result, the comparison that gives it meaning and the detail needed to act."
 readingTime: "7 min"
 lastReviewed: "2026-Q2"
 ---

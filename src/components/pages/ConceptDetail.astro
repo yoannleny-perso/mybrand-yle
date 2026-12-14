@@ -1,24 +1,27 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
+import ConceptIllustration from '../visuals/ConceptIllustration.astro';
+import { slugOf } from '../../data/localized-entries';
 import Layout from '../../layouts/Layout.astro';
 import Container from '../layout/Container.astro';
+import ArticleContents from '../brand/ArticleContents.astro';
 import ArticleFrame from '../brand/ArticleFrame.astro';
 import Prose from '../primitives/Prose.astro';
 import { localizedPath, type Locale } from '../../data/localized-site';
 
-interface Props { locale: Locale; entry: CollectionEntry<'concepts'>; }
-const { locale, entry } = Astro.props;
-const { Content } = await render(entry);
+interface Props { translated: boolean; locale: Locale; entry: CollectionEntry<'concepts'>; }
+const { locale, entry, translated } = Astro.props;
+const { Content, headings } = await render(entry);
 const detailCopy = {
   en: { kind: 'Concept Library', read: 'min read', reviewed: 'Last reviewed', related: 'Related Reading', cases: 'Related Case Studies', noticeLabel: 'English content notice', notice: null },
-  fr: { kind: 'Bibliothèque de concepts', read: 'min de lecture', reviewed: 'Dernière révision', related: 'Lectures connexes', cases: 'Études de cas connexes', noticeLabel: 'Note sur le contenu en anglais', notice: "Ce contenu est rédigé et maintenu en anglais — la référence technique reste dans sa langue d'origine." },
-  es: { kind: 'Biblioteca de conceptos', read: 'min de lectura', reviewed: 'Última revisión', related: 'Lecturas relacionadas', cases: 'Casos de estudio relacionados', noticeLabel: 'Aviso de contenido en inglés', notice: 'Este contenido se redacta y mantiene en inglés — la referencia técnica permanece en su idioma original.' },
+  fr: { kind: 'Bibliothèque de concepts', read: 'min de lecture', reviewed: 'Dernière révision', related: 'Lectures connexes', cases: 'Études de cas connexes', noticeLabel: 'Note sur le contenu en anglais', notice: "Cette page est disponible en anglais." },
+  es: { kind: 'Biblioteca de conceptos', read: 'min de lectura', reviewed: 'Última revisión', related: 'Lecturas relacionadas', cases: 'Casos de estudio relacionados', noticeLabel: 'Aviso de contenido en inglés', notice: 'Esta página está disponible en inglés.' },
 } as const;
 const copy = detailCopy[locale];
 const clusterLabels: Record<Locale, Record<string, string>> = {
   en: { 'data-architecture': 'Data Architecture', 'data-engineering': 'Data Engineering', 'bi-analytics': 'BI & Analytics', 'agentic-ai': 'Agentic AI' },
-  fr: { 'data-architecture': 'Architecture des Données', 'data-engineering': 'Ingénierie des Données', 'bi-analytics': 'BI & Analytique', 'agentic-ai': 'IA Agentique' },
-  es: { 'data-architecture': 'Arquitectura de Datos', 'data-engineering': 'Ingeniería de Datos', 'bi-analytics': 'BI y Analítica', 'agentic-ai': 'IA Agéntica' },
+  fr: { 'data-architecture': 'Architecture des données', 'data-engineering': 'Ingénierie des données', 'bi-analytics': 'Analyse décisionnelle', 'agentic-ai': 'IA agentique' },
+  es: { 'data-architecture': 'Arquitectura de datos', 'data-engineering': 'Ingeniería de datos', 'bi-analytics': 'BI y analítica', 'agentic-ai': 'IA agéntica' },
 };
 const depthLabels: Record<Locale, Record<string, string>> = {
   en: { foundational: 'Foundational', core: 'Core', intermediate: 'Intermediate', advanced: 'Advanced' },
@@ -26,13 +29,18 @@ const depthLabels: Record<Locale, Record<string, string>> = {
   es: { foundational: 'Fundamental', core: 'Esencial', intermediate: 'Intermedio', advanced: 'Avanzado' },
 };
 const pathFor = (path: string) => localizedPath(locale, path);
-const readingTime = String(entry.data.readingTime || '');
+const readingTime = Number.parseInt(String(entry.data.readingTime), 10);
+const date = entry.data.lastReviewed;
+const quarter = date?.match(/^(\d{4})-Q([1-4])$/);
+const reviewed = quarter
+  ? locale === 'es' ? `${quarter[2]}.º trimestre de ${quarter[1]}` : `${locale === 'fr' ? 'T' : 'Q'}${quarter[2]} ${quarter[1]}`
+  : date ? new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(date)) : '';
 const metadata = [
   clusterLabels[locale][entry.data.cluster || ''] || entry.data.cluster || copy.kind,
   depthLabels[locale][entry.data.depth || 'foundational'],
-  readingTime.toLowerCase().includes('min') ? readingTime : `${readingTime} ${copy.read}`,
-  `${copy.reviewed} ${entry.data.lastReviewed || ''}`,
-];
+  readingTime && `${readingTime} ${copy.read}`,
+  reviewed && `${copy.reviewed} ${reviewed}`,
+].filter((item): item is string => Boolean(item));
 ---
 
 <Layout title={`${entry.data.title} — ${copy.kind} — Yoann Leny`} description={entry.data.definition || entry.data.title}>
@@ -40,8 +48,10 @@ const metadata = [
   <Container>
     <div class="knowledge-detail">
       <ArticleFrame eyebrow={copy.kind} title={entry.data.title} dek={entry.data.definition} metadata={metadata} accent="change">
-        {copy.notice && <aside class="language-notice" aria-label={copy.noticeLabel}><span lang="en">EN</span><p>{copy.notice}</p></aside>}
-        <div lang="en"><Prose><Content /></Prose></div>
+        <ConceptIllustration slug={slugOf(entry)} locale={locale} />
+        {!translated && copy.notice && <aside class="language-notice" aria-label={copy.noticeLabel}><span lang="en">EN</span><p>{copy.notice}</p></aside>}
+        <ArticleContents locale={locale} headings={headings} section="concepts" />
+        {translated ? <Prose><Content /></Prose> : <div lang="en"><Prose><Content /></Prose></div>}
 
         {entry.data.relatedConcepts && entry.data.relatedConcepts.length > 0 && (
           <nav class="related-register" aria-labelledby="related-concepts-heading">
@@ -62,7 +72,8 @@ const metadata = [
 
 <style>
   .knowledge-detail { padding-bottom: var(--space-section); }
-  .knowledge-detail :global(.article-frame__header h1) { max-width: 19ch; font-size: var(--t-display-m-size); }
+  .knowledge-detail :global(.article-frame__header) { padding-bottom: clamp(1.5rem, 3.2vw, 3rem); }
+  .knowledge-detail :global(.article-frame__header h1) { max-width: 28ch; font-size: var(--t-display-m-size); }
   .knowledge-detail :global(.prose-content pre) { max-width: 100%; overflow-x: auto; padding: 1rem; background: var(--paper-50); }
   .language-notice, .related-register { max-width: 72ch; margin-inline: auto; }
   .language-notice { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; margin-bottom: 3rem; padding-block: 1rem; border-block: 1px solid var(--ink-100); }

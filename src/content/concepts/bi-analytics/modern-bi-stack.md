@@ -3,7 +3,7 @@ title: "The Modern BI Stack"
 slug: "modern-bi-stack"
 cluster: "bi-analytics"
 depth: "core"
-definition: "The architectural pattern of warehouse + semantic layer + BI tool, replacing the monolithic BI platforms of the previous decade."
+definition: "A business intelligence platform connects data models, shared metrics and the tools people use to explore and report on them."
 readingTime: "8 min"
 lastReviewed: "2026-Q2"
 ---

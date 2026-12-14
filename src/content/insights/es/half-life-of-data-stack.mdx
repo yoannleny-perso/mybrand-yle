@@ -4,7 +4,7 @@ slug: "half-life-of-data-stack"
 dek: "Las decisiones de arquitectura de hoy aguantan unos cuatro años, no diez. Presupuéstalo, o paga el mismo trabajo más tarde al triple de coste."
 cluster: "DATA ENGINEERING"
 tags: ["data-engineering"]
-publishedAt: "Diciembre 2025"
+publishedAt: "diciembre de 2025"
 readingTime: 6
 ---
 
@@ -12,7 +12,7 @@ import EssayDiagram from '../../../components/visuals/EssayDiagram.astro';
 
 En algún lugar de tu departamento financiero hay una hoja de cálculo que amortiza la plataforma de datos a diez años. Esa hoja es ficción. No porque el proveedor vaya a desaparecer, sino por los *supuestos* sobre los que está construida la plataforma. Toda arquitectura codifica una serie de creencias sobre cómo funciona el mundo: qué resulta caro, qué resulta barato, quién lee los datos al final de la cadena. Esas creencias dejan de ser ciertas mucho antes de que contabilidad termine de amortizar el conjunto.
 
-He construido o reconstruido plataformas de datos en tres épocas distintas: centrada en el warehouse, centrada en el data lake, y este giro agéntico que todavía no sabemos cómo llamar. Mi cifra de trabajo es cuatro años. Es, más o menos, lo que duran los supuestos fundacionales de una arquitectura al contacto con el sector. Planifica a diez años y pasarás los años seis a nueve pagando intereses sobre supuestos que todo el mundo sabe que están muertos.
+He diseñado y renovado plataformas de datos en tres etapas. Primero trabajábamos con almacenes de datos, después con lagos de datos y ahora con agentes de IA. Mi cifra de trabajo es cuatro años. Es, más o menos, lo que duran los supuestos fundacionales de una arquitectura al contacto con el sector. Planifica a diez años y pasarás los años seis a nueve pagando intereses sobre supuestos que todo el mundo sabe que están muertos.
 
 <EssayDiagram scene="data-stack-four-year-eras" locale="es" caption="Tres épocas en quince años, cada una levantada sobre creencias que la siguiente rompió." />
 
@@ -20,11 +20,11 @@ He construido o reconstruido plataformas de datos en tres épocas distintas: cen
 
 Mira la historia real.
 
-**De 2010 a 2015, la era Hadoop.** El almacenamiento era caro, así que el cálculo se llevaba hasta donde ya estaban los datos y todo se procesaba de noche en grandes lotes. Después los warehouses en la nube abarataron el almacenamiento e invirtieron los tres supuestos.
+**De 2010 a 2015, la era Hadoop.** El almacenamiento era caro, así que el cálculo se llevaba hasta donde ya estaban los datos y todo se procesaba de noche en grandes lotes. Después los almacenes de datos en la nube abarataron el almacenamiento e invirtieron los tres supuestos.
 
-**De 2016 a 2021, el modern data stack.** El warehouse ocupaba el centro de todo: se cargaban los datos en bruto y se transformaban allí, y lo que leía el resultado al final era un dashboard. Después los open table formats — formas de guardar los datos que puede leer cualquier herramienta, no solo la que los escribió — y las cargas de machine learning sacaron el centro de gravedad del warehouse.
+**De 2016 a 2021, el auge de las plataformas de datos modernas.** El almacén de datos ocupaba el centro de todo: se cargaban los datos en bruto y se transformaban allí, y lo que leía el resultado al final era un panel de control. Después los formatos de tabla abiertos — formas de guardar los datos que puede leer cualquier herramienta, no solo la que los escribió — y las cargas de aprendizaje automático sacaron el centro de gravedad del almacén de datos.
 
-**Hoy.** Los supuestos vigentes son un lakehouse por debajo, es decir, un único depósito de almacenamiento que leen directamente tanto los dashboards como el machine learning; el significado gobernado en un único sitio; y las personas como consumidoras principales. Ese conjunto ya está bajo tensión por su sucesor: sistemas donde los *agentes* son los mayores consumidores de datos y donde «¿puede un LLM leer esto sin riesgo?» es un requisito de arquitectura y no una curiosidad.
+**Hoy.** Los supuestos vigentes son un lakehouse por debajo, es decir, un único depósito de almacenamiento que leen directamente tanto los paneles de control como el aprendizaje automático; el significado gobernado en un único sitio; y las personas como consumidoras principales. Ese conjunto ya está bajo tensión por su sucesor: sistemas donde los *agentes* son los mayores consumidores de datos y donde «¿puede un LLM leer esto sin riesgo?» es un requisito de arquitectura y no una curiosidad.
 
 Ninguna de estas transiciones destruyó la pila anterior de un día para otro, y por eso la vida media es la metáfora correcta. Es el término que usan los físicos para el tiempo que tarda en desintegrarse la mitad de un material radiactivo: nada estalla, simplemente queda cada vez menos. Los supuestos viejos se degradan caso de uso a caso de uso, hasta que mantenerlos cuesta más que migrar.
 
@@ -34,9 +34,9 @@ El horizonte de cuatro años no significa «no inviertas». Significa invertir e
 
 Tres cosas han sobrevivido a todas las transiciones que he vivido.
 
-**Los formatos abiertos.** Los datos guardados en Parquet o en Iceberg cruzaron las épocas intactos. Los datos encerrados en un motor propietario pagaron un peaje de salida cada vez.
+**Los formatos abiertos.** Los datos guardados en Parquet o en Iceberg cruzaron las distintas etapas sin sufrir cambios. Los datos encerrados en un motor propietario pagaron un peaje de salida cada vez.
 
-**Las definiciones semánticas.** Lo que significa «ingresos» sobrevive a todos los motores que lo calculan. Las definiciones escritas como código portable se mudaron; las incrustadas en una herramienta de BI — el software que dibuja los dashboards — murieron con ella.
+**Las definiciones semánticas.** Lo que significa «ingresos» sobrevive a todos los motores que lo calculan. Las definiciones escritas como código portable se mudaron; las incrustadas en una herramienta de BI — el software que dibuja los paneles de control — murieron con ella.
 
 **Los contratos y el lineage.** La disciplina de saber quién produce qué y para quién se transfiere por completo, porque es conocimiento organizativo vestido de técnica.
 
@@ -56,4 +56,4 @@ Las organizaciones que presupuestan así migran por incrementos y apenas notan l
 
 La pila que construyes este año es temporal. Las definiciones, los contratos y los formatos que hay debajo no tienen por qué serlo. Gasta en consecuencia.
 
-*Lectura relacionada: [Formatos de tabla abiertos](/es/concepts/open-table-formats), [El Modern Data Stack](/es/concepts/modern-data-stack), [Evolución de esquemas y compatibilidad hacia atrás](/es/concepts/schema-evolution-backwards-compat)*
+*Lectura relacionada: [Formatos abiertos de tabla con Iceberg, Delta y Hudi](/es/concepts/open-table-formats), [Componentes de una plataforma de datos moderna](/es/concepts/modern-data-stack), [Evolución de esquemas y retrocompatibilidad](/es/concepts/schema-evolution-backwards-compat)*

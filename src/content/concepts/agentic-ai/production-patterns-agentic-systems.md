@@ -3,7 +3,7 @@ title: "Production Patterns for Agentic Systems"
 slug: "production-patterns-agentic-systems"
 cluster: "agentic-ai"
 depth: "core"
-definition: "The architectural and operational patterns that separate agentic systems that survive in production from prototypes that break under load — covering observability, durability, deployment, evaluation, and incident response."
+definition: "Running AI agents in production means tracking their actions, testing changes and recovering safely from failures."
 readingTime: "11 min"
 lastReviewed: "2026-Q2"
 ---
@@ -45,7 +45,7 @@ A regression suite of representative cases that runs on every change. See the ev
 For agents that take minutes or hours, durability matters. Worker crashes should not lose progress. Temporal, LangGraph with checkpointing, or custom durable runtime. The pattern: state lives in a durable store, not in process memory.
 
 **7. Versioning of everything.**
-Model version, prompt version, tool version, retrieval index version — all tracked, all rollable-back. A change is a deploy; a rollback is an instant revert. The teams that get this right ship faster because they can ship safely.
+Model version, prompt version, tool version, retrieval index version — all tracked, all reversible. Each change is a deployment that we can roll back quickly. The teams that get this right ship faster because they can ship safely.
 
 **8. Incident response playbook.**
 Defined escalation paths for quality drift, cost spikes, prompt injection escalation, and downstream system damage. Communication templates. Rollback procedures. Post-mortem requirements. This is operating model; it has to exist before the first incident, not after.
@@ -76,7 +76,7 @@ The production stack is composed, not bought.
 | **Cost tracking** | Provider native, Helicone, custom |
 | **Workflow durability** | Temporal, LangGraph checkpointing |
 
-There is no single vendor that ships a production agentic platform end-to-end. The teams that ship reliably compose from the layers above.
+There is no single vendor that ships a production agentic platform end-to-end. Teams that ship reliably combine the layers above.
 
 ## Yoann's take
 

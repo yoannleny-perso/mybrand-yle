@@ -1,9 +1,9 @@
 ---
-title: "What Is an Agent, Really"
+title: "What Is an Agent, Really?"
 slug: "what-is-an-agent-really"
 cluster: "agentic-ai"
 depth: "core"
-definition: "An LLM-powered system that decides what to do next based on its goal, takes actions through tools, observes the results, and continues until the goal is met or the budget is exhausted."
+definition: "An AI agent chooses actions, uses tools and checks the results until it reaches its goal or a stopping condition."
 readingTime: "9 min"
 lastReviewed: "2026-Q2"
 ---
@@ -63,7 +63,7 @@ For production work in 2026, my default starting point is **LangGraph** or a cus
 
 ## Yoann's take
 
-*My definition for any production conversation: an agent is a system where an LLM decides what to do next, in a loop, until a goal is met. Anything else is marketing. The discipline that separates production agents from demos is in the four components — tools, memory, guardrails, evaluation. I have walked into more than one organization where "we have agents in production" meant "we have a chat completion with three function calls" and the actual loop, memory, and evaluation were absent. The next two years will sort serious agentic systems from theatre. The companies that get the operating model right — clear ownership, deployment discipline, evaluation harnesses, explicit budgets — will pull away from the ones running impressive demos.*
+*My definition for any production conversation: an agent is a system where an LLM decides what to do next, in a loop, until a goal is met. Anything else is marketing. The discipline that separates production agents from demos is in the four components — tools, memory, guardrails, evaluation. I have walked into more than one organization where "we have agents in production" meant "we have a chat completion with three function calls" and the actual loop, memory, and evaluation were absent. The next two years will sort serious agentic systems from theater. The companies that get the operating model right — clear ownership, deployment discipline, evaluation harnesses, explicit budgets — will pull away from the ones running impressive demos.*
 
 *— Yoann*
 

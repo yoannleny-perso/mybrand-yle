@@ -1,8 +1,16 @@
 import { z, defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 
+// Use the relative path as the collection id. A shared public slug alone would
+// cause the content loader to overwrite one language with another.
+const localizedFiles = (base: string) => glob({
+  pattern: '**/*.{md,mdx}',
+  base,
+  generateId: ({ entry }) => entry.replace(/\.mdx?$/, ''),
+});
+
 const conceptsCollection = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: "./src/content/concepts" }),
+  loader: localizedFiles('./src/content/concepts'),
   schema: z.object({
     title: z.string(),
     slug: z.string().optional(),
@@ -17,7 +25,7 @@ const conceptsCollection = defineCollection({
 });
 
 const caseStudiesCollection = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: "./src/content/case-studies" }),
+  loader: localizedFiles('./src/content/case-studies'),
   schema: z.object({
     title: z.string(),
     slug: z.string().optional(),
@@ -32,14 +40,7 @@ const caseStudiesCollection = defineCollection({
 });
 
 const insightsCollection = defineCollection({
-  // Essays are translated, so the same `slug` appears once per locale folder. The loader
-  // would otherwise derive the id from that shared `slug` and collapse all three into one
-  // entry, so ids stay path-based (`fr/<slug>`) to keep every translation distinct.
-  loader: glob({
-    pattern: '**/*.{md,mdx}',
-    base: "./src/content/insights",
-    generateId: ({ entry }) => entry.replace(/\.(md|mdx)$/, ''),
-  }),
+  loader: localizedFiles('./src/content/insights'),
   schema: z.object({
     title: z.string(),
     slug: z.string().optional(),

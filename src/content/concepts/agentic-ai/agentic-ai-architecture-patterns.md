@@ -3,7 +3,7 @@ title: "Agentic AI Architecture Patterns"
 slug: "agentic-ai-architecture-patterns"
 cluster: "agentic-ai"
 depth: "core"
-definition: "The reusable shapes for organizing LLMs and tools into systems — from single-agent loops to orchestrator-worker hierarchies to graph-based state machines — each with different trade-offs in cost, latency, predictability, and capability."
+definition: "How a model chooses its next action depends on how the system connects tools, memory and other agents."
 readingTime: "11 min"
 lastReviewed: "2026-Q2"
 ---

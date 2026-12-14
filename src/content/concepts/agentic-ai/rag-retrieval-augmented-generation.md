@@ -3,7 +3,7 @@ title: "RAG: Retrieval-Augmented Generation"
 slug: "rag-retrieval-augmented-generation"
 cluster: "agentic-ai"
 depth: "core"
-definition: "Augmenting LLM context at runtime with relevant documents retrieved from an index — letting models answer questions about content they were never trained on, with citation discipline."
+definition: "Retrieval-augmented generation (RAG) finds relevant passages and gives them to a language model as evidence for its answer."
 readingTime: "10 min"
 lastReviewed: "2026-Q2"
 ---

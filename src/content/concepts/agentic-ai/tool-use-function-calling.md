@@ -3,7 +3,7 @@ title: "Tool Use and Function Calling"
 slug: "tool-use-function-calling"
 cluster: "agentic-ai"
 depth: "core"
-definition: "The mechanism that lets an LLM emit structured calls to external functions — query a database, send an email, call an API — turning a text generator into something that can act on the world."
+definition: "A model can request a function call with structured arguments. The application decides whether to execute it and returns the result."
 readingTime: "9 min"
 lastReviewed: "2026-Q2"
 ---
@@ -46,11 +46,11 @@ The patterns that separate good tools from bad:
 |---|---|---|
 | **Anthropic (Claude)** | `tools` parameter, JSON schema | Strong tool-use reasoning; multi-tool parallel calls; native MCP support |
 | **OpenAI** | `tools` (replaces deprecated `functions`); JSON schema | Mature, widely adopted, strong streaming |
-| **Google (Gemini)** | Function declarations | Function-calling improving each release |
-| **Open source models (Llama 3.x, Qwen, Mistral)** | Provider-specific or templated | Quality varies; serious agentic work still favors frontier models |
+| **Google (Gemini)** | Function declarations | Test multi-step calls on your own examples |
+| **Open source models (Llama, Qwen, Mistral)** | Provider-specific or templated | Quality varies; serious agentic work still favors frontier models |
 | **MCP (Model Context Protocol)** | Standard protocol for tool servers | Growing standard for portable tool definitions across models and frameworks |
 
-**Anthropic's Claude** is my default for tool-use-heavy agentic work — the model's reasoning about when and how to call tools, and its ability to call multiple tools in parallel where appropriate, is the strongest in the market in 2026. **OpenAI's GPT-4 and GPT-5 families** are similarly capable and have the largest ecosystem. **Gemini** has improved meaningfully but still lags slightly on multi-step tool use.
+I usually start with **Claude** for workflows with several tools. To compare it with GPT or Gemini, I run the same requests through each model and check tool selection, argument validity and the number of unnecessary calls.
 
 **MCP** is the most important development in tool standardization. Defining tools as MCP servers makes them portable across Claude, increasingly across other clients, and across frameworks. New tool implementations should default to MCP unless there is a specific reason not to.
 

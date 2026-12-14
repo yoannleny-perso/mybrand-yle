@@ -3,7 +3,7 @@ title: "Deterministic Guardrails"
 slug: "deterministic-guardrails"
 cluster: "agentic-ai"
 depth: "core"
-definition: "The non-LLM checks — input validation, output validation, allowlists, budget caps, content filtering — that constrain what an agentic system can do regardless of what the model decides."
+definition: "Checks written in code limit what an AI agent can do, even if the model proposes an action outside its permissions."
 readingTime: "8 min"
 lastReviewed: "2026-Q2"
 ---
@@ -50,7 +50,7 @@ The architecture pattern: guardrails are middleware. They run between the model 
 | **Custom code** | All layers | Full control; required for domain-specific policy |
 | **Anthropic / OpenAI native moderation** | Content filters | Baseline for harmful content; not sufficient alone |
 
-**Lakera Guard** is the most polished commercial guardrail platform in 2026. Strong injection detection, content filtering, and a programmable policy layer. Good operational telemetry.
+**Lakera Guard** is a commercial option. Strong injection detection, content filtering, and a programmable policy layer. Good operational telemetry.
 
 **NeMo Guardrails** is the open-source default. Declarative policies, support for dialogue-flow rules, integrates with most LLM providers. Operationally requires more investment than commercial platforms.
 

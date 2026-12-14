@@ -3,7 +3,7 @@ title: "Data Vault Modeling"
 slug: "data-vault-modeling"
 cluster: "data-architecture"
 depth: "intermediate"
-definition: "An ensemble modeling pattern (hubs, links, satellites) designed for auditability and adaptability in environments with frequent source changes — the right answer for regulated, integration-heavy data warehouses."
+definition: "Data Vault separates business identifiers, the links between them and the history of their attributes."
 readingTime: 8
 lastReviewed: "2026-03-15"
 ---

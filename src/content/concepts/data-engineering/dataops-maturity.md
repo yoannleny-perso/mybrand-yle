@@ -3,7 +3,7 @@ title: "DataOps Maturity"
 slug: "dataops-maturity"
 cluster: "data-engineering"
 depth: "intermediate"
-definition: "The practices that make a data platform reliable: version control, CI/CD, environments, automated testing, observability, and clear incident response — borrowed from software engineering and adapted for data."
+definition: "DataOps applies version control, automated tests, monitoring and incident response to the everyday work of delivering data."
 readingTime: "8 min"
 lastReviewed: "2026-Q2"
 ---
@@ -32,11 +32,11 @@ The practices that compound, in rough order of dependence.
 
 Version control: every model, every pipeline, every config file in git. No exceptions. No "this one is too small to matter."
 
-Local development: an engineer can clone the repo, run a model locally against a dev warehouse, and see the output. If they cannot, every change is a deploy.
+Local development: an engineer can clone the repo, run a model locally against a dev warehouse, and see the output. If they cannot, every change requires a deployment.
 
 CI tests: on every pull request, run the same tests that run in production — schema, uniqueness, referential integrity, custom logic. Fail the build on failure.
 
-Environments: dev (per-engineer), staging (shared), production. The same code runs in all three. Promotion is an automated deploy.
+Environments: dev (per-engineer), staging (shared), production. The same code runs in all three. Promotion uses automated deployment.
 
 Lineage and observability: dbt docs, Atlan, Unity Catalog, or DataHub. When something breaks, you find it in minutes.
 

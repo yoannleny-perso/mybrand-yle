@@ -3,7 +3,7 @@ title: "Prompt Engineering vs Architecture"
 slug: "prompt-engineering-vs-architecture"
 cluster: "agentic-ai"
 depth: "intermediate"
-definition: "The distinction between writing better prompts and designing better systems — and why most production failures are architectural, not linguistic."
+definition: "A prompt guides the model’s response. The architecture determines what information it receives and which actions it can take."
 readingTime: "7 min"
 lastReviewed: "2026-Q2"
 ---

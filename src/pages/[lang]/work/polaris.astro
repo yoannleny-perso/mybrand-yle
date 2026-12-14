@@ -1,0 +1,8 @@
+---
+import PolarisPage from '../../../components/pages/PolarisPage.astro';
+
+export function getStaticPaths() {
+  return (['fr', 'es'] as const).map(locale => ({ params: { lang: locale }, props: { locale } }));
+}
+---
+<PolarisPage locale={Astro.props.locale} />

@@ -228,3 +228,8 @@ html.js .diagram-draw.is-revealed [data-draw] {
     transition-duration: 0.001ms !important;
   }
 }
+
+:is(.knowledge-intro, .decision-intro, .work-intro) .cinematic-intro {
+  padding-top: max(7rem, 8vw);
+}
+:where(main [id]) { scroll-margin-top: calc(var(--header-height) + 1rem); }

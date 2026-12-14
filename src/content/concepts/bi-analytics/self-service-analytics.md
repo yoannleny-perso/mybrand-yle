@@ -3,7 +3,7 @@ title: "Self-Service Analytics"
 slug: "self-service-analytics"
 cluster: "bi-analytics"
 depth: "core"
-definition: "Letting business users answer their own data questions through governed, modeled, semantic-layer-backed tools — without going through a ticket queue."
+definition: "Self-service analytics lets people answer their own questions using trusted datasets, shared definitions and appropriate access rights."
 readingTime: "8 min"
 lastReviewed: "2026-Q2"
 ---
@@ -54,7 +54,7 @@ The AI chat interface is the most interesting self-service surface in 2026. With
 
 ## Yoann's take
 
-*My default architecture for self-service in 2026: Cube as the semantic layer, dbt as the modeling layer, Power BI or Lightdash as the primary BI surface, an AI chat interface (Claude or GPT) backed by Cube's API as the search-driven surface. The chat interface is the unlock — it gives non-technical users a natural language entry point to the same governed metrics the dashboards use. The non-negotiable is the semantic layer. Self-service without one is not self-service, it is shadow analytics. The other thing I will not skip: monthly office hours where the data team teaches the most common patterns. Tools alone do not produce self-service users; an operating model does.*
+*My default architecture for self-service in 2026: Cube as the semantic layer, dbt as the modeling layer, Power BI or Lightdash as the primary BI surface, an AI chat interface (Claude or GPT) backed by Cube's API as the search-driven surface. A chat interface gives non-technical users a natural language entry point to the same governed metrics the dashboards use. The non-negotiable is the semantic layer. Self-service without one is not self-service, it is shadow analytics. The other thing I will not skip: monthly office hours when the data team teaches the most common patterns. Tools alone do not produce self-service users; an operating model does.*
 
 *— Yoann*
 

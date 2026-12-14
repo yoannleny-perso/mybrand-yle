@@ -3,7 +3,7 @@ title: "Decision Intelligence"
 slug: "decision-intelligence"
 cluster: "bi-analytics"
 depth: "intermediate"
-definition: "Designing analytics around the decision being made — including the action, the decision-maker, and the feedback loop — rather than around the data being available."
+definition: "Decision intelligence connects a signal to a decision, the person responsible and a way to measure what happens next."
 readingTime: "8 min"
 lastReviewed: "2026-Q2"
 ---
@@ -22,7 +22,7 @@ The single biggest failure mode of analytics teams is producing dashboards that 
 
 Decision intelligence forces a different conversation. Who makes this decision? On what cadence? What threshold triggers action? What action follows? Where is the result of that action measured?
 
-When these questions are answered up front, the analytics work is sharper and the value chain is shorter. When they are skipped, the team produces analysis that lives in a slack channel and dies.
+When these questions are answered up front, the analytics work is sharper and the value chain is shorter. When they are skipped, the team produces analysis that lives in a Slack channel and dies.
 
 ## How it works
 

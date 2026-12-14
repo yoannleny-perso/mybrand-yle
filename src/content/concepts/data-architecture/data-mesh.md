@@ -3,7 +3,7 @@ title: "Data Mesh"
 slug: "data-mesh"
 cluster: "data-architecture"
 depth: "intermediate"
-definition: "An organizational and architectural pattern that distributes data ownership to domain teams, treats data as a product, and federates governance — replacing the central data team with a platform-and-policy model."
+definition: "A data mesh puts business domains in charge of their data products while a shared platform and common rules keep them interoperable."
 readingTime: 11
 lastReviewed: "2026-03-15"
 ---

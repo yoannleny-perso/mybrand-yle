@@ -3,7 +3,7 @@ title: "Reverse ETL and Operational Analytics"
 slug: "reverse-etl-operational-analytics"
 cluster: "data-architecture"
 depth: "advanced"
-definition: "The pattern of pushing modeled data from the warehouse back into operational tools (CRM, marketing, support) — turning the warehouse into the system of record for data that drives action."
+definition: "Reverse ETL moves modeled data from a warehouse into business applications. Reliable synchronization depends on matching records and handling retries."
 readingTime: 7
 lastReviewed: "2026-03-15"
 ---

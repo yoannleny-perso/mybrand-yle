@@ -1,16 +1,17 @@
 ---
 import { getCollection } from 'astro:content';
 import WorkDetail from '../../components/pages/WorkDetail.astro';
+import { localizedEntries } from '../../data/localized-entries';
 
 export async function getStaticPaths() {
-  const caseStudies = await getCollection('case-studies');
-  return caseStudies.map((entry) => ({
-    params: { slug: entry.data.slug || entry.id },
-    props: { entry },
+  const all = await getCollection('case-studies');
+  const locale = 'en';
+  return localizedEntries(all, locale).map(({ entry, slug, translated }) => ({
+    params: { slug },
+    props: { entry, locale, translated },
   }));
 }
 
-const { entry } = Astro.props;
+const { entry, locale, translated } = Astro.props;
 ---
-
-<WorkDetail locale="en" entry={entry} />
+<WorkDetail locale={locale} entry={entry} translated={translated} />

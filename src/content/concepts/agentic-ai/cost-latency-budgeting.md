@@ -3,7 +3,7 @@ title: "Cost and Latency Budgeting for AI"
 slug: "cost-latency-budgeting"
 cluster: "agentic-ai"
 depth: "core"
-definition: "The discipline of designing AI systems within explicit cost-per-run, latency-per-step, and total-budget envelopes — and the architectural choices that make those envelopes hold under real traffic."
+definition: "A cost and latency budget sets limits on what an AI task can spend and how long a user should wait."
 readingTime: "9 min"
 lastReviewed: "2026-Q2"
 ---
@@ -26,17 +26,17 @@ The strategic version: per-unit AI economics determine which use cases are viabl
 
 Cost decomposes into model calls (tokens × per-token price), tool calls (sometimes paid, often free but with latency cost), retrieval and embedding (per-call pricing or self-hosted), and infrastructure (vector stores, agent runtime, observability).
 
-Latency decomposes into model time-to-first-token (TTFT), generation time (output tokens × per-token speed), tool execution latency, retrieval latency, and orchestration overhead.
+Latency decomposes into model time-to-first-token (TTFT), generation time (output tokens divided by tokens per second), tool execution latency, retrieval latency, and orchestration overhead.
 
-The high-leverage levers, in rough order of impact:
+I start with six design decisions.
 
-**Model routing.** Use the cheapest model that meets quality bar. Most production agentic systems benefit from a tiered approach: a fast cheap model for routing and simple steps (Haiku, GPT-4o-mini, Gemini Flash), a strong model for hard reasoning steps (Opus, GPT-4 / GPT-5, Gemini Pro). The cost difference between tiers is 10–30×; the quality difference is much smaller for many sub-tasks.
+**Model routing.** Choose the least expensive model that passes your quality checks for each step. A small model may classify incoming questions accurately while a larger one handles complex reasoning.
 
 **Context management.** Long contexts are expensive and slow. Aggressive truncation, summarization of older steps, and structured state instead of conversational logs cut both cost and latency. The agent should not carry yesterday's tool outputs into today's reasoning.
 
 **Caching.** Prompt prefix caching (provider-supported on most major APIs) cuts cost and latency on repeated prefixes. Semantic response caching catches near-identical queries. Both are configuration changes, not redesigns.
 
-**Batching.** For non-interactive use cases, batched calls are dramatically cheaper than streaming calls. OpenAI Batch API and equivalents offer 50% discounts for tasks that can wait hours.
+**Batching.** For tasks that can wait, compare the cost of a batch job with the cost of serving each request immediately. Check how long the provider can take to return a result.
 
 **Streaming.** For user-facing systems, streaming TTFT is what users experience as latency, not total generation time. Designing for streaming changes the perceived speed even when total tokens are unchanged.
 
@@ -44,18 +44,18 @@ The high-leverage levers, in rough order of impact:
 
 ## Vendor comparison
 
-The pricing landscape changes constantly. As of 2026:
+Compare models on the same tasks and check current rates before estimating monthly spend.
 
 | Tier | Models | Use case |
 |---|---|---|
-| **Frontier reasoning** | Claude Opus 4.7, GPT-5, Gemini 2.5 Pro | Hard reasoning, complex agentic decisions |
-| **Strong general** | Claude Sonnet, GPT-5 mini, Gemini Pro | Most production work |
-| **Fast cheap** | Claude Haiku, GPT-4o mini, Gemini Flash | Routing, classification, structured extraction |
-| **Open-weights** | Llama 3.x, Qwen, Mistral | Self-hosted, regulated, cost-constrained |
+| **Frontier reasoning** | Claude Opus, GPT, Gemini Pro | Hard reasoning, complex agentic decisions |
+| **Strong general** | Claude Sonnet, GPT mini, Gemini Pro | Most production work |
+| **Low latency** | Claude Haiku, GPT nano, Gemini Flash | Routing, classification, structured extraction |
+| **Open-weights** | Llama, Qwen, Mistral | Self-hosted, regulated, cost-constrained |
 
-The strongest cost optimization in 2026 is not buying a cheaper model — it is using the right model for the right step within a single agentic system. Routing simple steps to fast models and hard reasoning to strong models routinely cuts total cost 60–80%.
+To see whether routing pays off, measure the total cost of a successful run. Count retries and escalations to a larger model.
 
-Self-hosting open-weights models is increasingly viable for high-volume use cases. The math works around 1M+ tokens per minute sustained — below that, managed APIs are usually cheaper after accounting for engineering and infrastructure overhead.
+For self-hosting, include idle capacity, maintenance and engineering time. Compare the total with a managed API at both typical and peak traffic.
 
 ## Yoann's take
 
@@ -74,4 +74,4 @@ Self-hosting open-weights models is increasingly viable for high-volume use case
 
 - Anthropic — prompt caching documentation
 - OpenAI — batch API documentation
-- Provider pricing pages (current as of access date)
+- Provider pricing pages

@@ -3,7 +3,7 @@ title: "Idempotency and Exactly-Once Semantics"
 slug: "idempotency-exactly-once"
 cluster: "data-engineering"
 depth: "intermediate"
-definition: "Designing pipelines so that running the same job twice produces the same result, and so that each input event is reflected in output exactly once — even after retries, failures, and replays."
+definition: "Idempotency makes a retry safe. Exactly-once processing ensures that each event affects the result only once within a defined boundary."
 readingTime: "8 min"
 lastReviewed: "2026-Q2"
 ---
@@ -54,7 +54,7 @@ When any of those three is missing, you are in at-least-once territory. At-least
 
 ## Yoann's take
 
-*My rule: every pipeline that handles money, customer-impacting state, or anything that ends up in a board metric must be idempotent. No exceptions. The pattern I default to in batch is dbt incremental with a unique key and an explicit time window argument. In streaming I default to effectively-once via dedupe, with full exactly-once (Flink + Iceberg sink) only when the latency budget and the regulatory environment justify it. The mistake I see most often is teams who claim exactly-once because they are using Kafka, without understanding that their downstream consumers do not commit transactionally. Names matter; semantics matter more.*
+*My rule: every pipeline that handles money, customer-impacting state, or anything that ends up in a board metric must be idempotent. No exceptions. The pattern I default to in batch is dbt incremental with a unique key and an explicit time window argument. In streaming, I default to effectively-once via dedupe, with full exactly-once (Flink + Iceberg sink) only when the latency budget and the regulatory environment justify it. The mistake I see most often is teams who claim exactly-once because they are using Kafka, without understanding that their downstream consumers do not commit transactionally. Names matter; semantics matter more.*
 
 *— Yoann*
 

@@ -3,7 +3,7 @@ title: "Star, Snowflake, and Galaxy Schemas"
 slug: "star-snowflake-galaxy-schemas"
 cluster: "data-architecture"
 depth: "intermediate"
-definition: "Three dimensional modeling patterns that organize fact and dimension tables for analytical consumption — each trading off normalization against query performance and complexity."
+definition: "These three patterns organize measurable events and the dimensions that describe them, such as customer, product and date."
 readingTime: 7
 lastReviewed: "2026-03-15"
 ---

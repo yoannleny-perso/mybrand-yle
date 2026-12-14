@@ -3,7 +3,7 @@ title: "Slowly Changing Dimensions"
 slug: "slowly-changing-dimensions"
 cluster: "data-architecture"
 depth: "intermediate"
-definition: "A set of patterns (Type 0 through Type 7) for handling attribute changes in dimension tables — choosing how much history to preserve and how to expose it."
+definition: "A slowly changing dimension determines how updates to customer, product or location details affect historical reports."
 readingTime: 7
 lastReviewed: "2026-03-15"
 ---

@@ -1,16 +1,16 @@
 ---
-title: "El data as a product, tres años después"
+title: "Los datos como producto, tres años después"
 slug: "data-as-a-product-three-years-on"
-dek: "Lo que funcionó, lo que no, y lo que los manuales siguen entendiendo mal."
+dek: "Qué nos funcionó, qué dejamos de hacer y qué siguen explicando mal los manuales."
 cluster: "OPERATING MODEL"
 tags: ["operating-model"]
-publishedAt: "Noviembre 2025"
+publishedAt: "noviembre de 2025"
 readingTime: 6
 ---
 
 import EssayDiagram from '../../../components/visuals/EssayDiagram.astro';
 
-Hace tres años empecé a dirigir equipos de datos con el modelo «data as a product». La idea es sencilla: tratar cada conjunto de datos importante como una empresa trata un producto. Una persona es su responsable. Ese conjunto viene con una promesa escrita sobre lo que contiene. Tiene un nivel de servicio y tiene una fecha de retirada. Responsables, contratos, SLA, políticas de retirada: todo el catecismo.
+Hace tres años, mis equipos empezaron a gestionar los datos como productos. La idea es sencilla: tratar cada conjunto de datos importante como una empresa trata un producto. Una persona es su responsable. Ese conjunto viene con una promesa escrita sobre lo que contiene. Tiene un nivel de servicio y tiene una fecha de retirada. Responsables, contratos, SLA, políticas de retirada: todo el catecismo.
 
 Desde entonces lo he aplicado a lo largo de varios ciclos anuales, con un equipo que se duplicó y una reorganización de verdad. Esto es lo que la experiencia me enseñó realmente, incluidas las partes que contradicen la literatura.
 
@@ -18,30 +18,30 @@ Desde entonces lo he aplicado a lo largo de varios ciclos anuales, con un equipo
 
 ## Lo que funcionó mejor de lo prometido
 
-**Poner un nombre a las cosas cambió los comportamientos más que cualquier herramienta.** La decisión más rentable fue escribir un nombre —una persona, no un alias de equipo— junto a cada data product. Las discusiones de calidad que antes pasaban por tres jefes se convirtieron en un mensaje de Slack al responsable. No es teatro de la rendición de cuentas: la mayoría de los fallos de calidad nacen de la ambigüedad, no de la mala fe, y un nombre elimina la ambigüedad.
+**Asignar un responsable cambió los hábitos del equipo más que cualquier herramienta.** La decisión más rentable fue escribir un nombre —una persona, no un alias de equipo— junto a cada producto de datos. Las discusiones de calidad que antes pasaban por tres jefes se convirtieron en un mensaje de Slack al responsable. No es teatro de la rendición de cuentas: la mayoría de los fallos de calidad nacen de la ambigüedad, no de la mala fe, y un nombre elimina la ambigüedad.
 
 **Las fechas de retirada se pagaron solas de inmediato.** El gemelo poco glamuroso del principio de responsabilidad. Antes: doscientas tablas, nadie borra nada y cada migración arrastra el montón de cadáveres. Después: cada producto tiene un ciclo de vida y su fecha de apagado se anuncia por adelantado, igual que una empresa de software anuncia que una función antigua desaparece. La sorpresa: *los consumidores apenas protestaron*. La mayoría de las tablas zombi no tenían ningún lector. Las manteníamos por miedo, no por demanda.
 
 **Los contratos convirtieron los incidentes en algo aburrido.** Un contrato es un acuerdo escrito sobre la forma de los datos que publica un equipo: qué campos existen, qué significan y qué pueden contener. Cuando el equipo productor rompe esa forma, el contrato convierte una investigación policial en un diff: una simple comparación entre antes y después. El tiempo que tarda una conversación en pasar de «¿de quién es la culpa?» a «¿qué ha cambiado?» se desplomó. En el [modelo de escalado de 40 personas](/es/work/global-data-ops-scaling-model) que dirigí, ese cambio cultural sobrevivió a las herramientas que lo produjeron.
 
-## Lo que no sobrevivió al contacto con la realidad
+## Lo que no funcionó en la práctica
 
-**El ceremonial completo de producto para cada data product.** La literatura da a entender que cada data product merece una hoja de ruta, entrevistas con usuarios y una nota de satisfacción. Con cuarenta productos, eso es una burocracia, no una práctica. Lo que sobrevive es un modelo de dos velocidades: entre cinco y ocho productos, los que de verdad mueven la cuenta de resultados, reciben gestión de producto real; el resto tiene un responsable, un contrato y una revisión trimestral. Fingir que todos los productos son iguales es la mejor forma de que los importantes reciban una atención mediocre.
+**Aplicar el mismo proceso a todos los productos de datos.** La literatura da a entender que cada producto de datos merece una hoja de ruta, entrevistas con usuarios y una nota de satisfacción. Con cuarenta productos, eso es una burocracia, no una práctica. Lo que sobrevive es un modelo de dos velocidades: entre cinco y ocho productos, los que de verdad mueven la cuenta de resultados, reciben gestión de producto real; el resto tiene un responsable, un contrato y una revisión trimestral. Fingir que todos los productos son iguales es la mejor forma de que los importantes reciban una atención mediocre.
 
-**La refacturación interna.** Probamos a cobrar los data products a los equipos que los consumían. En teoría eso disciplina la demanda. En la práctica generó papeleo contable y disputas de territorio sin cambiar ni una sola decisión de consumo. La simple visibilidad del coste —una nota mensual con lo que cuesta operar cada producto— logró la disciplina sin el teatro.
+**La refacturación interna.** Probamos a cobrar los productos de datos a los equipos que los consumían. En teoría eso disciplina la demanda. En la práctica generó papeleo contable y disputas de territorio sin cambiar ni una sola decisión de consumo. La simple visibilidad del coste —una nota mensual con lo que cuesta operar cada producto— logró la disciplina sin el teatro.
 
 **«Cada dominio será autónomo».** Algunos lo serán. Finanzas construyó productos excelentes. Otros dos dominios nunca desarrollaron ese músculo ni lo iban a hacer; fingir lo contrario solo retrasó sus productos un año. Un pequeño equipo central que construye *para* los dominios más débiles, sujeto a los mismos contratos que todos, no es un fracaso del modelo. Es el modelo, adaptado a la organización que realmente tienes.
 
 <EssayDiagram scene="data-product-dropped" locale="es" caption="Tres prácticas que los manuales imponen, que dejé de aplicar, y lo que costaba cada una." />
 
-## Lo que la literatura sigue entendiendo mal
+## Lo que aún se explica mal
 
-El error de encuadre es tratar el data as a product como una *arquitectura*, cuando es un *sistema de gestión*. Las empresas siguen comprando catálogos y plataformas de data mesh esperando que el modelo operativo surja de la herramienta. Funciona al revés. Un responsable, unos contratos y una disciplina de ciclo de vida pueden funcionar sobre un disco compartido si hace falta; ninguna plataforma puede aportarlos si falta el sistema de gestión.
+A menudo se presenta este enfoque como una decisión de arquitectura. En realidad, es una forma de organizar el trabajo. Las empresas siguen comprando catálogos y plataformas de data mesh esperando que el modelo operativo surja de la herramienta. Funciona al revés. Un responsable, unos contratos y una disciplina de ciclo de vida pueden funcionar sobre un disco compartido si hace falta; ninguna plataforma puede aportarlos si falta el sistema de gestión.
 
 Y hay una razón nueva para hacerlo bien que no estaba en la literatura original: **los agentes ya son consumidores.** Un LLM que lee tus datos hereda cada ambigüedad que contienen: a gran escala, ante la dirección y sin ningún colega a quien preguntar. Los productos con responsables, contratos y documentación honesta marcan la diferencia entre agentes que responden y agentes que improvisan.
 
 <EssayDiagram scene="data-product-agents-inherit" locale="es" caption="Un agente no puede preguntar qué significa una columna mal nombrada: adivina, con aplomo." />
 
-El data as a product era buena higiene en 2022. En la era agéntica es un requisito previo. Tres años después, no dirigiría una función de datos de otra manera. Solo lo haría con menos ceremonias y más nombres junto a las cosas.
+En 2022, gestionar los datos como productos era una buena práctica. Con la llegada de los agentes de IA se ha vuelto imprescindible. Tres años después, volvería a tomar la misma decisión. Simplificaría los trámites y asignaría antes un responsable a cada producto.
 
-*Lectura relacionada: [Data as a Product](/es/concepts/data-as-a-product), [Contratos de datos](/es/concepts/data-contracts), [Madurez DataOps](/es/concepts/dataops-maturity)*
+*Lectura relacionada: [Los datos como producto](/es/concepts/data-as-a-product), [Contratos de datos](/es/concepts/data-contracts), [Niveles de madurez de DataOps](/es/concepts/dataops-maturity)*

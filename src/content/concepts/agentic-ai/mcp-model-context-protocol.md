@@ -3,7 +3,7 @@ title: "MCP: Model Context Protocol"
 slug: "mcp-model-context-protocol"
 cluster: "agentic-ai"
 depth: "core"
-definition: "An open protocol that lets LLM-powered systems connect to external tools, data sources, and services through a standardized interface — making integrations portable across models, frameworks, and clients."
+definition: "MCP gives AI applications a common way to discover and use tools, data sources and reusable prompts."
 readingTime: "8 min"
 lastReviewed: "2026-Q2"
 ---
@@ -14,11 +14,11 @@ MCP is an open protocol introduced by Anthropic in 2024 that defines how LLM-pow
 
 The architectural shift is integration portability. Before MCP, each agent framework had its own tool definition format. A Slack integration written for LangChain didn't work in CrewAI. A database tool written for OpenAI's function calling needed rewriting for Anthropic. MCP makes integrations independent of the client and increasingly of the model.
 
-By 2026 MCP has been adopted broadly enough that it functions as a de facto standard for tool integration in agentic systems. The major providers either support it natively or via adapters. The open-source ecosystem has hundreds of MCP servers for common integrations — GitHub, Slack, Postgres, Notion, web search, file systems, browsers.
+The same server can serve a desktop assistant, a code editor and an internal application. The client still needs to support the capabilities the server exposes.
 
 ## Why it matters
 
-Three structural shifts MCP enables.
+MCP changes how teams share integrations.
 
 **Portability.** A team that builds an MCP server for its internal CRM gets that integration available to every MCP-compliant client. As the team's choice of agent framework evolves, the integration travels.
 
@@ -34,11 +34,11 @@ An MCP server exposes three things over a standardized JSON-RPC interface:
 
 **Tools.** Functions the agent can call — `query_database`, `send_message`, `read_file`. Each has a name, description, and JSON schema for arguments. Same shape as native function-calling tool definitions.
 
-**Resources.** Data the agent can read — files, database schemas, document metadata. Resources have URIs and content types. The agent can subscribe to resources for change notifications.
+**Resources.** Data the agent can read — files, database schemas, document metadata. Resources have URIs and content types. Clients can subscribe to changes if the server supports subscriptions.
 
 **Prompts.** Reusable prompt templates the server provides — a chain-of-thought template, a structured output template. Less commonly used than tools and resources, but available.
 
-The transport layer is typically stdio (server runs as a subprocess of the client) or HTTP/SSE (server runs as a network service). The server is a small program, often a few hundred lines of Python or TypeScript, that wraps a specific integration.
+For local tools, a client can start a subprocess and exchange messages over standard input and output (stdio). Remote servers use Streamable HTTP. The older HTTP + SSE transport remains relevant for compatibility.
 
 The client is responsible for tool selection — deciding which tools to expose to the model and which to call. The server is responsible for execution — implementing the actual tool behavior, handling auth, returning results.
 
@@ -48,13 +48,13 @@ The client is responsible for tool selection — deciding which tools to expose 
 |---|---|
 | **Anthropic Claude (API, Claude.ai, Claude Desktop)** | Native MCP client |
 | **Claude Code** | Native MCP client |
-| **OpenAI** | Adapters via SDKs and community projects |
+| **OpenAI** | Remote MCP tools in the Responses API |
 | **LangChain / LangGraph** | First-class MCP integration |
 | **CrewAI** | MCP support via adapters |
 | **Cursor / Windsurf / IDE clients** | Native MCP support |
 | **Custom clients** | MCP SDKs in Python, TypeScript, Go, others |
 
-The MCP server ecosystem in 2026 includes hundreds of community and vendor-maintained servers. Notable categories:
+Examples of integrations include the following categories.
 
 - **Developer infrastructure**: GitHub, GitLab, Linear, Sentry, PagerDuty
 - **Communication**: Slack, Discord, Gmail, Microsoft 365
@@ -64,7 +64,7 @@ The MCP server ecosystem in 2026 includes hundreds of community and vendor-maint
 
 ## Yoann's take
 
-*MCP is the most important standard development in agentic AI since function calling itself. My default for any new tool integration in 2026: build it as an MCP server. The portability across clients, the discoverability via the open server registry, the auditable shape of tool definitions — all of it is worth more than minor convenience differences in framework-native tool formats. The pattern I push toward: every internal system that an agent might need to query — the warehouse, the catalog, the ticket tracker, the metric definitions — gets an MCP server, owned by the team that owns the system. Agents become MCP clients of the organization's tool surface. This is operating model as much as technology. It moves data integration into a standardized, ownable, auditable layer instead of growing it inside every agent's prompt or framework. The ones who get this right early will compound.*
+*I prefer to build an MCP server when several clients need access to the same system. The team that owns the warehouse, the catalog or the ticket tracker should also own its integration. That gives every client a shared definition of each tool and gives auditors one place to check what the tool can do.*
 
 *— Yoann*
 
@@ -77,6 +77,6 @@ The MCP server ecosystem in 2026 includes hundreds of community and vendor-maint
 
 ## External references
 
-- Model Context Protocol specification
+- [Model Context Protocol](https://modelcontextprotocol.io/specification/latest/basic/transports)
 - Anthropic — MCP introduction
 - MCP server registry and ecosystem

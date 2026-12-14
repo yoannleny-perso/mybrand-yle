@@ -3,7 +3,7 @@ title: "Batch vs Streaming vs Micro-Batch"
 slug: "batch-vs-streaming-vs-micro-batch"
 cluster: "data-engineering"
 depth: "core"
-definition: "Three processing modes — periodic batches, continuous streams, or small frequent batches — each with different latency, cost, and complexity profiles."
+definition: "The time a decision can wait helps determine whether to process events individually, in small groups or in scheduled batches."
 readingTime: "7 min"
 lastReviewed: "2026-Q2"
 ---

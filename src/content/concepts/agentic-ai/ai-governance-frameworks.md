@@ -3,7 +3,7 @@ title: "AI Governance Frameworks"
 slug: "ai-governance-frameworks"
 cluster: "agentic-ai"
 depth: "intermediate"
-definition: "The policies, processes, and roles that govern how AI systems are built, deployed, and monitored — covering risk classification, approval gates, ongoing monitoring, audit trails, and incident response."
+definition: "AI governance defines who can approve a system, how to assess its risks and who responds when something goes wrong."
 readingTime: "9 min"
 lastReviewed: "2026-Q2"
 ---

@@ -3,7 +3,7 @@ title: "Data Transformation: dbt, SQLMesh, Coalesce"
 slug: "data-transformation-with-dbt"
 cluster: "data-engineering"
 depth: "core"
-definition: "The transformation layer turns raw warehouse data into modeled, tested, documented tables that the rest of the business consumes. dbt defined the category; SQLMesh and Coalesce are credible challengers."
+definition: "Transformation tools turn raw records into tested, documented tables that teams can use for analysis."
 readingTime: "10 min"
 lastReviewed: "2026-Q2"
 ---

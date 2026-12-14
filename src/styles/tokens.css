@@ -81,6 +81,7 @@
   --space-section: clamp(40px, 8vh, 100px);
   --space-subsection-desktop: 60px;
   --space-subsection-mobile: 32px;
+  --space-paragraph: 1.2rem;
   --space-paragraph-heading: 32px;
   
   /* Radii */

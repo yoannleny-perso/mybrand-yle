@@ -1,6 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
 import ConceptsIndex from '../../../components/pages/ConceptsIndex.astro';
-const entries = await getCollection('concepts');
+import { localizedEntries } from '../../../data/localized-entries';
+
+const entries = localizedEntries(await getCollection('concepts'), 'fr').map(item => item.entry);
 ---
 <ConceptsIndex locale="fr" entries={entries} />

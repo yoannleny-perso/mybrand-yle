@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import TopicMark from '../visuals/TopicMark.astro';
 import Layout from '../../layouts/Layout.astro';
 import Container from '../layout/Container.astro';
 import CinematicIntro from '../brand/CinematicIntro.astro';
@@ -11,22 +12,49 @@ const { locale, entries } = Astro.props;
 const pathFor = (path: string) => localizedPath(locale, path);
 const copy = {
   en: {
-    title: 'Concept Library — Yoann Leny', description: 'Fifty deep takes on data architecture, data engineering, BI and analytics, and agentic AI. Each entry: what it is, why it matters, how it works, vendor comparison, and my take.', eyebrow: 'Concept Library', heading: 'A working notebook of how I think about each problem.', summary: '50+ entries across data architecture, data engineering, BI and analytics, and agentic AI. Each entry follows the same structure: what it is, why it matters, how it works, vendor comparisons grounded in what I have actually deployed, and a short signed take.', notice: null,
-    system: 'The operating system', compose: 'How the clusters compose.', stages: [['Data Engineering', 'Pipelines, compute, & orchestration'], ['Data Architecture', 'Storage, models, & semantics'], ['BI & Analytics', 'Metrics, dashboards, & decisions'], ['Agentic AI', 'Workflows, tools, & orchestration']],
-    clusters: { 'data-architecture': ['Data Architecture', 'The shapes data takes when it has to serve multiple consumers reliably — lakes, warehouses, lakehouses, mesh, semantic layers, and the contracts that hold them together.'], 'data-engineering': ['Data Engineering', 'The disciplines that make data move reliably at scale — orchestration, transformation, contracts, observability, cost, and the operating model that holds the function together.'], 'bi-analytics': ['BI & Analytics', 'The layer that turns data into decisions — semantic models, dashboards, decision intelligence, and the editorial discipline of designing metrics for executive use.'], 'agentic-ai': ['Agentic AI', 'Building AI systems that do, not just answer — agent topologies, guardrails, evaluation, governance, and the architectural patterns that make agentic systems survive production.'] },
-    entries: 'entries', browse: 'Browse cluster', search: 'Search 50+ concepts…', filterLabels: { cluster: 'Cluster', depth: 'Depth' }, clusterFilters: [['all', 'All clusters'], ['data-architecture', 'Architecture'], ['data-engineering', 'Engineering'], ['bi-analytics', 'BI'], ['agentic-ai', 'Agentic AI']], depthFilters: [['all', 'Any depth'], ['foundational', 'Foundational'], ['core', 'Core'], ['intermediate', 'Intermediate'], ['advanced', 'Advanced']], noResults: 'No concepts found matching your criteria.', living: 'Living document', contributionStart: 'The library is reviewed quarterly. If a vendor comparison is out of date or a definition has aged,', contributionLink: 'send me a note', contributionEnd: "and I'll update the entry — with credit if you'd like.", depth: { foundational: 'Foundational', core: 'Core', intermediate: 'Intermediate', advanced: 'Advanced' },
+    title: 'Concept library — Yoann Leny', eyebrow: 'Concept library', heading: 'Data and AI, step by step.',
+    summary: `Explore ${entries.length} concepts through worked examples. Follow an order through a data pipeline, trace a decision or see how an AI agent uses a tool.`,
+    clusters: {
+      'data-architecture': ['Data architecture', 'Where data lives and how the pieces fit together.'],
+      'data-engineering': ['Data engineering', 'How teams move, test and maintain data.'],
+      'bi-analytics': ['BI and analytics', 'How people turn measurements into decisions.'],
+      'agentic-ai': ['Agentic AI', 'How agents choose actions and when to intervene.'],
+    },
+    entries: 'concepts', search: 'Search concepts…', filterLabels: { cluster: 'Cluster', depth: 'Depth' },
+    clusterFilters: [['all', 'All clusters'], ['data-architecture', 'Architecture'], ['data-engineering', 'Engineering'], ['bi-analytics', 'BI'], ['agentic-ai', 'Agentic AI']],
+    depthFilters: [['all', 'Any depth'], ['foundational', 'Foundational'], ['core', 'Core'], ['intermediate', 'Intermediate'], ['advanced', 'Advanced']],
+    noResults: 'No matches. Try another term or clear a filter.', living: 'Suggest a correction', contributionStart: 'Spotted an outdated comparison or an unclear definition?', contributionLink: 'Let me know.',
+    depth: { foundational: 'Foundational', core: 'Core', intermediate: 'Intermediate', advanced: 'Advanced' },
   },
   fr: {
-    title: 'Bibliothèque de concepts — Yoann Leny', description: "Cinquante analyses approfondies sur l'architecture des données, l'ingénierie des données, la BI et l'analytique, et l'IA agentique. Chaque entrée : ce que c'est, pourquoi c'est important, comment ça fonctionne, comparaison des fournisseurs et mon avis.", eyebrow: 'Bibliothèque de concepts', heading: 'Un carnet de bord de ma réflexion sur chaque problème.', summary: "Plus de 50 entrées couvrant l'architecture des données, l'ingénierie des données, la BI et l'analytique, et l'IA agentique. Chaque fiche suit la même structure : ce que c'est, pourquoi c'est important, comment ça fonctionne, des comparaisons de fournisseurs basées sur ce que j'ai réellement déployé, et mon avis synthétique.", notice: 'Les entrées de la bibliothèque sont rédigées et maintenues en anglais.',
-    system: "Le système d'exploitation", compose: "Comment les pôles s'assemblent.", stages: [['Ingénierie des Données', 'Pipelines, calcul & orchestration'], ['Architecture des Données', 'Stockage, modèles & sémantique'], ['BI & Analytique', 'Métriques, tableaux de bord & décisions'], ['IA Agentique', 'Flux de travail, outils & orchestration']],
-    clusters: { 'data-architecture': ['Architecture des Données', "La forme que prennent les données lorsqu'elles doivent servir plusieurs consommateurs de manière fiable — lakes, warehouses, lakehouses, mesh, couches sémantiques et les contrats qui les lient."], 'data-engineering': ['Ingénierie des Données', 'Les disciplines qui permettent de faire circuler les données de manière fiable à grande échelle — orchestration, transformation, contrats, observabilité, coûts et modèle opérationnel associé.'], 'bi-analytics': ['BI & Analytique', 'La couche qui transforme les données en décisions — modèles sémantiques, tableaux de bord, intelligence décisionnelle et la rigueur de conception des indicateurs pour les directions générales.'], 'agentic-ai': ['IA Agentique', "Bâtir des systèmes d'IA qui agissent, et pas seulement répondent — topologies d'agents, garde-fous, évaluation, gouvernance et les architectures d'agents viables en production."] },
-    entries: 'entrées', browse: 'Parcourir le pôle', search: 'Rechercher parmi 50+ concepts…', filterLabels: { cluster: 'Pôle', depth: 'Niveau' }, clusterFilters: [['all', 'Tous les pôles'], ['data-architecture', 'Architecture'], ['data-engineering', 'Ingénierie'], ['bi-analytics', 'BI & Analytique'], ['agentic-ai', 'IA Agentique']], depthFilters: [['all', 'Tous niveaux'], ['foundational', 'Fondamental'], ['core', 'Essentiel'], ['intermediate', 'Intermédiaire'], ['advanced', 'Avancé']], noResults: 'Aucun concept ne correspond à vos critères.', living: 'Document vivant', contributionStart: "La bibliothèque est revue chaque trimestre. Si une comparaison de fournisseurs est dépassée ou qu'une définition a vieilli,", contributionLink: 'signalez-le-moi', contributionEnd: 'et je mettrai à jour la fiche — avec mention de votre contribution si vous le souhaitez.', depth: { foundational: 'Fondamental', core: 'Essentiel', intermediate: 'Intermédiaire', advanced: 'Avancé' },
+    title: 'Bibliothèque de concepts — Yoann Leny', eyebrow: 'Bibliothèque de concepts', heading: 'Les données et l’IA, pas à pas.',
+    summary: `Découvrez ${entries.length} concepts à travers des exemples concrets. Suivez le parcours d’une commande, retracez une décision ou voyez comment un agent IA se sert d’un outil.`,
+    clusters: {
+      'data-architecture': ['Architecture des données', 'Où stocker les données et comment les relier entre elles.'],
+      'data-engineering': ['Ingénierie des données', 'Comment acheminer les données et en assurer la qualité.'],
+      'bi-analytics': ['Analyse décisionnelle', 'Comment passer des indicateurs aux décisions.'],
+      'agentic-ai': ['IA agentique', 'Comment un agent choisit une action et quand intervenir.'],
+    },
+    entries: 'concepts', search: 'Rechercher un concept…', filterLabels: { cluster: 'Pôle', depth: 'Niveau' },
+    clusterFilters: [['all', 'Tous les pôles'], ['data-architecture', 'Architecture'], ['data-engineering', 'Ingénierie'], ['bi-analytics', 'Analyse'], ['agentic-ai', 'IA agentique']],
+    depthFilters: [['all', 'Tous les niveaux'], ['foundational', 'Fondamental'], ['core', 'Essentiel'], ['intermediate', 'Intermédiaire'], ['advanced', 'Avancé']],
+    noResults: 'Aucun résultat. Essayez un autre terme ou retirez un filtre.', living: 'Proposer une correction', contributionStart: 'Un comparatif à actualiser ou une définition à préciser ?', contributionLink: 'Écrivez-moi.',
+    depth: { foundational: 'Fondamental', core: 'Essentiel', intermediate: 'Intermédiaire', advanced: 'Avancé' },
   },
   es: {
-    title: 'Biblioteca de conceptos — Yoann Leny', description: 'Más de 50 análisis profundos sobre arquitectura de datos, ingeniería de datos, BI y analítica, e IA agéntica. Cada entrada: qué es, por qué importa, cómo funciona, comparación de herramientas y mi opinión.', eyebrow: 'Biblioteca de conceptos', heading: 'Una bitácora de mi reflexión sobre cada problema.', summary: 'Más de 50 entradas que cubren arquitectura de datos, ingeniería de datos, BI y analítica, e IA agéntica. Cada ficha sigue la misma estructura: qué es, por qué importa, cómo funciona, comparaciones de herramientas basadas en lo que realmente he implementado, y mi opinión sintética.', notice: 'Las entradas de la biblioteca se redactan y mantienen en inglés.',
-    system: 'El sistema operativo', compose: 'Cómo se conectan los pilares.', stages: [['Ingeniería de Datos', 'Pipelines, cómputo y orquestación'], ['Arquitectura de Datos', 'Almacenamiento, modelos y semántica'], ['BI y Analítica', 'Métricas, tableros y decisiones'], ['IA Agéntica', 'Flujos de trabajo, herramientas y orquestación']],
-    clusters: { 'data-architecture': ['Arquitectura de Datos', 'La forma que toman los datos para servir a múltiples consumidores de manera confiable — data lakes, data warehouses, lakehouses, mesh, capas semánticas y los contratos que los unen.'], 'data-engineering': ['Ingeniería de Datos', 'Las disciplinas que hacen que los datos se muevan de manera confiable a escala — orquestación, transformación, contratos, observabilidad, costos y el modelo operativo de la función.'], 'bi-analytics': ['BI y Analítica', 'La capa que convierte los datos en decisiones — modelos semánticos, tableros, inteligencia de decisiones y la disciplina editorial de diseñar métricas para uso ejecutivo.'], 'agentic-ai': ['IA Agéntica', 'Construcción de sistemas de IA que actúan, no solo responden — topologías de agentes, guardrails, evaluación, gobernanza y patrones arquitectónicos viables en producción.'] },
-    entries: 'entradas', browse: 'Explorar pilar', search: 'Buscar entre más de 50 conceptos…', filterLabels: { cluster: 'Pilar', depth: 'Nivel' }, clusterFilters: [['all', 'Todos los pilares'], ['data-architecture', 'Arquitectura'], ['data-engineering', 'Ingeniería'], ['bi-analytics', 'BI y Analítica'], ['agentic-ai', 'IA Agéntica']], depthFilters: [['all', 'Todos los niveles'], ['foundational', 'Fundamental'], ['core', 'Esencial'], ['intermediate', 'Intermedio'], ['advanced', 'Avanzado']], noResults: 'Ningún concepto coincide con tus criterios.', living: 'Documento vivo', contributionStart: 'La biblioteca se revisa cada trimestre. Si alguna comparación de herramientas está desactualizada o una definición ha envejecido,', contributionLink: 'avísame', contributionEnd: 'y actualizaré la ficha — con mención a tu contribución si lo deseas.', depth: { foundational: 'Fundamental', core: 'Esencial', intermediate: 'Intermedio', advanced: 'Avanzado' },
+    title: 'Biblioteca de conceptos — Yoann Leny', eyebrow: 'Biblioteca de conceptos', heading: 'Datos e IA, paso a paso.',
+    summary: `Explora ${entries.length} conceptos con ejemplos prácticos. Sigue el recorrido de un pedido, descubre cómo se toma una decisión o aprende cómo utiliza una herramienta un agente de IA.`,
+    clusters: {
+      'data-architecture': ['Arquitectura de datos', 'Dónde se guardan los datos y cómo se relacionan entre sí.'],
+      'data-engineering': ['Ingeniería de datos', 'Cómo transportar los datos y comprobar su calidad.'],
+      'bi-analytics': ['BI y analítica', 'Cómo usar los indicadores para tomar decisiones.'],
+      'agentic-ai': ['IA agéntica', 'Cómo elige un agente qué hacer y cuándo conviene intervenir.'],
+    },
+    entries: 'conceptos', search: 'Buscar un concepto…', filterLabels: { cluster: 'Pilar', depth: 'Nivel' },
+    clusterFilters: [['all', 'Todos los pilares'], ['data-architecture', 'Arquitectura'], ['data-engineering', 'Ingeniería'], ['bi-analytics', 'Analítica'], ['agentic-ai', 'IA agéntica']],
+    depthFilters: [['all', 'Todos los niveles'], ['foundational', 'Fundamental'], ['core', 'Esencial'], ['intermediate', 'Intermedio'], ['advanced', 'Avanzado']],
+    noResults: 'No hay resultados. Prueba con otro término o quita un filtro.', living: 'Sugerir una corrección', contributionStart: '¿Has visto una comparación desactualizada o una definición poco clara?', contributionLink: 'Escríbeme.',
+    depth: { foundational: 'Fundamental', core: 'Esencial', intermediate: 'Intermedio', advanced: 'Avanzado' },
   },
 } as const;
 const c = copy[locale];
@@ -36,18 +64,32 @@ const slugFor = (entry: CollectionEntry<'concepts'>) => entry.data.slug || entry
 const filterDepth = (depth?: string) => depth || 'foundational';
 ---
 
-<Layout title={c.title} description={c.description}>
-  <section class="knowledge-intro"><Container size="wide"><CinematicIntro eyebrow={c.eyebrow} title={c.heading} summary={c.summary} variant="utility" accent="change">{c.notice && <p class="english-notice"><span lang="en">EN</span>{c.notice}</p>}</CinematicIntro></Container></section>
-
-  <section class="concept-map"><Container><header><p>{c.system}</p><h2>{c.compose}</h2></header><ol>{c.stages.map(([name, description], index) => <li><span>{String(index + 1).padStart(2, '0')}</span><div><h3>{name}</h3><p>{description}</p></div></li>)}</ol></Container></section>
-
-  <section class="cluster-overview"><Container><div>{groups.map((group) => <article><span>{group.id}</span><div><h2>{group.name}</h2><p class="cluster-count">{group.entries.length} {c.entries}</p><p>{group.description}</p><a href={`#cluster-${group.id}`}>{c.browse} <span aria-hidden="true">↓</span></a></div></article>)}</div></Container></section>
+<Layout title={c.title} description={c.summary}>
+  <section class="knowledge-intro">
+    <Container size="wide"><CinematicIntro eyebrow={c.eyebrow} title={c.heading} summary={c.summary} variant="utility" accent="change" /></Container>
+  </section>
+  <nav class="concept-map" aria-label={c.eyebrow}>
+    <Container>
+      <ol>
+        {groups.map((group) => (
+          <li>
+            <a href={`#cluster-${group.id}`}>
+              <TopicMark subject={group.key} />
+              <span>{group.entries.length} {c.entries} <i aria-hidden="true">↓</i></span>
+              <strong>{group.name}</strong>
+              <p>{group.description}</p>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </Container>
+  </nav>
 
   <div class="concept-tools"><Container><div class="concept-tools__inner"><label><span class="sr-only">{c.search}</span><input id="search-input" type="search" placeholder={c.search} /></label><div class="filter-groups"><p class="filter-label" id="cluster-filters-label">{c.filterLabels.cluster}</p><div id="cluster-filters" role="group" aria-labelledby="cluster-filters-label">{c.clusterFilters.map(([key, label], index) => <button class="filter-btn-cluster" class:list={{ 'is-active': index === 0 }} type="button" data-filter={key} aria-pressed={index === 0 ? 'true' : 'false'}>{label}</button>)}</div><p class="filter-label" id="depth-filters-label">{c.filterLabels.depth}</p><div id="depth-filters" role="group" aria-labelledby="depth-filters-label">{c.depthFilters.map(([key, label], index) => <button class="filter-btn-depth" class:list={{ 'is-active': index === 0 }} type="button" data-filter={key} aria-pressed={index === 0 ? 'true' : 'false'}>{label}</button>)}</div></div></div></Container></div>
 
-  <section class="concept-register"><Container><div id="concepts-list">{groups.map((group) => <section id={`cluster-${group.id}`} class="cluster-section" data-cluster={group.key}><header><span>{group.id}</span><h2>{group.name}</h2><p>{group.entries.length} {c.entries}</p></header><div>{group.entries.map((entry) => <article class="concept-item" data-cluster={group.key} data-depth={filterDepth(entry.data.depth)}><p>{c.depth[entry.data.depth || 'foundational']}</p><a href={pathFor(`/concepts/${slugFor(entry)}`)}><div class="concept-text"><h3 class="concept-title">{entry.data.title}</h3><span class="concept-def">{entry.data.definition}</span></div><i aria-hidden="true">↗</i></a></article>)}</div></section>)}</div><p id="no-results" hidden>{c.noResults}</p></Container></section>
+  <section class="concept-register"><Container><div id="concepts-list">{groups.map((group) => <section id={`cluster-${group.id}`} class="cluster-section" data-cluster={group.key}><header><span>{group.id}</span><h2>{group.name}</h2><p><b>{group.entries.length}</b> {c.entries}</p></header><div>{group.entries.map((entry) => <article class="concept-item" data-slug={slugFor(entry)} data-cluster={group.key} data-depth={filterDepth(entry.data.depth)}><p>{c.depth[entry.data.depth || 'foundational']}</p><a href={pathFor(`/concepts/${slugFor(entry)}`)}><div class="concept-text"><h3 class="concept-title">{entry.data.title}</h3><span class="concept-def">{entry.data.definition}</span></div><i aria-hidden="true">↗</i></a></article>)}</div></section>)}</div><p id="no-results" role="status" hidden>{c.noResults}</p></Container></section>
 
-  <section class="contribution"><Container><div><p>{c.living}</p><span>{c.contributionStart} <a href={pathFor('/contact')}>{c.contributionLink}</a> {c.contributionEnd}</span></div></Container></section>
+  <section class="contribution"><Container><div><p>{c.living}</p><span>{c.contributionStart} <a href={pathFor('/contact')}>{c.contributionLink}</a></span></div></Container></section>
 </Layout>
 
 <script>
@@ -62,42 +104,56 @@ const filterDepth = (depth?: string) => depth || 'foundational';
     const clusters = document.querySelectorAll<HTMLElement>('.cluster-section');
     const noResults = document.querySelector<HTMLElement>('#no-results');
     let activeCluster = 'all'; let activeDepth = 'all'; let searchQuery = '';
+    const normalize = (value: string) => value.normalize('NFD').replace(/\p{M}/gu, '').replace(/[-’']/g, ' ').toLowerCase();
+    const keywords = Array.from(concepts, (item) => normalize(`${item.dataset.slug} ${item.querySelector('.concept-text')?.textContent}`));
     const updateFilters = () => {
       let visibleCount = 0;
-      concepts.forEach((concept) => {
-        const text = `${concept.querySelector('.concept-title')?.textContent || ''} ${concept.querySelector('.concept-def')?.textContent || ''}`.toLowerCase();
+      concepts.forEach((concept, i) => {
+        const text = keywords[i];
         const show = (activeCluster === 'all' || concept.dataset.cluster === activeCluster) && (activeDepth === 'all' || concept.dataset.depth === activeDepth) && (!searchQuery || text.includes(searchQuery));
         concept.hidden = !show; if (show) visibleCount += 1;
       });
-      clusters.forEach((cluster) => { cluster.hidden = !Array.from(cluster.querySelectorAll<HTMLElement>('.concept-item')).some((item) => !item.hidden); });
+      clusters.forEach((cluster) => {
+        const total = cluster.querySelectorAll('.concept-item').length;
+        const count = cluster.querySelectorAll('.concept-item:not([hidden])').length;
+        cluster.hidden = count === 0;
+        const label = cluster.querySelector('header b');
+        if (label) label.textContent = count === total ? String(total) : `${count} / ${total}`;
+      });
       if (noResults) noResults.hidden = visibleCount !== 0;
     };
     const bind = (buttons: NodeListOf<HTMLButtonElement>, setValue: (value: string) => void) => buttons.forEach((button) => button.addEventListener('click', () => { buttons.forEach((item) => { item.classList.toggle('is-active', item === button); item.setAttribute('aria-pressed', item === button ? 'true' : 'false'); }); setValue(button.dataset.filter || 'all'); updateFilters(); }));
     bind(clusterButtons, (value) => { activeCluster = value; }); bind(depthButtons, (value) => { activeDepth = value; });
-    searchInput?.addEventListener('input', () => { searchQuery = searchInput.value.trim().toLowerCase(); updateFilters(); });
+    searchInput?.addEventListener('input', () => { searchQuery = normalize(searchInput.value.trim()); updateFilters(); });
+    document.querySelectorAll('.concept-map a').forEach((link) => link.addEventListener('click', () => {
+      if (searchInput) searchInput.value = '';
+      searchQuery = '';
+      clusterButtons[0]?.click();
+      depthButtons[0]?.click();
+    }));
   }
   initConceptFilters(); document.addEventListener('astro:page-load', initConceptFilters);
 </script>
 
 <style>
   .knowledge-intro { border-bottom: 1px solid var(--ink-100); background: var(--paper-0); }
-  .english-notice { display: flex; gap: .75rem; margin: 0; color: var(--ink-700); font-size: var(--t-body-s-size); }
-  .english-notice span { align-self: start; border-bottom: 2px solid var(--signal-intelligence); color: var(--ink-1000); font-family: var(--font-mono); font-size: var(--t-meta-size); font-weight: 700; }
-  .concept-map { padding-block: var(--space-section); background: var(--ink-1000); color: var(--paper-0); }
-  .concept-map header > p, .concept-map ol > li > span { color: var(--ink-300); font-family: var(--font-mono); font-size: var(--t-meta-size); letter-spacing: var(--t-meta-letter); text-transform: uppercase; }
-  .concept-map header > p { margin: 0 0 1rem; }
-  .concept-map header h2 { max-width: 20ch; margin: 0; font-family: var(--font-display); font-size: var(--t-display-m-size); }
-  .concept-map ol { display: grid; margin: clamp(2.5rem, 6vw, 5rem) 0 0; padding: 0; border-top: 1px solid var(--ink-700); list-style: none; }
-  .concept-map li { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 1rem; padding-block: 1.5rem; border-bottom: 1px solid var(--ink-700); }
-  .concept-map li h3 { margin: 0 0 .5rem; font-family: var(--font-display); font-size: var(--t-headline-size); }
-  .concept-map li p { margin: 0; color: var(--ink-300); font-size: var(--t-body-s-size); line-height: var(--t-body-s-line); }
-  .cluster-overview { padding-block: var(--space-section); background: var(--paper-50); }
-  .cluster-overview > :global(div) > div { border-top: 1px solid var(--ink-300); }
-  .cluster-overview article { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 1rem; padding-block: 2rem; border-bottom: 1px solid var(--ink-300); }
-  .cluster-overview article > span, .cluster-count { color: var(--ink-500); font-family: var(--font-mono); font-size: var(--t-meta-size); letter-spacing: var(--t-meta-letter); text-transform: uppercase; }
-  .cluster-overview h2 { margin: 0; font-family: var(--font-display); font-size: var(--t-headline-size); }
-  .cluster-overview article div > p:not(.cluster-count) { max-width: 52rem; color: var(--ink-700); line-height: var(--t-body-line); }
-  .cluster-overview a { display: inline-flex; gap: .75rem; min-height: 44px; align-items: center; color: var(--ink-1000); font-family: var(--font-mono); font-size: var(--t-meta-size); font-weight: 700; letter-spacing: var(--t-meta-letter); text-transform: uppercase; }
+  .concept-map { background: var(--ink-1000); color: var(--paper-0); --mark-surface: var(--ink-1000); }
+  .concept-map ol { display: grid; margin: 0; padding: clamp(1.5rem, 4vw, 3.5rem) 0; gap: 1.75rem; list-style: none; }
+  .concept-map a { display: grid; grid-template-columns: 5rem 1fr; column-gap: 1rem; height: 100%; color: inherit; text-decoration: none; align-content: start; }
+  .concept-map a:focus-visible { outline-color: white; outline-offset: 6px; }
+  .concept-map a :global(svg) { grid-row: span 3; align-self: center; }
+  .concept-map span { display: flex; justify-content: space-between; color: var(--ink-300); font: 600 var(--t-meta-size) var(--font-mono); letter-spacing: var(--t-meta-letter); text-transform: uppercase; }
+  .concept-map i { font-style: normal; }
+  .concept-map strong { margin: .6rem 0; font: 700 clamp(1.2rem, 1.8vw, 1.6rem)/1.1 var(--font-display); text-wrap: balance; }
+  .concept-map p { margin: 0; color: var(--ink-300); font-size: var(--t-body-s-size); line-height: var(--t-body-s-line); }
+  .concept-map a:is(:hover,:focus-visible) span { color: white; }
+  @media (min-width: 40rem) {
+    .concept-map ol { grid-template-columns: repeat(2, 1fr); }
+    .concept-map a { grid-template-columns: 1fr; }
+    .concept-map a :global(svg) { grid-row: auto; margin-bottom: 1.25rem; }
+    .concept-map span { border-top: 1px solid var(--ink-700); padding-top: .9rem; }
+  }
+  @media (min-width: 60rem) { .concept-map ol { grid-template-columns: repeat(4, 1fr); } }
   /* Not sticky by default: wrapped chips make the bar ~490px tall at 320px, which would
      occupy half the viewport and bury anchor targets. It sticks once there is room. */
   .concept-tools { z-index: 20; padding-block: 1rem; border-block: 1px solid var(--ink-100); background: var(--paper-0); }
@@ -130,6 +186,6 @@ const filterDepth = (depth?: string) => depth || 'foundational';
   .contribution p { color: var(--ink-500); font-family: var(--font-mono); font-size: var(--t-meta-size); letter-spacing: var(--t-meta-letter); text-transform: uppercase; }
   .contribution span { color: var(--ink-700); font-size: var(--t-body-s-size); font-style: italic; line-height: var(--t-body-s-line); }
   .contribution a { display: inline-flex; min-height: 24px; align-items: center; color: var(--ink-1000); }
-  @media (min-width: 48rem) { .concept-map ol { grid-template-columns: repeat(4, minmax(0, 1fr)); } .concept-map li { display: block; padding-inline: 1.25rem; border-right: 1px solid var(--ink-700); } .concept-map li:first-child { padding-left: 0; } .cluster-overview article { grid-template-columns: 3rem minmax(12rem, .6fr) minmax(20rem, 1.4fr); } .cluster-overview article > div { display: grid; grid-template-columns: minmax(12rem, .7fr) minmax(18rem, 1.3fr); gap: 1.5rem 3rem; } .cluster-overview h2, .cluster-count { grid-column: 1; } .cluster-overview article div > p:not(.cluster-count), .cluster-overview a { grid-column: 2; } .cluster-overview article div > p:not(.cluster-count) { grid-row: 1 / span 2; margin-top: 0; } .cluster-section > header { grid-template-columns: 3rem minmax(0, 1fr) auto; align-items: end; } .concept-item { grid-template-columns: 9rem minmax(0, 1fr); } }
+  @media (min-width: 48rem) { .cluster-section > header { grid-template-columns: 3rem minmax(0, 1fr) auto; align-items: end; } .concept-item { grid-template-columns: 9rem minmax(0, 1fr); } }
   @media (min-width: 64rem) { .filter-groups { column-gap: 1.75rem; } .concept-tools { position: sticky; top: var(--header-height); } .cluster-section { scroll-margin-top: calc(var(--header-height) + 13rem); } }
 </style>

@@ -3,7 +3,7 @@ title: "Fine-tuning vs RAG vs Tool Use"
 slug: "fine-tuning-vs-rag-vs-tool-use"
 cluster: "agentic-ai"
 depth: "core"
-definition: "Three ways to make a model good at your specific problem — teach it (fine-tuning), give it the relevant content at runtime (RAG), or let it act (tool use) — each fitting different problem shapes."
+definition: "A model can learn a behavior from examples, retrieve information when asked or call a tool to act. The task determines which approach fits."
 readingTime: "9 min"
 lastReviewed: "2026-Q2"
 ---
@@ -48,7 +48,7 @@ The decision tree I use:
 **The problem is some combination of the above.**
 → **Combine.** Most production systems do. Tool use for actions and structured data, RAG for unstructured knowledge, fine-tuning for the model's voice and structured output reliability. A customer-support agent might use all three: tool use for ticket lookup, RAG for product documentation, fine-tuning for response tone and structure.
 
-## How they actually work
+## How they work in practice
 
 **Fine-tuning** in 2026 is mostly LoRA-based parameter-efficient tuning rather than full fine-tuning. You produce ~100–10,000 examples of input → desired output, run training (provider-managed or self-hosted), and get a model variant. Costs from low hundreds to high thousands depending on size. Quality depends almost entirely on data quality. Garbage data produces a worse model than no fine-tuning.
 

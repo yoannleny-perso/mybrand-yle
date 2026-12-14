@@ -3,7 +3,7 @@ title: "Vector Stores and Embedding Strategy"
 slug: "vector-stores-embedding-strategy"
 cluster: "agentic-ai"
 depth: "core"
-definition: "The storage and retrieval layer for embedding-based search — and the design choices around embedding models, chunking, hybrid retrieval, and operational scale that determine whether RAG works in production."
+definition: "A vector store finds items with similar numerical representations. The model, document boundaries and filters determine what the search returns."
 readingTime: "9 min"
 lastReviewed: "2026-Q2"
 ---

@@ -3,7 +3,7 @@ title: "Anomaly Detection and Forecasting"
 slug: "anomaly-detection-forecasting"
 cluster: "bi-analytics"
 depth: "intermediate"
-definition: "Statistical and ML techniques for spotting metric movements that warrant attention, and projecting where metrics are likely to land — applied carefully so that signals do not become noise."
+definition: "Forecasting estimates what is likely to happen. Anomaly detection identifies observations that depart from the expected pattern."
 readingTime: "8 min"
 lastReviewed: "2026-Q2"
 ---

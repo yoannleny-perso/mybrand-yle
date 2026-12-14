@@ -3,7 +3,7 @@ title: "The Semantic Layer"
 slug: "semantic-layer"
 cluster: "data-architecture"
 depth: "intermediate"
-definition: "A governed contract between physical data and consuming tools — defining metrics, dimensions, and access in one place so that every consumer (BI, ML, agents) reads the same business truth."
+definition: "A semantic layer defines business metrics once so dashboards, analysts and AI agents can use the same calculation."
 readingTime: 10
 lastReviewed: "2026-03-15"
 ---
@@ -64,7 +64,7 @@ The headless pattern is winning in 2026 because of agentic consumption — but t
 
 **AtScale.** Enterprise-grade, XMLA-compatible — the right answer when the organization needs to retire SSAS or TM1 cubes without retraining the analyst population. Heavyweight but mature.
 
-**Snowflake Semantic Views.** New as of 2024-2025 and improving fast. The right answer for Snowflake-native shops that want a simple, governed metric layer without running another service. Watch the maturity curve.
+**Snowflake Semantic Views.** Teams that already use Snowflake can define metrics and relationships directly in the database. Test how each reporting tool queries those definitions before committing to this approach.
 
 ## Yoann's take
 

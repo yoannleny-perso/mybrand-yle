@@ -3,7 +3,7 @@ title: "Lambda vs Kappa vs Unified Streaming"
 slug: "lambda-vs-kappa-vs-unified-streaming"
 cluster: "data-architecture"
 depth: "advanced"
-definition: "Three architectural patterns for processing batch and streaming data — preserving them as separate paths, collapsing them into one streaming-only path, or unifying them on a single engine."
+definition: "Three ways to process live events and historical data differ in how much code they share and how they replay past events."
 readingTime: 8
 lastReviewed: "2026-03-15"
 ---

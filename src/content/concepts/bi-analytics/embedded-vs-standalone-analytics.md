@@ -3,7 +3,7 @@ title: "Embedded vs Standalone Analytics"
 slug: "embedded-vs-standalone-analytics"
 cluster: "bi-analytics"
 depth: "intermediate"
-definition: "The choice between analytics inside the application your customer or employee already uses, versus analytics in a separate BI tool — with very different design, governance, and cost implications."
+definition: "Analytics can live inside the application where a user acts or in a separate workspace for exploration."
 readingTime: "7 min"
 lastReviewed: "2026-Q2"
 ---

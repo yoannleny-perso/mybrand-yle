@@ -1,4 +1,5 @@
 ---
+import DiagramControls from './DiagramControls.astro';
 // Animated architecture diagrams, one scene per system pattern.
 // Labels are localized via `locale`; `lang` remains for existing callers.
 interface Props {
@@ -15,15 +16,15 @@ const dict = {
   en: {
     orchestrator: 'ORCHESTRATOR', extract: 'EXTRACT', reconcile: 'RECONCILE', recommend: 'RECOMMEND',
     guardrails: 'DETERMINISTIC GUARDRAILS · ALLOWED ACTIONS · AUDIT LOG',
-    propose: 'agents propose — the boundary disposes', checkpoint: 'HUMAN CHECKPOINT',
-    bronze: 'BRONZE · RAW', silver: 'SILVER · CONFORMED', gold: 'GOLD · SERVED',
+    propose: 'agents propose actions, code checks permissions', checkpoint: 'HUMAN CHECKPOINT',
+    bronze: 'BRONZE · RAW', silver: 'SILVER · CLEAN', gold: 'GOLD · READY',
     semanticBar: 'GOVERNED SEMANTIC LAYER', bi: 'BI', ml: 'ML', agents: 'AGENTS', regions: '3 REGIONS',
     dashboard: 'DASHBOARD', copilot: 'COPILOT', agent: 'AGENT',
     contracts47: 'SEMANTIC LAYER · 47 METRIC CONTRACTS', ownedLine: 'owned · versioned · machine-readable',
     orders: 'ORDERS', customers: 'CUSTOMERS', finance: 'FINANCE',
     modelChooses: 'THE MODEL CHOOSES THE METRIC — NEVER WHAT IT MEANS',
     podEu: 'DOMAIN POD · EU', podUk: 'DOMAIN POD · UK', podR3: 'DOMAIN POD · R3',
-    platformPod: 'PLATFORM POD · THE PAVED ROAD', observability: 'DELIVERY-HEALTH OBSERVABILITY',
+    platformPod: 'PLATFORM TEAM · SHARED TOOLS', observability: 'DELIVERY PERFORMANCE',
     obsLine: 'cycle time · review latency · SLA adherence — per pod, monthly',
     producing: 'PRODUCING', domain: 'DOMAIN', contract: 'CONTRACT',
     slaAnalytics: 'ANALYTICS · SLA', slaMl: 'ML · SLA', slaAgents: 'AGENTS · SLA',
@@ -32,42 +33,42 @@ const dict = {
     latency1: 'DECISION', latency2: 'LATENCY ↓',
   },
   fr: {
-    orchestrator: 'ORCHESTRATEUR', extract: 'EXTRAIRE', reconcile: 'RÉCONCILIER', recommend: 'RECOMMANDER',
+    orchestrator: 'ORCHESTRATEUR', extract: 'EXTRAIRE', reconcile: 'RAPPROCHER', recommend: 'RECOMMANDER',
     guardrails: "GARDE-FOUS DÉTERMINISTES · ACTIONS AUTORISÉES · JOURNAL D'AUDIT",
-    propose: 'les agents proposent — la frontière dispose', checkpoint: 'POINT DE CONTRÔLE HUMAIN',
-    bronze: 'BRONZE · BRUT', silver: 'SILVER · CONFORMÉ', gold: 'GOLD · SERVI',
+    propose: 'les agents proposent, le code vérifie les droits', checkpoint: 'POINT DE CONTRÔLE HUMAIN',
+    bronze: 'BRONZE · BRUT', silver: 'ARGENT · VALIDÉ', gold: 'OR · AGRÉGÉ',
     semanticBar: 'COUCHE SÉMANTIQUE GOUVERNÉE', bi: 'BI', ml: 'ML', agents: 'AGENTS', regions: '3 RÉGIONS',
     dashboard: 'TABLEAU DE BORD', copilot: 'COPILOTE', agent: 'AGENT',
-    contracts47: 'COUCHE SÉMANTIQUE · 47 CONTRATS DE MÉTRIQUES', ownedLine: 'détenue · versionnée · lisible par machine',
+    contracts47: 'COUCHE SÉMANTIQUE · 47 CONTRATS DE INDICATEURS', ownedLine: 'responsable identifié · versions suivies · lisible par machine',
     orders: 'COMMANDES', customers: 'CLIENTS', finance: 'FINANCE',
-    modelChooses: 'LE MODÈLE CHOISIT LA MÉTRIQUE — JAMAIS SA DÉFINITION',
-    podEu: 'POD DOMAINE · EU', podUk: 'POD DOMAINE · UK', podR3: 'POD DOMAINE · R3',
-    platformPod: 'POD PLATEFORME · LA ROUTE PAVÉE', observability: 'OBSERVABILITÉ DE LA LIVRAISON',
-    obsLine: 'temps de cycle · latence de revue · respect des SLA — par pod, mensuel',
+    modelChooses: 'LE MODÈLE CHOISIT L’INDICATEUR — JAMAIS SA DÉFINITION',
+    podEu: 'ÉQUIPE · EUROPE', podUk: 'ÉQUIPE · ROYAUME-UNI', podR3: 'ÉQUIPE · RÉGION 3',
+    platformPod: 'ÉQUIPE PLATEFORME · OUTILS COMMUNS', observability: 'SUIVI DES LIVRAISONS',
+    obsLine: 'suivi mensuel par équipe · délais de livraison et de validation · respect des SLA',
     producing: 'DOMAINE', domain: 'PRODUCTEUR', contract: 'CONTRAT',
     slaAnalytics: 'ANALYTIQUE · SLA', slaMl: 'ML · SLA', slaAgents: 'AGENTS · SLA',
-    owner: 'PROPRIÉTAIRE', version: 'VERSION', lineage: 'LIGNAGE', sunset: 'RETRAIT',
+    owner: 'PROPRIÉTAIRE', version: 'VERSION', lineage: 'TRAÇABILITÉ', sunset: 'RETRAIT',
     metric: 'MÉTRIQUE', decision: 'DÉCISION', action: 'ACTION', newData: 'NOUVELLES DONNÉES',
-    latency1: 'LATENCE DE', latency2: 'DÉCISION ↓',
+    latency1: 'DÉLAI DE', latency2: 'DÉCISION ↓',
   },
   es: {
     orchestrator: 'ORQUESTADOR', extract: 'EXTRAER', reconcile: 'RECONCILIAR', recommend: 'RECOMENDAR',
     guardrails: 'LÍMITES DETERMINISTAS · ACCIONES PERMITIDAS · REGISTRO DE AUDITORÍA',
-    propose: 'los agentes proponen — el límite dispone', checkpoint: 'PUNTO DE CONTROL HUMANO',
-    bronze: 'BRONCE · CRUDO', silver: 'PLATA · CONFORMADO', gold: 'ORO · SERVIDO',
+    propose: 'los agentes proponen y el código comprueba los permisos', checkpoint: 'PUNTO DE CONTROL HUMANO',
+    bronze: 'BRONCE · BRUTO', silver: 'PLATA · VALIDADO', gold: 'ORO · AGREGADO',
     semanticBar: 'CAPA SEMÁNTICA GOBERNADA', bi: 'BI', ml: 'ML', agents: 'AGENTES', regions: '3 REGIONES',
     dashboard: 'PANEL', copilot: 'COPILOTO', agent: 'AGENTE',
-    contracts47: 'CAPA SEMÁNTICA · 47 CONTRATOS DE MÉTRICAS', ownedLine: 'propiedad · versionada · legible por máquina',
+    contracts47: 'CAPA SEMÁNTICA · 47 CONTRATOS DE MÉTRICAS', ownedLine: 'responsable asignado · versiones registradas · legible por máquinas',
     orders: 'PEDIDOS', customers: 'CLIENTES', finance: 'FINANZAS',
     modelChooses: 'EL MODELO ELIGE LA MÉTRICA — NUNCA SU SIGNIFICADO',
-    podEu: 'POD DE DOMINIO · EU', podUk: 'POD DE DOMINIO · UK', podR3: 'POD DE DOMINIO · R3',
-    platformPod: 'POD DE PLATAFORMA · EL CAMINO PAVIMENTADO', observability: 'OBSERVABILIDAD DE ENTREGAS',
-    obsLine: 'tiempo de ciclo · latencia de revisión · cumplimiento de SLA — por pod, mensual',
+    podEu: 'EQUIPO · EUROPA', podUk: 'EQUIPO · REINO UNIDO', podR3: 'EQUIPO · REGIÓN 3',
+    platformPod: 'EQUIPO DE PLATAFORMA · HERRAMIENTAS COMUNES', observability: 'SEGUIMIENTO DE ENTREGAS',
+    obsLine: 'seguimiento mensual por equipo · plazos de entrega y revisión · cumplimiento de SLA',
     producing: 'DOMINIO', domain: 'PRODUCTOR', contract: 'CONTRATO',
     slaAnalytics: 'ANALÍTICA · SLA', slaMl: 'ML · SLA', slaAgents: 'AGENTES · SLA',
     owner: 'PROPIETARIO', version: 'VERSIÓN', lineage: 'LINAJE', sunset: 'RETIRO',
     metric: 'MÉTRICA', decision: 'DECISIÓN', action: 'ACCIÓN', newData: 'NUEVOS DATOS',
-    latency1: 'LATENCIA DE', latency2: 'DECISIÓN ↓',
+    latency1: 'TIEMPO DE', latency2: 'DECISIÓN ↓',
   },
 } as const;
 
@@ -75,7 +76,9 @@ const L = dict[locale || lang || 'en'];
 ---
 
 <figure class={`case-diagram diagram-draw scroll-reveal ${className}`} data-variant={variant}>
-  <div class="case-diagram__viewport" aria-hidden="true">
+  <DiagramControls locale={locale || lang || 'en'} />
+  <div class="case-diagram__viewport" data-canvas tabindex="0" role="region"
+    aria-label={caption || ({ en: 'Diagram', fr: 'Schéma', es: 'Diagrama' })[locale || lang || 'en']}>
   <svg viewBox="0 0 800 340" fill="none" preserveAspectRatio="xMidYMid meet">
 
     {variant === 'agents' && (

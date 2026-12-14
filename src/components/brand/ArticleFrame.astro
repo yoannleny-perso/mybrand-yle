@@ -29,7 +29,7 @@ const { eyebrow, title, dek, metadata = [], accent } = Astro.props;
 
 <style>
   .article-frame { color: var(--ink-1000); }
-  .article-frame__header { display: grid; gap: clamp(1rem, 2vw, 1.5rem); max-width: 68rem; padding-block: clamp(3rem, 9vw, 8rem); }
+  .article-frame__header { display: grid; gap: clamp(1rem, 2vw, 1.5rem); max-width: 68rem; padding-block: clamp(7rem, 9vw, 8rem) clamp(1.5rem, 4vw, 4rem); }
   .article-frame__signal { width: .75rem; height: .75rem; background: var(--signal-intelligence); }
   .article-frame__signal[data-signal='change'] { background: var(--signal-change); }
   .article-frame__signal[data-signal='outcome'] { background: var(--signal-outcome); }
@@ -54,6 +54,7 @@ const { eyebrow, title, dek, metadata = [], accent } = Astro.props;
     letter-spacing: var(--t-display-l-letter);
     line-height: var(--t-display-l-line);
     text-wrap: balance;
+    overflow-wrap: anywhere;
   }
   .article-frame__dek { max-width: 45rem; margin: 0; color: var(--ink-700); font-size: var(--t-body-l-size); line-height: var(--t-body-l-line); text-wrap: pretty; }
   .article-frame__metadata { display: flex; flex-wrap: wrap; gap: .65rem 1.5rem; margin: .5rem 0 0; padding: 1.25rem 0 0; border-top: 1px solid var(--ink-100); list-style: none; }

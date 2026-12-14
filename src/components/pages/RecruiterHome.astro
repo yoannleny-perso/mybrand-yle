@@ -7,6 +7,7 @@ import MissionRow from '../brand/MissionRow.astro';
 import SceneHeading from '../brand/SceneHeading.astro';
 import RecruiterHero from '../sections/RecruiterHero.astro';
 import { getAchievements } from '../../data/achievements';
+import ProjectReference from '../brand/ProjectReference.astro';
 import { localizedPath, localizedSite, type Locale } from '../../data/localized-site';
 
 interface Props {
@@ -74,7 +75,9 @@ const proofMetrics = copy.home.proof.metrics.map((metric, index) => ({
             <h3>{item.mandate}</h3>
             <div>
               <p>{item.practice}</p>
-              <p class="row-evidence">{copy.home.capabilities.evidenceLabel}: {item.evidence.join(' · ')}</p>
+              <p class="row-evidence">{copy.home.capabilities.evidenceLabel}: {item.evidence.map((name, i) => (
+                <>{i > 0 && ' · '}<ProjectReference name={name} locale={locale} /></>
+              ))}</p>
             </div>
           </article>
         ))}

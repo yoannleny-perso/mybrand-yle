@@ -3,7 +3,7 @@ title: "Orchestration Frameworks: Airflow, Dagster, Prefect, Temporal"
 slug: "orchestration-frameworks"
 cluster: "data-engineering"
 depth: "core"
-definition: "The control plane that schedules pipelines, tracks dependencies between tasks, retries failures, and gives engineers a single place to ask 'did the data run, and is it correct?'"
+definition: "An orchestrator schedules tasks, tracks dependencies, retries failed jobs and shows the team which data is ready."
 readingTime: "10 min"
 lastReviewed: "2026-Q2"
 ---

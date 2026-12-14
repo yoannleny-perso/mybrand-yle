@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import Container from '../layout/Container.astro';
 import CinematicIntro from '../brand/CinematicIntro.astro';
 import SceneHeading from '../brand/SceneHeading.astro';
+import ProjectReference from '../brand/ProjectReference.astro';
 import Prose from '../primitives/Prose.astro';
 import CaseDiagram from '../visuals/CaseDiagram.astro';
 import { localizedSite, type Locale } from '../../data/localized-site';
@@ -33,7 +34,7 @@ const copy = site.capabilitiesPage;
               <ul>{practice.deliverables.map((item) => <li>{item}</li>)}</ul>
             </div>
             <div class="fit"><h3>{practice.fitLabel}</h3><p>{practice.fit}</p></div>
-            <div class="missions"><h3>{site.achievementLabels.evidence}</h3><ul>{practice.missions.map((mission) => <li>{mission}</li>)}</ul></div>
+            <div class="missions"><h3>{site.achievementLabels.evidence}</h3><ul>{practice.missions.map((mission) => <li><ProjectReference name={mission} locale={locale} /></li>)}</ul></div>
             <nav aria-label={practice.linksLabel}>
               <strong>{practice.linksLabel}</strong>
               {practice.links.map((link, linkIndex) => (

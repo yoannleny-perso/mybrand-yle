@@ -3,7 +3,7 @@ title: "Team Topologies for Data and AI"
 slug: "team-topologies"
 cluster: "data-engineering"
 depth: "intermediate"
-definition: "How to organize people around data and AI work — central platform team, embedded analytics engineers, domain ownership, agentic system squads — so the org structure matches the work."
+definition: "Team design determines who builds shared infrastructure, who owns data products and how specialists help teams become independent."
 readingTime: "9 min"
 lastReviewed: "2026-Q2"
 ---

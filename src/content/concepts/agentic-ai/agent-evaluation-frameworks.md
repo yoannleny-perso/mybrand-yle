@@ -3,7 +3,7 @@ title: "Agent Evaluation Frameworks"
 slug: "agent-evaluation-frameworks"
 cluster: "agentic-ai"
 depth: "core"
-definition: "Systematic ways to measure whether an agentic system works — output evaluation, trace evaluation, regression suites, A/B testing — and the discipline that turns 'it seems to work' into 'we know it works'."
+definition: "To evaluate an AI agent, test the answer it gives, the steps it takes and how both change after an update."
 readingTime: "9 min"
 lastReviewed: "2026-Q2"
 ---

@@ -2,6 +2,7 @@
 import { render, type CollectionEntry } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Container from '../layout/Container.astro';
+import ArticleContents from '../brand/ArticleContents.astro';
 import ArticleFrame from '../brand/ArticleFrame.astro';
 import Prose from '../primitives/Prose.astro';
 import CaseDiagram from '../visuals/CaseDiagram.astro';
@@ -9,24 +10,24 @@ import type { CinematicSignal } from '../brand/cinematic-contracts';
 import { localizedPath, type Locale } from '../../data/localized-site';
 
 interface Props {
+  translated: boolean;
   locale: Locale;
   entry: CollectionEntry<'case-studies'>;
 }
 
 type DiagramVariant = 'agents' | 'medallion' | 'semantic' | 'org';
 
-const { locale, entry } = Astro.props;
-const { Content } = await render(entry);
-const slug = entry.data.slug || entry.id;
+const { locale, entry, translated } = Astro.props;
+const { Content, headings } = await render(entry);
+const slug = entry.data.slug || entry.id.split('/').pop()!;
 const pathFor = (path: string) => localizedPath(locale, path);
 
 const detailCopy = {
   en: {
     detailLabel: 'Case Study',
     achievementLabel: 'Work',
-    contextLabel: 'Brief',
     sectorLabel: 'Sector',
-    durationLabel: 'Duration',
+    durationLabel: 'Period',
     outcomesLabel: 'Outcomes',
     closeHeading: 'Have a similar problem?',
     contactLabel: 'Start a conversation',
@@ -34,48 +35,46 @@ const detailCopy = {
     noticeLabel: 'English content notice',
     notice: null,
     diagramCaptions: {
-      'multi-agent-skill-tracker': 'HIERARCHICAL AGENTS INSIDE DETERMINISTIC BOUNDARIES',
-      'enterprise-medallion-stack': 'BRONZE → SILVER → GOLD → ONE GOVERNED CONSUMPTION LAYER',
-      'ai-ready-semantic-layer': 'EVERY CONSUMER RESOLVES METRICS THROUGH ONE CONTRACT',
-      'global-data-ops-scaling-model': 'DOMAIN PODS ON A PAVED ROAD, INSTRUMENTED MONTHLY',
+      'multi-agent-skill-tracker': 'Agents propose actions. Code checks permissions and a person reviews sensitive cases.',
+      'enterprise-medallion-stack': 'Raw inputs become validated records and then shared business metrics.',
+      'ai-ready-semantic-layer': 'Dashboards and AI agents use the same 47 metric definitions.',
+      'global-data-ops-scaling-model': 'Regional teams share a platform and review delivery each month.',
     },
   },
   fr: {
     detailLabel: 'Étude de cas',
     achievementLabel: 'Réalisation',
-    contextLabel: 'Contexte',
     sectorLabel: 'Secteur',
-    durationLabel: 'Durée',
+    durationLabel: 'Période',
     outcomesLabel: 'Résultats',
     closeHeading: 'Vous faites face à un défi similaire ?',
-    contactLabel: 'Lancer une conversation',
+    contactLabel: 'Me contacter',
     backLabel: 'Retour aux réalisations',
     noticeLabel: 'Note sur le contenu en anglais',
-    notice: "Ce contenu est rédigé et maintenu en anglais — la référence technique reste dans sa langue d'origine.",
+    notice: "Cette page est disponible en anglais.",
     diagramCaptions: {
-      'multi-agent-skill-tracker': 'AGENTS HIÉRARCHISÉS DANS DES FRONTIÈRES DÉTERMINISTES',
-      'enterprise-medallion-stack': 'BRONZE → SILVER → GOLD → UNE COUCHE DE CONSOMMATION GOUVERNÉE',
-      'ai-ready-semantic-layer': 'CHAQUE CONSOMMATEUR RÉSOUT LES MÉTRIQUES VIA UN CONTRAT UNIQUE',
-      'global-data-ops-scaling-model': 'PODS MÉTIERS SUR UNE VOIE BALISÉE, INSTRUMENTÉS CHAQUE MOIS',
+      'multi-agent-skill-tracker': 'Les agents proposent une action. Le code contrôle les droits et une personne valide les cas sensibles.',
+      'enterprise-medallion-stack': 'Les données brutes sont vérifiées puis transformées en indicateurs communs.',
+      'ai-ready-semantic-layer': 'Les tableaux de bord et les agents IA utilisent les mêmes 47 indicateurs.',
+      'global-data-ops-scaling-model': 'Les équipes partagent une plateforme et examinent leurs résultats chaque mois.',
     },
   },
   es: {
-    detailLabel: 'Caso de estudio',
+    detailLabel: 'Caso práctico',
     achievementLabel: 'Proyecto',
-    contextLabel: 'Resumen',
     sectorLabel: 'Sector',
-    durationLabel: 'Duración',
+    durationLabel: 'Periodo',
     outcomesLabel: 'Resultados',
     closeHeading: '¿Te enfrentas a un desafío similar?',
-    contactLabel: 'Iniciar conversación',
+    contactLabel: 'Contactar',
     backLabel: 'Volver a todos los proyectos',
     noticeLabel: 'Aviso de contenido en inglés',
-    notice: 'Este contenido se redacta y mantiene en inglés — la referencia técnica permanece en su idioma original.',
+    notice: 'Esta página está disponible en inglés.',
     diagramCaptions: {
-      'multi-agent-skill-tracker': 'AGENTES JERÁRQUICOS DENTRO DE LÍMITES DETERMINISTAS',
-      'enterprise-medallion-stack': 'BRONZE → SILVER → GOLD → UNA CAPA DE CONSUMO GOBERNADA',
-      'ai-ready-semantic-layer': 'CADA CONSUMIDOR RESUELVE MÉTRICAS MEDIANTE UN ÚNICO CONTRATO',
-      'global-data-ops-scaling-model': 'PODS DE DOMINIO SOBRE UN CAMINO PAVIMENTADO, INSTRUMENTADOS MENSUALMENTE',
+      'multi-agent-skill-tracker': 'Los agentes proponen una acción. El código comprueba los permisos y una persona valida los casos delicados.',
+      'enterprise-medallion-stack': 'Los datos brutos se validan y se convierten en métricas compartidas.',
+      'ai-ready-semantic-layer': 'Los paneles y los agentes de IA utilizan las mismas 47 métricas.',
+      'global-data-ops-scaling-model': 'Los equipos comparten una plataforma y revisan las entregas cada mes.',
     },
   },
 } as const;
@@ -84,10 +83,9 @@ const copy = detailCopy[locale];
 const year = entry.data.yearStart || entry.data.yearEnd;
 const eyebrowParts = [copy.achievementLabel, year?.toString()].filter((item): item is string => Boolean(item));
 const duration = entry.data.yearStart
-  ? `${entry.data.yearStart}${entry.data.yearEnd ? ` — ${entry.data.yearEnd}` : ''}`
+  ? `${entry.data.yearStart}${entry.data.yearEnd && entry.data.yearEnd !== year ? ` – ${entry.data.yearEnd}` : ''}`
   : entry.data.yearEnd?.toString();
 const metadata = [
-  copy.contextLabel,
   entry.data.sector && `${copy.sectorLabel}: ${entry.data.sector}`,
   duration && `${copy.durationLabel}: ${duration}`,
 ].filter((item): item is string => Boolean(item));
@@ -117,18 +115,19 @@ const diagramCaption = copy.diagramCaptions[slug as keyof typeof copy.diagramCap
         </figure>
       )}
 
-      {copy.notice && (
+      {diagram && (
+        <CaseDiagram variant={diagram.variant} locale={locale} caption={diagramCaption} />
+      )}
+
+      {!translated && copy.notice && (
         <aside class="language-notice" aria-label={copy.noticeLabel}>
           <span lang="en">EN</span>
           <p>{copy.notice}</p>
         </aside>
       )}
 
-      <div lang="en"><Prose><Content /></Prose></div>
-
-      {diagram && (
-        <CaseDiagram variant={diagram.variant} locale={locale} caption={diagramCaption} />
-      )}
+      <ArticleContents locale={locale} headings={headings} section="work" />
+      {translated ? <Prose><Content /></Prose> : <div lang="en"><Prose><Content /></Prose></div>}
 
       {entry.data.metrics && entry.data.metrics.length > 0 && (
         <section class="case-outcomes" aria-labelledby="case-outcomes-heading">

@@ -3,7 +3,7 @@ title: "Data as a Product"
 slug: "data-as-a-product"
 cluster: "data-engineering"
 depth: "intermediate"
-definition: "Treating each data asset like a product — with an owner, a contract, a roadmap, an SLA, and consumers who can give it the equivalent of an NPS rating."
+definition: "A data product serves a defined audience. A team maintains it, sets service commitments and improves it in response to feedback."
 readingTime: "7 min"
 lastReviewed: "2026-Q2"
 ---

@@ -3,7 +3,7 @@ title: "Data Contracts"
 slug: "data-contracts"
 cluster: "data-engineering"
 depth: "core"
-definition: "An explicit, versioned agreement between data producers and consumers — schema, semantics, SLA, ownership — enforced in CI before bad data reaches production."
+definition: "A data contract records what producers promise to deliver, what each field means and which changes must pass automated checks."
 readingTime: "9 min"
 lastReviewed: "2026-Q2"
 ---
@@ -20,7 +20,7 @@ This is not a metadata document. A data dictionary that nobody reads is the oppo
 
 Three things break in fast-moving data organizations.
 
-First, producers ship a schema change without telling consumers. A column is renamed from `user_id` to `customer_id`, three dashboards turn into red wall, the analytics team finds out Tuesday morning. Contracts catch this in the producer's CI before the change ever lands.
+First, producers ship a schema change without telling consumers. A column is renamed from `user_id` to `customer_id`, three dashboards stop working, the analytics team finds out Tuesday morning. Contracts catch this in the producer's CI before the change ever lands.
 
 Second, semantics drift silently. A column called `revenue` starts including refunds halfway through Q3 and nobody notices until the board meeting. Contracts make semantics explicit and reviewable.
 

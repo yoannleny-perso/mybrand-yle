@@ -3,7 +3,7 @@ title: "Cost Optimization for Data Platforms"
 slug: "cost-optimization"
 cluster: "data-engineering"
 depth: "core"
-definition: "The discipline of producing the same outcomes for materially less money — through better pipeline design, smarter compute selection, and operational discipline most teams skip."
+definition: "Reducing cost starts with finding repeated work, idle computing capacity and stored data that no one uses."
 readingTime: "9 min"
 lastReviewed: "2026-Q2"
 ---
@@ -53,7 +53,7 @@ For dbt-centric teams, **Datafold** and **Elementary's** cost analysis features 
 
 ## Yoann's take
 
-*The biggest unlock is not a tool. It is making one person responsible for cost on a recurring basis — a monthly review of the top 20 queries by cost, owner-by-owner. That alone has recovered 20-30% of spend on every platform I have run. After the operating model is in place, SELECT.dev or its equivalent for your stack pays back in a quarter. The pattern I avoid: running a one-time cost project, recovering 25%, declaring victory, and watching it grow back in six months because nothing changed structurally. Cost optimization is a habit, not a project.*
+*I ask one person to review the 20 most expensive queries each month with the people who own them. That alone has recovered 20-30% of spend on every platform I have run. After the operating model is in place, SELECT.dev or its equivalent for your stack pays back in a quarter. The pattern I avoid: running a one-time cost project, recovering 25%, declaring victory, and watching it grow back in six months because nothing changed structurally. Cost optimization is a habit, not a project.*
 
 *— Yoann*
 

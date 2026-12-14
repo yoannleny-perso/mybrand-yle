@@ -22,7 +22,7 @@ Look at the actual history.
 
 **2010 to 2015, the Hadoop era.** Storage was expensive, so you moved the calculation to wherever the data already sat, and you processed everything overnight in large batches. Then cloud warehouses made storage cheap and inverted all three assumptions.
 
-**2016 to 2021, the modern data stack.** The warehouse sat at the centre of everything, you loaded raw data into it and transformed it there, and the thing reading the result at the end was a dashboard. Then open table formats — ways of storing data that any tool can read, not just the one that wrote it — and machine learning workloads pulled the centre of gravity back out of the warehouse.
+**2016 to 2021, the modern data stack.** The warehouse sat at the center of everything, you loaded raw data into it and transformed it there, and the thing reading the result at the end was a dashboard. Then open table formats — ways of storing data that any tool can read, not just the one that wrote it — and machine learning workloads pulled the center of gravity back out of the warehouse.
 
 **Now.** The current assumptions: a lakehouse underneath — one pool of storage that dashboards and machine learning both read directly — the meaning of the data governed in one place, and humans as the primary consumers. That set is already being stressed by its successor: systems where *agents* are the highest-volume consumers of data, and where "can an LLM safely read this?" is an architectural requirement rather than a curiosity.
 
@@ -38,7 +38,7 @@ Three things have survived every transition I have lived through.
 
 **Semantic definitions.** What "revenue" means outlives every engine that computes it. Definitions written as portable code moved across; definitions embedded in a BI tool — the software that draws the dashboards — died with the tool.
 
-**Contracts and lineage.** The discipline of knowing who produces what for whom transfers completely, because it is organisational knowledge wearing technical clothes.
+**Contracts and lineage.** The discipline of knowing who produces what for whom transfers completely, because it is organizational knowledge wearing technical clothes.
 
 What does *not* survive: engine choices, orchestration frameworks, and whatever sits in the "reverse ETL / activation / observability" aisle this year. Choose them for present value, keep them replaceable, and feel no loyalty.
 
@@ -50,7 +50,7 @@ This is also the honest frame for the agentic wave. I cannot tell you which agen
 
 If the half-life is four years, a data platform is not a capital project with a maintenance tail. It is a *continuous* engineering commitment: roughly 15–20% of platform capacity, permanently, spent on evolution. Not on keeping the lights on — on retiring dead assumptions before they compound.
 
-Organisations that budget this way migrate in increments and barely notice the transitions. Organisations that do not budget it do the same work anyway. They just do it all at once, every five or six years, under a programme with the word "transformation" in it, at triple the cost and with a leadership change in the middle.
+Organizations that budget this way migrate in increments and barely notice the transitions. Organizations that do not budget it do the same work anyway. They just do it all at once, every five or six years, under a programme with the word "transformation" in it, at triple the cost and with a leadership change in the middle.
 
 <EssayDiagram scene="evolution-budget-vs-big-bang" locale="en" caption="The work happens either way. Only the price and the drama are optional." />
 

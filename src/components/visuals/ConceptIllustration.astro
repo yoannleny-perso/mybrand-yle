@@ -1,0 +1,316 @@
+---
+import type { Locale } from '../../data/localized-site';
+import { conceptExamples, type Illustration } from '../../data/concept-examples';
+
+interface Props { slug: string; locale: Locale }
+const { slug, locale } = Astro.props;
+const example = conceptExamples[slug];
+if (!example) throw new Error(`Missing concept illustration for ${slug}`);
+const { kind } = example;
+const { question, steps } = example[locale];
+const instruction = {
+  en: 'Choose a point to explore the example.',
+  fr: 'Sélectionnez un point pour explorer l’exemple.',
+  es: 'Selecciona un punto para explorar el ejemplo.',
+}[locale];
+const id = `example-${slug}`;
+const pins: Record<Illustration, [number, number][]> = {
+  layers: [[380,216],[380,146],[380,76]],
+  network: [[54,58],[54,222],[378,140]],
+  branch: [[365,50],[365,140],[365,230]],
+  schema: [[87,80],[218,202],[354,80]],
+  flow: [[72,221],[220,221],[368,221]],
+  timeline: [[68,200],[212,200],[365,200]],
+  stream: [[50,58],[50,140],[50,222]],
+  bars: [[50,58],[50,140],[50,222]],
+  loop: [[220,47],[346,210],[94,210]],
+  check: [[69,220],[220,220],[371,220]],
+  plot: [[92,60],[214,60],[354,234]],
+  search: [[57,202],[245,50],[382,202]],
+};
+const items = [0, 1, 2];
+const row = (i: number) => 58 + i * 82;
+---
+
+<figure class="example" data-illustration={kind} aria-labelledby={id}>
+  <div class="drawing" aria-hidden="true">
+    <svg viewBox="0 0 440 280" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">
+      {kind === 'layers' && (
+        <>
+          <path class="guide" d="M53 71V213 M325 71V213 M189 24V260" />
+          {items.map(i => (
+            <g transform={`translate(189 ${216-i*70})`} data-part={i}>
+              <path class="wire" d="M135 0H171" />
+              <g class="lift">
+                <path class="edge" d="M-136 0L0 43L136 0V10L0 53L-136 10Z" />
+                <path class="surface" d="M-136 0L0 -43L136 0L0 43Z" />
+                <g transform="matrix(1 .315 -1 .315 0 -31)">
+                  {i === 0 && [0,1].map(n => <g transform={`translate(8 ${n*41+8})`}>
+                    <rect width="82" height="33" rx="5" class="paper" />
+                    <circle cx="14" cy="17" r="6" class="solid" /><path d="M28 13H68M28 21H53" class="wire" />
+                  </g>)}
+                  {i === 1 && <g><rect x="10" y="10" width="78" height="78" rx="5" class="paper" />
+                    <path class="wire" d="M10 36H88M10 62H88M35 10V88" />
+                    {items.map(n => <path class="wire" d={`M17 ${23+26*n}l4 4 7-9M45 ${23+26*n}h30`} />)}
+                  </g>}
+                  {i === 2 && <g><path class="wire" d="M10 10V86H88" />
+                    {[30,48,66].map((h,n) => <rect x={21+n*23} y={80-h} width="14" height={h} rx="2" class="solid" />)}
+                  </g>}
+                </g>
+              </g>
+            </g>
+          ))}
+        </>
+      )}
+      {kind === 'network' && (
+        <>
+          {items.slice(0,2).map(i => (
+            <g data-part={i} transform={`translate(124 ${58+164*i})`}>
+              <path class="wire" d="M-48 0H-26" />
+              <path class="route" d={`M26 0C102 0 62 ${i ? -82 : 82} 142 ${i ? -82 : 82}`} />
+              <circle class="surface" r="26" />
+              {items.map(n => <g transform={`rotate(${n*70-70})`}><path class="wire" d="M26 0H44" /><circle cx="48" r="5" class="solid"/></g>)}
+              <path class="wire" d="M-11 -7H11M-11 0H11M-11 7H4" />
+            </g>
+          ))}
+          <g data-part="2">
+            <path class="wire" d="M337 140H356" />
+            <circle class="edge" cx="301" cy="140" r="37" />
+            <circle class="surface" cx="301" cy="140" r="29" />
+            <path class="wire" d="M288 141l9 9 17-20" stroke-width="4" />
+          </g>
+        </>
+      )}
+      {kind === 'branch' && (
+        <>
+          <path class="ink" d="M45 140L78 107L111 140L78 173Z" />
+          <path class="ink" d="M71 132a7 7 0 1 1 10 6q-3 2-3 6M78 152h.5" stroke-width="3"/>
+          {items.map(i => <g data-part={i} transform={`translate(291 ${50+i*90})`}>
+            <path class="route" d={`M-180 ${90-i*90} C-101 ${90-i*90} -135 0 -38 0`} />
+            <path class="wire" d="M-47 -7L-38 0L-47 7M31 0H51" />
+            {i===0 && <rect class="surface" x="-29" y="-26" width="58" height="52" rx="7"/>}
+            {i===1 && <circle class="surface" r="29"/>}
+            {i===2 && <path class="surface" d="M-31 0L-15 -26H15L31 0L15 26H-15Z"/>}
+            <path class="wire" d={['M-14 -8H14M-14 0H14M-14 8H6','M-13 5L-4 -6L4 5L14 -8','M-14 0H14M0 -14V14'][i]} stroke-width="3" />
+          </g>)}
+        </>
+      )}
+      {kind === 'schema' && (
+        <>
+          <path class="guide" d="M133 145H176 M264 145H309 M87 112V80H354V112" />
+          {items.map(i => <g data-part={i} transform={`translate(${[87,218,354][i]} 140)`}>
+            <rect class="surface" x="-44" y="-40" width="88" height="80" rx="6"/>
+            <path class="edge" d="M-44 -18V-34Q-44 -40 -38 -40H38Q44 -40 44 -34V-18Z" />
+            <circle cx="-31" cy="-29" r="3" class="solid"/>
+            {items.map(n => <path class="wire" d={`M-30 ${-5+16*n}h7m12 0h${[36,42,27][n]}`}/>)}
+            <path class="wire" d="M-44 4h-9M44 4h9" />
+          </g>)}
+        </>
+      )}
+      {(kind === 'flow' || kind === 'check') && (
+        <>
+          {items.map(i => <g data-part={i} transform={`translate(${pins[kind][i][0]} 126)`}>
+            {i<2 && <><path class="route" d="M53 0H92"/><path class="wire" d="M84 -7L92 0L84 7"/></>}
+            <path class="wire" d="M0 55V73" />
+            {i===0 && <g class="lift">
+              <rect class="paper" x="-39" y="-48" width="66" height="82" rx="6" />
+              <rect class="surface" x="-27" y="-36" width="66" height="82" rx="6" />
+              <path class="wire" d="M-13 -16H23M-13 -4H18M-13 8H24M-13 20H6" />
+            </g>}
+            {i===1 && (kind==='check' ?
+              <g><path class="surface" d="M0 -52L43 -34V-4Q43 30 0 52Q-43 30 -43 -4V-34Z"/>
+                <path class="wire" d="M-18 -1L-5 12L19 -16" stroke-width="5"/></g> :
+              <g><circle class="surface" r="46"/><circle class="edge" r="30"/>
+                <path class="wire" d="M-19 -9H19L2 5V19L-5 15V5Z"/></g>)}
+            {i===2 && <g class="lift"><rect class="surface" x="-40" y="-41" width="80" height="82" rx="9" />
+              <path class="wire" d="M-40 -22H40M-28 -31h3M-18 -31h3" />
+              {kind==='check' ? <path class="wire" stroke-width="4" d="M-17 8L-5 20L18 -5" /> :
+                <path class="wire" d="M-23 -6H23M-23 9H23M-23 24H6" stroke-width="3"/>}
+            </g>}
+          </g>)}
+        </>
+      )}
+      {kind === 'timeline' && (
+        <>
+          <path class="ink" d="M34 140H411l-8 -7M411 140l-8 7" />
+          {Array.from({length:25}, (_,i) => <path class="guide" d={`M${42+i*15} 146v8`} />)}
+          {items.map(i => <g data-part={i} transform={`translate(${pins.timeline[i][0]} 140)`}>
+            <path class="wire" d="M0 -28V40"/>
+            <circle class="surface" r="9" />
+            <rect class="surface" x="-32" y="-87" width="72" height="58" rx="7" />
+            <path class="wire" d="M-32 -68H40M-15 -93V-80M24 -93V-80"/>
+            {Array.from({length:i+1}, (_,n) => <rect class="solid" width="10" height="10" x={-18+n*17} y="-54" rx="2" />)}
+          </g>)}
+        </>
+      )}
+      {kind === 'stream' && items.map(i => (
+        <g data-part={i} transform={`translate(98 ${row(i)})`}>
+          <path class="route" d="M-20 0H309"/>
+          {Array.from({length:[1,3,9][i]}, (_,n) => <rect class="surface" x={n*[306,102,34][i]} y="-22" width={[298,94,26][i]} height="44" rx="9" />)}
+          {Array.from({length:9},(_,n) => <circle class="solid" cx={13+34*n} r="5" />)}
+        </g>
+      ))}
+      {kind === 'bars' && items.map(i => (
+        <g data-part={i} transform={`translate(93 ${row(i)})`}>
+          <rect class="paper" width="305" height="42" y="-21" rx="4" />
+          <rect class="surface" width={[93,277,93][i]} height="42" y="-21" rx="4" />
+          {Array.from({length:[4,12,4][i]},(_,n) => <path class="wire" d={`M${11+n*23} -10v20`} stroke-width="4" />)}
+        </g>
+      ))}
+      {kind === 'loop' && (
+        <>
+          <path class="guide" d="M220 47L346 210H94Z"/>
+          {items.map(i => <g data-part={i}>
+            <path class="route" d={['M126 210Q224 253 314 210','M254 48Q357 56 346 178','M94 178Q83 56 186 48'][i === 0 ? 1 : i === 1 ? 0 : 2]} />
+            <path class="wire" d={['M337 166L346 178L357 167','M139 206L126 210L132 224','M174 40L186 48L176 58'][i]} />
+            <circle class="surface" cx={pins.loop[i][0]} cy={pins.loop[i][1]} r="32"/>
+          </g>)}
+          <circle class="ink" cx="220" cy="148" r="19" />
+          <path class="ink" d="M215 139L229 148L215 157Z" />
+        </>
+      )}
+      {kind === 'plot' && (
+        <>
+          <path class="ink" d="M39 39V241H392"/>
+          <g data-part="0">
+            <path class="surface" d="M40 116L92 88L155 110L215 82L274 104L331 88L401 106V162L331 144L274 160L215 138L155 166L92 144L40 172Z" />
+          </g>
+          <g data-part="1">
+            <path class="wire" d="M40 144L92 112L155 139L215 107L274 132" stroke-width="3"/>
+            {[[92,112],[155,139],[215,107],[274,132]].map(([x,y])=><circle cx={x} cy={y} class="solid" r="5"/>)}
+          </g>
+          <g data-part="2">
+            <path class="route" d="M274 132L354 196" stroke-width="3" />
+            <circle class="edge" cx="354" cy="196" r="14"/><circle class="solid" cx="354" cy="196" r="6"/>
+          </g>
+        </>
+      )}
+      {kind === 'search' && (
+        <>
+          {Array.from({length:38},(_,n) => <circle class="guide" cx={43+(n*103)%350} cy={44+(n*n*37)%180} r="3" />)}
+          <g data-part="0">
+            <circle class="surface" cx="72" cy="109" r="28" />
+            <path class="wire" d="M91 130l22 22" stroke-width="8"/>
+            <path class="route" d="M96 122L178 139"/>
+          </g>
+          <g data-part="1">
+            <circle class="surface" cx="235" cy="140" r="58"/>
+            {[[206,153],[255,104],[245,175],[213,116],[269,147]].map(([x,y])=>
+              <g><path class="wire" d={`M235 140L${x} ${y}`} /><circle class="solid" cx={x} cy={y} r="5"/></g>)}
+            <path class="ink" d="M235 132l8 8-8 8-8-8z"/>
+          </g>
+          <g data-part="2">
+            <path class="route" d="M269 147L344 123"/>
+            <rect class="surface" x="344" y="80" width="61" height="83" rx="5"/>
+            <path class="wire" d="M357 98H392M357 109H388M357 121H392M357 133H379" />
+          </g>
+        </>
+      )}
+    </svg>
+    {pins[kind].map(([x,y], i) => (
+      <label class="pin" for={`${id}-${i}`} data-part={i} style={`left:${100*x/440}%;top:${100*y/280}%`}>{i+1}</label>
+    ))}
+  </div>
+  <figcaption>
+    <h2 id={id}>{question}</h2>
+    <p class="hint">{instruction}</p>
+    <div role="radiogroup" aria-labelledby={id} class="options">
+      {steps.map(([label, explanation],i) => (
+        <div class="option" data-part={i}>
+          <input type="radio" name={id} id={`${id}-${i}`} value={i} checked={i===0}
+            aria-labelledby={`${id}-label-${i}`} aria-describedby={`${id}-desc-${i}`} />
+          <label for={`${id}-${i}`} id={`${id}-label-${i}`}><span aria-hidden="true">{i+1}</span>{label}</label>
+          <p id={`${id}-desc-${i}`}>{explanation}</p>
+        </div>
+      ))}
+    </div>
+  </figcaption>
+</figure>
+
+<style>
+  .example {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1rem, 3vw, 3rem);
+    background: var(--paper-50);
+    padding: clamp(1rem, 3vw, 2.5rem);
+    border-radius: var(--radius-group);
+    margin-block: 0 clamp(2rem, 4vw, 4rem);
+  }
+  .drawing {
+    position: relative;
+    width: 100%;
+    max-width: 32rem;
+    margin-inline: auto;
+    background-image: radial-gradient(circle, #0505051c 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+  svg { width: 100%; display: block; }
+  [data-part] { --tone: #60636a; --tint: #e1e2e4; }
+  [data-part="0"] { --accent: #6b33c2; --wash: #e5d6ff; }
+  [data-part="1"] { --accent: #b33739; --wash: #ffd7d4; }
+  [data-part="2"] { --accent: #08704e; --wash: #c0efda; }
+  .example:has([value="0"]:checked) [data-part="0"],
+  .example:has([value="1"]:checked) [data-part="1"],
+  .example:has([value="2"]:checked) [data-part="2"] {
+    --tone: var(--accent);
+    --tint: var(--wash);
+    --fill: var(--accent);
+    --letter: white;
+    --raise: -5px;
+    --motion: travel;
+    --weight: 2.6;
+  }
+  svg * { transition: stroke .25s, fill .25s, transform .35s var(--ease-out); }
+  .surface, .wire, .edge, .paper, .route { stroke: var(--tone); }
+  .wire, .route { stroke-width: var(--weight, 1.8); }
+  .lift { transform: translateY(var(--raise, 0)); }
+  .surface { fill: var(--tint); }
+  .edge { fill: color-mix(in srgb, var(--tone) 40%, white); }
+  .solid { fill: var(--tone); }
+  .paper { fill: white; }
+  .ink { stroke: var(--ink-900); fill: white; }
+  .guide { stroke: #adb0b7; stroke-dasharray: 3 4; }
+  .route { stroke-dasharray: 6 6; animation: var(--motion, none) 1.2s linear 2; }
+  @keyframes travel { to { stroke-dashoffset: -48; } }
+  .pin, .option span {
+    width: 2rem;
+    height: 2rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font: 600 .9rem var(--font-mono);
+    color: var(--letter, var(--ink-900));
+    background: var(--fill, white);
+    border: 1.5px solid var(--tone);
+    transition: background .2s, color .2s;
+  }
+  .pin {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    box-shadow: 0 0 0 4px var(--paper-50);
+  }
+  .pin::after { position: absolute; inset: -.4rem; content: ''; }
+  .pin:hover { box-shadow: 0 0 0 5px var(--wash); }
+  h2 { font: 700 clamp(1.35rem,2.1vw,1.8rem)/1.15 var(--font-display); letter-spacing: -.025em; text-wrap: balance; }
+  .hint { font-size: var(--t-body-s-size); color: var(--ink-700); margin: .6rem 0 1rem; }
+  .options { border-top: 1px solid var(--ink-300); }
+  .option input { position: absolute; width: 1.6rem; height: 1.6rem; top: .85rem; left: 0; opacity: 0; cursor: pointer; }
+  .option { position: relative; border-bottom: 1px solid var(--ink-300); }
+  .option label { display: flex; gap: .8rem; align-items: center; min-height: 3.3rem; cursor: pointer; font-size: 1rem; font-weight: 600; }
+  .option label:hover { color: var(--accent); }
+  .option span { flex: none; height: 1.6rem; width: 1.6rem; font-size: .8rem; }
+  .option input:focus-visible + label { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .option p { font-size: 1rem; color: var(--ink-700); line-height: 1.5; padding: 0 0 1rem 2.4rem; }
+  @media screen {
+    .option input:not(:checked) ~ p { display: none; }
+  }
+  @media (max-width: 52rem) {
+    .example { grid-template-columns: minmax(0, 1fr); }
+    .drawing { max-width: 23rem; }
+  }
+  @media (max-width: 30rem) { .pin { width: 1.65rem; height: 1.65rem; font-size: .75rem; } }
+  @media print { .hint { display: none; } }
+</style>

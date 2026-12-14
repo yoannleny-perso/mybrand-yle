@@ -10,11 +10,11 @@ const walk = (dir) =>
     entry.isDirectory() ? walk(join(dir, entry.name)) : [join(dir, entry.name)],
   );
 
-test('defines the five approved achievement placeholders', () => {
+test('defines the five approved achievements', () => {
   const source = read('src/data/achievements.ts');
   const approved = [
     ['GroupIQ', 'A centralized reporting portal for the pharmaceutical industry in Australia.'],
-    ['Polaris', 'A clearer way to run people operations.'],
+    ['Polaris', 'Polaris uses AI to identify the skills a project needs, then checks them against team profiles and schedules.'],
     ['Lense Studio', 'An automated way to audit dashboards and propose improvements.'],
     ['Cap Ostrea', 'A mobile marketplace for oyster producers in Arcachon Bay.'],
     ['Media Data Studio', 'A multi-agent system that connects media platforms and builds an AI-ready data architecture.'],
@@ -156,10 +156,10 @@ test('contains long knowledge code blocks without page-level overflow', () => {
 test('keeps the insights collection authoritative beyond the legacy ordering', () => {
   const index = read('src/components/pages/InsightsIndex.astro');
   assert.ok(index.includes('insights.filter((item) => item.slug !== featuredSlug)'));
-  // A real translation always wins; the hand-written maps only cover essays not yet
-  // translated, so they must stay a fallback rather than the primary source.
-  assert.ok(index.includes('item.translated ? fromEntry(item)'));
-  assert.match(index, /translated\[locale as 'fr' \| 'es'\]\?\.\[item\.slug\] \|\| fromEntry\(item\)/);
+  assert.ok(index.includes('const local = fromEntry(item)'));
+  assert.ok(index.includes('clusterName(item.entry.data.cluster)'));
+  assert.ok(index.includes('fromEntry(featured).meta'));
+  assert.doesNotMatch(index, /featuredMeta|const translated:/);
 });
 
 test('initializes knowledge filters once per view-transition document', () => {
@@ -186,17 +186,19 @@ test('keeps unpublished achievement missions non-interactive', () => {
   const achievements = read('src/data/achievements.ts');
   const missionRow = read('src/components/brand/MissionRow.astro');
 
-  assert.equal((achievements.match(/href: null/g) ?? []).length, 5);
+  assert.equal((achievements.match(/href: null/g) ?? []).length, 4);
+  assert.match(achievements, /name: 'Polaris',\s+href: '\/work\/polaris\/'/);
   assert.ok(missionRow.includes("const Tag = achievement.href ? 'a' : 'article'"));
 });
 
-test('places the case narrative before supporting diagrams and outcomes', () => {
+test('introduces each case with its diagram and keeps the outcomes after the narrative', () => {
   const detail = read('src/components/pages/WorkDetail.astro');
   const sourceOrder = [
     'class="case-artifact"',
-    'class="language-notice"',
-    '<div lang="en"><Prose><Content /></Prose></div>',
     '<CaseDiagram',
+    'class="language-notice"',
+    '<ArticleContents',
+    '<div lang="en"><Prose><Content /></Prose></div>',
     'class="case-outcomes"',
   ].map((fragment) => detail.indexOf(fragment));
 
@@ -220,9 +222,9 @@ test('localizes work diagram captions and language notice labels', () => {
   const detail = read('src/components/pages/WorkDetail.astro');
 
   assert.equal((detail.match(/diagramCaptions:/g) ?? []).length, 3);
-  assert.ok(detail.includes('HIERARCHICAL AGENTS INSIDE DETERMINISTIC BOUNDARIES'));
-  assert.ok(detail.includes('AGENTS HIÉRARCHISÉS DANS DES FRONTIÈRES DÉTERMINISTES'));
-  assert.ok(detail.includes('AGENTES JERÁRQUICOS DENTRO DE LÍMITES DETERMINISTAS'));
+  assert.ok(detail.includes('Agents propose actions.'));
+  assert.ok(detail.includes('Les agents proposent une action.'));
+  assert.ok(detail.includes('Los agentes proponen una acción.'));
   assert.ok(detail.includes("noticeLabel: 'English content notice'"));
   assert.ok(detail.includes("noticeLabel: 'Note sur le contenu en anglais'"));
   assert.ok(detail.includes("noticeLabel: 'Aviso de contenido en inglés'"));
@@ -463,11 +465,11 @@ test('contains a complete localized content model for the shared pages', () => {
   }
 
   assert.ok(source.includes('I build the data and AI systems leaders can trust.'));
-  assert.ok(source.includes('Je construis les systèmes Data et IA sur lesquels les dirigeants peuvent compter.'));
-  assert.ok(source.includes('Construyo los sistemas de Datos e IA en los que confían los líderes.'));
+  assert.ok(source.includes('Je conçois des systèmes de données et d’IA fiables pour les dirigeants.'));
+  assert.ok(source.includes('Diseño sistemas de datos e IA en los que la dirección puede confiar.'));
   assert.ok(source.includes('Strategy is only real when a team can run it on Monday.'));
-  assert.ok(source.includes("Une stratégie n’est réelle que lorsqu’une équipe peut l’exécuter dès lundi."));
-  assert.ok(source.includes('La estrategia solo es real cuando un equipo puede ponerla en marcha el lunes.'));
+  assert.ok(source.includes("Une stratégie prend vie quand l’équipe sait quoi faire dès lundi matin."));
+  assert.ok(source.includes('Una estrategia cobra sentido cuando el equipo sabe qué hacer el lunes.'));
   assert.equal((source.match(/orbitLabel:/g) ?? []).length, 4, 'the interface and all three locales declare orbit copy');
 });
 
@@ -571,11 +573,11 @@ test('keeps every essay reachable in every locale', () => {
 
   for (const locale of ['fr', 'es']) {
     const dir = `src/content/insights/${locale}`;
-    if (!existsSync(dir)) continue;
-    // A translation may be missing — the route falls back to English and shows a notice.
-    // What must never happen is a translation whose slug no consumer can resolve.
     const englishSlugs = new Set(english.map(slugOf));
-    for (const file of walk(dir).filter((path) => /\.mdx?$/.test(path))) {
+    const translations = walk(dir).filter(path => /\.mdx?$/.test(path));
+    assert.deepEqual(new Set(translations.map(slugOf)), englishSlugs, `${locale} essay coverage`);
+    assert.equal(translations.length, english.length);
+    for (const file of translations) {
       const slug = slugOf(file);
       assert.ok(slug, `${file} must declare a slug`);
       assert.ok(englishSlugs.has(slug), `${file} has slug "${slug}" with no English source`);
@@ -593,8 +595,9 @@ test('localizes essay diagrams rather than hardcoding one language', () => {
   // Same motion grammar as CaseDiagram, so the global reduced-motion and no-JS
   // fallbacks already cover these diagrams too.
   assert.ok(diagram.includes('diagram-draw'), 'draw-in animation hook');
-  assert.ok(diagram.includes('aria-hidden="true"'), 'decorative svg is hidden from assistive tech');
-  assert.ok(diagram.includes('figcaption'), 'the caption carries the meaning instead');
+  assert.ok(diagram.includes('data-canvas tabindex="0" role="region"'), 'keyboard users can pan the diagram');
+  assert.doesNotMatch(diagram, /<svg[^>]*aria-hidden="true"/, 'text labels stay available to screen readers');
+  assert.ok(diagram.includes('figcaption'), 'the caption explains the diagram');
 
   for (const locale of ['en', 'fr', 'es']) {
     for (const file of walk(`src/content/insights/${locale}`).filter((path) => path.endsWith('.mdx'))) {
@@ -713,9 +716,9 @@ test('omits collection metadata when source values are absent', () => {
 
 test('keeps the footer recruiter proposition semantically aligned across locales', () => {
   const footer = read('src/components/layout/Footer.astro');
-  assert.ok(footer.includes('Data and AI leadership, built for the way organizations really operate.'));
-  assert.ok(footer.includes("Leadership Data et IA, conçu pour la façon dont les organisations fonctionnent réellement."));
-  assert.ok(footer.includes('Liderazgo en datos e IA, creado para la forma en que las organizaciones operan realmente.'));
+  assert.ok(footer.includes('I lead data and AI teams with the day-to-day work of the business in mind.'));
+  assert.ok(footer.includes("Je dirige des équipes de données et d’IA en partant du travail quotidien des métiers."));
+  assert.ok(footer.includes('Dirijo equipos de datos e IA a partir de las necesidades diarias de la empresa.'));
   assert.doesNotMatch(footer, /meilleurs systèmes d'exploitation|mejores sistemas operativos/);
 });
 
@@ -826,4 +829,36 @@ test('shows the identity portrait immediately for reduced-motion users', () => {
     lens,
     /@media \(prefers-reduced-motion: reduce\)\s*\{\s*html\.js \.identity-lens__portrait\s*\{[^}]*animation:\s*none[^}]*opacity:\s*1[^}]*clip-path:\s*none[^}]*transform:\s*none/s,
   );
+});
+
+test('every case and concept has a complete article in each language', () => {
+  for (const group of ['case-studies', 'concepts']) {
+    const root = 'src/content/' + group;
+    const source = walk(root).filter(path => path.endsWith('.md') && !/\/(fr|es)\//.test(path));
+    const slugOf = text => text.match(/^slug: "([^"]+)"/m)?.[1];
+    const structure = text => ({
+      headings: text.match(/^##+ /gm)?.length,
+      rows: text.match(/^\|.*\|$/gm)?.length,
+      links: [...text.matchAll(/\]\(\/(?:(?:fr|es)\/)?((?:work|concepts)\/[^)]+)\)/g)].map(match => match[1]).sort(),
+    });
+    for (const lang of ['fr', 'es']) {
+      const localized = walk(`${root}/${lang}`);
+      assert.equal(localized.length, source.length, `${lang} ${group} file count`);
+      for (const file of source) {
+        const english = read(file);
+        const slug = slugOf(english);
+        assert.ok(slug, file);
+        const translation = read(`${root}/${lang}/${slug}.md`);
+        assert.equal(slugOf(translation), slug, `${lang} ${file}`);
+        assert.deepEqual(structure(translation), structure(english), `${lang} ${file} section, row and link parity`);
+        assert.doesNotMatch(translation, /\]\(\/(?:work|concepts)\//, `${lang} ${file} links must stay in language`);
+        assert.doesNotMatch(translation, /[\u4e00-\u9fff]|<\|im_end\|>|### Task|### Source Data/);
+        assert.notEqual(translation.split('---')[2], english.split('---')[2]);
+        if (group === 'concepts') {
+          assert.ok(read('src/data/concept-examples.ts').includes(`'${slug}': {`), slug);
+          assert.equal(translation.match(/— Yoann/g)?.length, 1, slug);
+        }
+      }
+    }
+  }
 });

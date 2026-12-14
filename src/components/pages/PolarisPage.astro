@@ -1,0 +1,186 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Container from '../layout/Container.astro';
+import PolarisTour from '../visuals/PolarisTour.astro';
+import { localizedPath, type Locale } from '../../data/localized-site';
+import { polaris } from '../../data/polaris';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = polaris[locale];
+const path = (href: string) => localizedPath(locale, href);
+const images = ['/images/polaris/brief.png', '/images/polaris/skills.png', '/images/polaris/unknown.png'];
+---
+<Layout title={t.title + ' — Yoann Leny'} description={t.intro}>
+  <article data-polaris>
+    <Container size="wide">
+      <header class="intro">
+        <div>
+          <a class="back" href={path('/work/#achievement-register')}><span aria-hidden="true">←</span> {t.back}</a>
+          <h1>Polaris</h1>
+        </div>
+        <p>{t.intro}</p>
+      </header>
+      <PolarisTour locale={locale} />
+      <div class="resources">
+        <a href="#grounding">{t.why} <span aria-hidden="true">↓</span></a>
+        <a href={'/media/polaris/Polaris-' + locale + '.mp4'} download hreflang={locale} data-astro-reload>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/>
+          </svg>
+          {t.download} <small>MP4 · 39 s</small>
+        </a>
+      </div>
+    </Container>
+    <Container>
+      <section class="screens" aria-labelledby="screens">
+        <h2 id="screens">{t.screens}</h2>
+        <p class="lead">{t.screensIntro}</p>
+        <div class="gallery">
+          {t.screenshots.map(([heading, caption, alt, altFull], i) => (
+            <figure>
+              <figcaption>
+                <h3>{heading}</h3>
+                <p>{caption}</p>
+              </figcaption>
+              <div class="shot">
+                <img src={images[i]} width="1092" height={[543,1224,471][i]} alt={alt} loading="lazy"
+                  {...(i === 2 ? { 'data-profile': '', 'data-partial': images[i], 'data-full': '/images/polaris/complete.png', 'data-partial-alt': alt, 'data-full-alt': altFull } : {})} />
+                <button type="button" aria-label={t.enlarge + ' · ' + heading} aria-haspopup="dialog">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <circle cx="10" cy="10" r="7"/><path d="M10 6v8M6 10h8m1 5 6 6"/>
+                  </svg>
+                </button>
+              </div>
+            </figure>
+          ))}
+        </div>
+        <dialog aria-labelledby="view-heading">
+          <div class="tools">
+            <h3 id="view-heading"></h3>
+            <button type="button" data-zoom data-fit={t.shrink} data-actual={t.zoom}>{t.zoom}</button>
+            <button type="button" data-close autofocus aria-label={t.close}>×</button>
+          </div>
+          <div class="viewer" tabindex="0"></div>
+        </dialog>
+      </section>
+      <section class="technical" aria-labelledby="grounding">
+        <div>
+          <h2 id="grounding">{t.why}</h2>
+          <p class="lead">{t.thesis}</p>
+        </div>
+        <div>
+          {t.engineering.map(([question, answer], i) => (
+            <details open={i === 0}>
+              <summary>{question}</summary>
+              <p>{answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+      <nav class="follow">
+        <a href={path('/concepts/deterministic-guardrails/')}>{t.related} <span aria-hidden="true">↗</span></a>
+        <a href={path('/contact/')}>{t.contact} <span aria-hidden="true">↗</span></a>
+      </nav>
+    </Container>
+  </article>
+</Layout>
+
+<script>
+  function initPolarisGallery() {
+    const gallery = document.querySelector<HTMLElement>('[data-polaris] .screens');
+    if (!gallery || gallery.dataset.ready) return;
+    gallery.dataset.ready = 'true';
+    const modal = gallery.querySelector('dialog')!;
+    const viewer = modal.querySelector<HTMLElement>('.viewer')!;
+    const zoom = modal.querySelector<HTMLButtonElement>('[data-zoom]')!;
+    const resize = (actual: boolean) => {
+      viewer.classList.toggle('actual', actual);
+      zoom.textContent = actual ? zoom.dataset.fit! : zoom.dataset.actual!;
+      viewer.scrollTo(0, 0);
+    };
+    for (const button of gallery.querySelectorAll<HTMLButtonElement>('.shot button')) {
+      button.addEventListener('click', () => {
+        const original = button.closest('.shot')!.querySelector('img')!;
+        const enlarged = new Image();
+        enlarged.src = original.src;
+        enlarged.alt = original.alt;
+        viewer.replaceChildren(enlarged);
+        modal.querySelector('h3')!.textContent = button.closest('figure')!.querySelector('h3')!.textContent;
+        resize(false);
+        modal.showModal();
+      });
+    }
+    zoom.addEventListener('click', () => resize(!viewer.classList.contains('actual')));
+    modal.querySelector('[data-close]')!.addEventListener('click', () => modal.close());
+    modal.addEventListener('click', event => { if (event.target === modal) modal.close(); });
+  }
+  initPolarisGallery();
+  document.addEventListener('astro:page-load', initPolarisGallery);
+</script>
+
+<style>
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: end;
+    padding: clamp(7rem, 8.5vw, 9rem) 0 clamp(2rem, 3.2vw, 3rem);
+  }
+  .back, .follow a { display: inline-flex; gap: .75rem; align-items: center; min-height: 2rem; font-size: .96rem; font-weight: 550; color: var(--ink-700); }
+  .back span, .follow span { font-size: 1.25rem; }
+  .resources { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1rem; margin-top: 1.1rem; }
+  .resources a { display: inline-flex; gap: .5rem; min-height: 2.75rem; align-items: center; flex-wrap: wrap; font-size: .95rem; font-weight: 550; }
+  .resources small { color: var(--ink-700); font-weight: 400; }
+  a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: .3rem; }
+  h1, h2, h3, summary { font-family: var(--font-display); font-weight: 700; text-wrap: balance; }
+  h1 { font-size: clamp(4.5rem, 8.3vw, 7.6rem); font-weight: 800; line-height: .94; letter-spacing: -.06em; margin-top: .75rem; }
+  h2 { font-size: var(--t-display-m-size); letter-spacing: -.035em; line-height: 1.05; }
+  h3 { font-size: 1.55rem; line-height: 1.15; letter-spacing: -.025em; }
+  p { color: var(--ink-700); text-wrap: pretty; }
+  .intro p { max-width: 54ch; font-size: clamp(1.05rem, 1.55vw, 1.375rem); line-height: 1.48; margin-bottom: .15rem; }
+  .lead { max-width: 64ch; margin-top: 1.25rem; }
+  .screens, .technical { padding-block: clamp(3.75rem, 7vw, 7rem); }
+  .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem clamp(2rem, 4vw, 4rem); margin-top: clamp(2rem, 4vw, 4rem); }
+  figure:nth-child(2) { grid-row: span 2; }
+  figcaption { margin-bottom: 1.25rem; }
+  figcaption p, details p { margin-top: .7rem; font-size: 1rem; }
+  .shot { display: block; position: relative; width: 100%; background: #e2f2f4; border-radius: 1.125rem; padding: clamp(.85rem, 1.75vw, 1.5rem); }
+  .shot img { display: block; width: 100%; height: auto; border-radius: 1.25rem; }
+  .shot svg { display: none; position: absolute; width: 2.5rem; height: 2.5rem; bottom: -.5rem; right: -.5rem; color: white; background: #091932; border-radius: 50%; padding: .6rem; transition: transform .2s ease-out; }
+  .shot button { display: none; position: absolute; inset: 0; width: 100%; height: 100%; cursor: zoom-in; border-radius: inherit; }
+  [data-ready] .shot button { display: block; }
+  [data-ready] .shot svg { display: block; }
+  .shot button:is(:hover, :focus-visible) svg { transform: scale(1.1); }
+  dialog { margin: auto; border-radius: 1.25rem; width: min(94vw, 72rem); max-width: 94vw; max-height: 96dvh; overflow: hidden; color: var(--ink-1000); }
+  dialog::backdrop { background: #020c1ce0; }
+  :global(html:has(.screens dialog[open])) { overflow: hidden; }
+  .tools { display: flex; padding: .75rem 1rem; gap: 1rem; align-items: center; background: white; }
+  .tools h3 { margin-right: auto; font-size: 1.1rem; }
+  .tools button { min-height: 2.75rem; padding: .35rem; font-size: .95rem; line-height: 1.2; text-decoration: underline; text-underline-offset: .25rem; cursor: pointer; }
+  .tools [data-close] { width: 2.75rem; font-size: 1.6rem; text-decoration: none; }
+  .viewer { background: #e2f2f4; padding: 1rem; overflow: auto; max-height: 76dvh; overscroll-behavior: contain; }
+  .viewer:focus-visible { outline-offset: -3px; }
+  .viewer :global(img) { max-height: 70dvh; margin-inline: auto; }
+  .viewer.actual :global(img) { max-height: none; max-width: none; }
+  .technical { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(2rem, 6vw, 6rem); border-top: 1px solid var(--ink-300); }
+  details { border-bottom: 1px solid var(--ink-300); }
+  summary { display: flex; justify-content: space-between; gap: 1rem; align-items: center; list-style: none; font-size: 1.25rem; line-height: 1.3; letter-spacing: -.01em; padding: 1.25rem 0; cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; font-size: 1.5rem; font-weight: 400; }
+  details[open] summary::after { content: '−'; }
+  details p { margin: 0 0 1.75rem; }
+  .follow { display: flex; align-items: center; flex-wrap: wrap; gap: 1.5rem; justify-content: space-between; padding-bottom: 4.5rem; }
+  .follow a { color: var(--ink-1000); border-bottom: 2px solid var(--signal-intelligence); text-decoration: none; }
+  .follow a:hover { border-color: var(--ink-1000); }
+  @media (max-width: 50rem) {
+    .intro, .technical, .gallery { grid-template-columns: minmax(0, 1fr); }
+    .intro { padding-block: 6rem 1.75rem; gap: 1.1rem; }
+    .intro p { font-size: 1rem; }
+    .lead { font-size: 1rem; }
+    .gallery { margin-inline: auto; max-width: 35rem; }
+    .tools h3 { display: none; }
+    .tools [data-close] { margin-left: auto; }
+    .technical { padding-bottom: 2.5rem; }
+  }
+</style>

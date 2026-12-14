@@ -3,7 +3,7 @@ title: "Multi-Region Data Architectures"
 slug: "multi-region-data-architectures"
 cluster: "data-architecture"
 depth: "advanced"
-definition: "Patterns for distributing data across regions to satisfy residency laws, latency requirements, and disaster-recovery commitments — without losing analytical coherence."
+definition: "A multi-region design specifies where data lives, which copies can travel and what happens when a region is unavailable."
 readingTime: 9
 lastReviewed: "2026-03-15"
 ---

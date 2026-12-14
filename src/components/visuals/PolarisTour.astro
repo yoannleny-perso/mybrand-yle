@@ -1,0 +1,261 @@
+---
+import PolarisInstrument from './PolarisInstrument.astro';
+import { polaris, skills, evidence } from '../../data/polaris';
+import type { Locale } from '../../data/localized-site';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = polaris[locale];
+---
+<polaris-tour role="region" aria-label={t.tour} data-walkthrough="Polaris">
+  <div class="controls">
+    <button type="button" class="play" data-play={t.play} data-replay={t.replay} data-pause={t.pause} aria-label={t.play}>
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path class="triangle" d="M7 4 20 12 7 20Z"/>
+        <path class="bars" d="M6 4h4v16H6zM14 4h4v16h-4z"/>
+      </svg>
+    </button>
+    {t.steps.map((step, i) => <button type="button" class="step" data-step={i} aria-controls={'polaris-' + i} aria-pressed={i === 0}>
+      <span aria-hidden="true">0{i + 1}</span> {step}
+      <i class="progress" aria-hidden="true"></i>
+    </button>)}
+  </div>
+
+  <section id="polaris-0" class="scene" aria-label={t.steps[0]}>
+    <div class="stage">
+      <div>
+        <h2>{t.source}</h2>
+        <p class="brief">{t.brief[0]}<mark>{skills[0]}</mark>{t.brief[1]}<mark>{skills[1]}</mark>{t.brief[2]}<mark>{skills[2]}</mark>{t.brief[3]} <mark class="excluded">{t.brief[4]}</mark></p>
+      </div>
+      <PolarisInstrument mode="star">
+        <span class="model">Gemini 2.5 Flash</span>
+      </PolarisInstrument>
+      <div>
+        <h2>{t.extracted}</h2>
+        <ul class="results">
+          {[...skills, 'Tableau'].map((skill, i) => <li class:list={{ excluded: i === 3 }} style={'--delay:' + (i * .44 + 1) + 's'}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <path d={i === 3 ? 'M8 8l8 8m0-8-8 8' : 'm7 12 3 3 7-7'}/>
+            </svg>
+            {i === 3 ? <><s>{skill}</s><small>{t.excluded}</small></> : skill}
+          </li>)}
+        </ul>
+      </div>
+    </div>
+    <p class="caption">{t.first}</p>
+  </section>
+
+  <section id="polaris-1" class="scene" data-verdict="accept" aria-label={t.steps[1]}>
+    <div class="stage">
+      <div class="probes">
+        <h2>{t.inspect}</h2>
+        {evidence.map(({ skill }, i) => <button type="button" data-probe={i} aria-pressed={i === 0}>
+          {skill}<span aria-hidden="true">↗</span>
+        </button>)}
+      </div>
+      <PolarisInstrument mode="lens" />
+      <div aria-live="polite">
+        <h2>{t.verdict}</h2>
+        {evidence.map(({ skill, quote, accepted }, i) => <div data-evidence={i} class:list={['verdict', {excluded: !accepted}]}>
+          <strong><span class="no-js-label">{skill} · </span>{t.decisions[i]}</strong>
+          {quote ? <blockquote lang="en">“{quote}”</blockquote> : <blockquote>{t.missing}</blockquote>}
+          <p>{t.reasons[i]}</p>
+        </div>)}
+      </div>
+    </div>
+    <p class="caption">{t.second}</p>
+  </section>
+
+  <section id="polaris-2" class="scene" aria-label={t.steps[2]}>
+    <div class="stage">
+      <div>
+        <h2>{t.profile}</h2>
+        <dl class="points">
+          {skills.map((skill, i) => <div>
+            <dt>{skill}<small>{t.points[i]}</small></dt>
+            <dd>+{[20,17,14][i]}</dd>
+          </div>)}
+        </dl>
+      </div>
+      <PolarisInstrument mode="score">
+        <div class="score" aria-live="polite">
+          <div><strong data-score>51</strong><small>/100</small></div>
+        </div>
+      </PolarisInstrument>
+      <div class="availability">
+        <h2>{t.availability}</h2>
+        <ol>
+          {[1,2,3,4].map(week => <li>
+            <small>{t.week} {week}</small>
+            <span>{week === 3 ? <><i data-incomplete>?</i><i data-filled>50%</i></> : '50%'}</span>
+          </li>)}
+        </ol>
+        <p aria-live="polite">
+          <span data-incomplete>{t.status[0]} <b>+0</b></span>
+          <span data-filled>{t.status[1]} <b>+18</b></span>
+        </p>
+        <button type="button" data-week>
+          <span data-incomplete>＋ {t.add}</span>
+          <span data-filled>− {t.remove}</span>
+        </button>
+      </div>
+    </div>
+    <p class="caption"><span data-incomplete>{t.third[0]}</span><span data-filled>{t.third[1]}</span></p>
+  </section>
+</polaris-tour>
+
+<script>
+  import { PolarisTour } from './polaris-tour';
+  if (!customElements.get('polaris-tour')) customElements.define('polaris-tour', PolarisTour);
+</script>
+
+<style>
+  polaris-tour {
+    --aqua: #73ebdf;
+    --salmon: #ffaf9e;
+    --soft: #bbccde;
+    --lilac: #cabbff;
+    --edge: #a7d6ff40;
+    --pad: clamp(1.25rem, 3.8vw, 3.5rem);
+    display: block;
+    overflow: hidden;
+    border-radius: clamp(1.25rem, 2.5vw, 2.5rem);
+    color: #f5faff;
+    background: radial-gradient(ellipse at 50% 42%, #142e52, transparent 62%), #091932;
+    font-size: 1rem;
+    line-height: 1.48;
+    font-variant-numeric: tabular-nums;
+  }
+  .controls, .bars, [data-filled], [data-playing] .triangle, [data-ready] .no-js-label,
+  [data-complete] [data-incomplete], polaris-tour:not([data-ready]) :is(.probes, [data-week]),
+  [hidden] { display: none; }
+  [data-complete] [data-filled], [data-playing] .bars { display: initial; }
+  [data-ready] .controls {
+    display: flex;
+    align-items: center;
+    gap: clamp(.85rem, 2.4vw, 2.25rem);
+    padding: 1.4rem var(--pad) 0;
+  }
+  button { cursor: pointer; color: inherit; }
+  button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+  .play { border: 1px solid #7990a9; border-radius: 50%; display: grid; place-items: center; flex: none; width: 2.875rem; height: 2.875rem; }
+  .play svg { width: 1.35rem; height: 1.35rem; }
+  .play:hover { color: var(--aqua); border-color: currentColor; }
+  .step {
+    flex: 1;
+    position: relative;
+    min-height: 3rem;
+    padding: .65rem 0;
+    border-bottom: 2px solid var(--edge);
+    text-align: left;
+    color: var(--soft);
+    font-weight: 550;
+  }
+  .step span, h2, .model, .verdict strong { font-family: var(--font-mono); font-size: .79rem; letter-spacing: .02em; }
+  .step span { margin-right: .55rem; }
+  .step:hover, .step[aria-pressed=true] { color: white; }
+  .step[aria-pressed=true] { border-color: #428682; }
+  .step[aria-pressed=true] span { color: var(--aqua); }
+  .progress {
+    position: absolute;
+    inset: auto 0 -2px;
+    height: 2px;
+    background: var(--aqua);
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+  .step[data-past] .progress { transform: scaleX(1); }
+  polaris-tour:not([data-playing]) .step[aria-pressed=true] { border-color: var(--aqua); }
+  .stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .95fr) minmax(0, 1fr);
+    gap: 5%;
+    align-items: center;
+    min-height: clamp(22rem, 29vw, 26rem);
+    padding: 2.6rem var(--pad);
+    background: radial-gradient(#8edaff22 .8px, transparent 1px) center / 24px 24px;
+  }
+  .stage > div { position: relative; z-index: 1; }
+  .stage > :global(.instrument) { z-index: 0; }
+  h2 { color: var(--soft); margin: 0 0 1.125rem; font-weight: 500; }
+  .brief, blockquote { font: 520 clamp(1.25rem, 1.8vw, 1.7rem)/1.44 var(--font-display); letter-spacing: -.015em; text-wrap: pretty; }
+  mark { color: var(--aqua); background: linear-gradient(90deg, #73ebdf1a, #73ebdf18); font-weight: 650; }
+  .excluded { --tone: var(--salmon); color: var(--salmon); }
+  mark.excluded { background: transparent; }
+  .model { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); white-space: nowrap; color: var(--aqua); }
+  .results li, .points > div { display: flex; align-items: center; gap: .75rem; min-height: clamp(2.85rem, 4vw, 3.75rem); border-top: 1px solid var(--edge); font-size: clamp(1.02rem, 1.5vw, 1.4rem); font-weight: 550; }
+  .results svg { flex: none; width: 1.35rem; color: var(--tone, var(--aqua)); }
+  .results small { margin-left: auto; font-size: .8rem; }
+  .caption { margin: 0 var(--pad); display: grid; align-items: center; min-height: 6rem; padding: 1.25rem 0; border-top: 1px solid var(--edge); color: #e0ebf9; font-size: clamp(1rem, 1.25vw, 1.125rem); text-wrap: pretty; }
+  .probes button, [data-week] { display: flex; justify-content: space-between; width: 100%; padding: .85rem 1rem; border: 1px solid #7291a7; border-radius: .7rem; font-weight: 600; }
+  .probes button + button { margin-top: .6rem; }
+  .probes button:is(:hover, [aria-pressed=true]), [data-week]:hover { color: var(--aqua); border-color: currentColor; background: #73ebdf12; }
+  .verdict strong { color: var(--tone, var(--aqua)); }
+  .verdict blockquote { margin: .65rem 0; color: white; }
+  .verdict p { color: #cfdeed; text-wrap: pretty; }
+  .points > div { justify-content: space-between; padding-block: .6rem; }
+  .points small { display: block; color: var(--soft); font-size: .8rem; font-weight: 400; }
+  .points dd { color: var(--lilac); font-family: var(--font-mono); }
+  .score { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
+  .score strong { display: block; font: 700 clamp(2.25rem, 4.7vw, 4.75rem)/.95 var(--font-display); letter-spacing: -.05em; }
+  .score small { color: var(--soft); font-size: .9rem; }
+  .availability ol { display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem; }
+  .availability li { color: var(--soft); text-align: center; }
+  .availability li span { display: block; border-radius: .55rem; margin-top: .4rem; padding: .7rem 0; color: var(--aqua); background: #73ebdf19; font-weight: 650; }
+  .availability i { font-style: normal; }
+  polaris-tour:not([data-complete]) li:nth-child(3) span:has(i) { background: transparent; outline: 1px dashed var(--salmon); outline-offset: -1px; color: var(--salmon); }
+  .availability p { margin-block: 1rem; color: var(--soft); }
+  .availability b { color: var(--aqua); font-family: var(--font-mono); }
+  [data-week] { justify-content: center; }
+  polaris-tour:not([data-ready]) #polaris-1 .stage { display: block; }
+  polaris-tour:not([data-ready]) #polaris-1 :global(.instrument),
+  polaris-tour:not([data-ready]) #polaris-1 .caption { display: none; }
+  polaris-tour:not([data-ready]) .verdict + .verdict { margin-top: 1.5rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-ready] .results li { animation: pick .65s ease-out var(--delay) both var(--motion, paused); }
+  }
+  @keyframes pick { from { border-top-color: var(--edge); } 50% { border-top-color: var(--tone, var(--aqua)); } }
+  @media (prefers-reduced-motion: reduce) { .play { display: none; } }
+  @media (max-width: 62rem) {
+    .stage { gap: 4%; grid-template-columns: 1fr .8fr 1fr; }
+    .availability small { font-size: .72rem; }
+  }
+  @media (max-width: 50rem) {
+    polaris-tour { --pad: clamp(1rem, 5vw, 2rem); }
+    .stage { grid-template-columns: 1fr; gap: 1.6rem; max-width: 32rem; margin-inline: auto; padding-block: 1.6rem; }
+    [data-ready] .controls { gap: .75rem; padding-top: 1rem; }
+    .step { font-size: .875rem; text-align: center; }
+    .step span { display: none; }
+    .model { top: 50%; left: 100%; transform: translateY(-50%); white-space: normal; width: 5rem; font-size: .71rem; }
+    h2 { margin-bottom: .65rem; }
+    .results { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 .45rem; }
+    .results li { font-size: .94rem; min-height: 2.7rem; gap: .35rem; }
+    .results small { display: none; }
+    .results svg { width: 1.1rem; }
+    .brief, blockquote { font-size: 1.125rem; }
+    .probes { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; }
+    .probes h2 { grid-column: 1/-1; }
+    .probes button { font-size: .95rem; padding: .75rem .125rem; justify-content: center; }
+    .probes button + button { margin: 0; }
+    .probes span { display: none; }
+    .points > div { padding: .45rem 0; min-height: 2.25rem; font-size: .95rem; }
+    .points small { display: inline; margin-left: .5rem; }
+    #polaris-2 .stage { gap: 1.1rem; padding-block: 1.125rem; }
+    #polaris-2 :global(.instrument) { width: 7.5rem; }
+    .availability p { margin-block: .65rem; }
+    .availability li span { padding-block: .45rem; }
+    .availability h2 { margin-bottom: .35rem; }
+    [data-week] { padding-block: .6rem; }
+    .score small { font-size: .7rem; }
+    .score strong { font-size: 2rem; }
+    .caption { min-height: 0; font-size: .94rem; }
+  }
+  @media (max-width: 26rem) {
+    [data-ready] .controls { gap: .5rem; }
+    .play { width: 2.35rem; height: 2.35rem; }
+    .step { font-size: .79rem; line-height: 1.2; }
+    .results li { font-size: .845rem; }
+    .model { left: 96%; width: 4rem; }
+  }
+</style>

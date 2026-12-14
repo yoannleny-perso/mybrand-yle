@@ -3,7 +3,7 @@ title: "Data Quality and Observability"
 slug: "data-quality-observability"
 cluster: "data-engineering"
 depth: "core"
-definition: "The practice of catching bad data before it reaches a dashboard or a model — through assertions, anomaly detection, and end-to-end lineage."
+definition: "Quality tests check known rules. Observability helps detect unexpected changes and trace a problem to its source."
 readingTime: "8 min"
 lastReviewed: "2026-Q2"
 ---
@@ -12,7 +12,7 @@ lastReviewed: "2026-Q2"
 
 Data quality is the discipline of catching bad data: nulls where they should not be, duplicates, schema drift, distributions that suddenly look wrong, freshness violations. Observability is the broader version — knowing the state of your data platform at any moment, including which pipelines ran, what they produced, who is consuming it, and whether anything looks anomalous.
 
-The two practices have converged. A modern data quality stack does scheduled assertions (this column should never be null), anomaly detection (this row count usually sits at 1M ± 5%, today it is 200K), and lineage (when something breaks, what depends on it).
+The two practices have converged. A modern data quality stack runs scheduled checks (this column should never be null), anomaly detection (this row count usually sits at 1M ± 5%, today it is 200K), and lineage (when something breaks, what depends on it).
 
 ## Why it matters
 
