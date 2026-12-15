@@ -55,7 +55,7 @@ const t = polaris[locale];
         </button>)}
       </div>
       <PolarisInstrument mode="lens" />
-      <div aria-live="polite">
+      <div class="answers" aria-live="polite">
         <h2>{t.verdict}</h2>
         {evidence.map(({ skill, quote, accepted }, i) => <div data-evidence={i} class:list={['verdict', {excluded: !accepted}]}>
           <strong><span class="no-js-label">{skill} · </span>{t.decisions[i]}</strong>
@@ -131,6 +131,18 @@ const t = polaris[locale];
   [data-complete] [data-incomplete], polaris-tour:not([data-ready]) :is(.probes, [data-week]),
   [hidden] { display: none; }
   [data-complete] [data-filled], [data-playing] .bars { display: initial; }
+  /* Reserve the tallest translated scene so playback never moves the
+     screenshots below it. Without JS the three scenes stay in reading order. */
+  polaris-tour[data-ready] { display: grid; grid-template-columns: minmax(0, 1fr); }
+  [data-ready] .scene { grid-area: 2 / 1; display: grid; grid-template-rows: 1fr auto; }
+  [data-ready] .answers { display: grid; }
+  [data-ready] .verdict { grid-area: 2 / 1; }
+  [data-ready] :is(.scene, .verdict)[inert] { visibility: hidden; }
+  [data-ready] .availability p, [data-ready] [data-week] { display: grid; }
+  [data-ready] :is(.availability p, [data-week], .caption) > span { grid-area: 1 / 1; display: block; }
+  [data-ready]:not([data-complete]) [data-filled],
+  [data-ready][data-complete] [data-incomplete] { visibility: hidden; }
+
   [data-ready] .controls {
     display: flex;
     align-items: center;

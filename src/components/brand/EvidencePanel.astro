@@ -33,7 +33,7 @@ const { label, note, metrics } = Astro.props;
 
 <style>
   .evidence-panel { overflow: hidden; border-radius: var(--radius-scene); background: var(--ink-1000); color: var(--paper-0); }
-  .evidence-panel__intro { display: grid; gap: 1rem; padding: clamp(1.5rem, 4vw, 3.5rem); border-bottom: 1px solid var(--ink-700); }
+  .evidence-panel__intro { display: grid; gap: 1rem; padding: clamp(1.5rem, 4vw, 3.5rem); }
   .evidence-panel__intro h2 {
     margin: 0;
     font-family: var(--font-display);
@@ -43,14 +43,15 @@ const { label, note, metrics } = Astro.props;
     line-height: var(--t-display-m-line);
   }
   .evidence-panel__intro p { max-width: 42rem; margin: 0; color: var(--ink-100); font-size: var(--t-body-size); line-height: var(--t-body-line); }
-  .evidence-panel__metrics { display: grid; margin: 0; }
+  .evidence-panel__metrics { container-type: inline-size; display: grid; margin: 0; --value-size: 16cqi; }
   .evidence-panel__metric {
     --metric-signal: var(--signal-intelligence);
     position: relative;
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
     min-width: 0;
-    padding: clamp(1.5rem, 4vw, 3rem);
+    padding: clamp(1.5rem, 3vw, 3rem);
     border-top: 1px solid var(--ink-700);
   }
   .evidence-panel__metric[data-signal='change'] { --metric-signal: var(--signal-change); }
@@ -71,16 +72,15 @@ const { label, note, metrics } = Astro.props;
     margin: 0;
     color: var(--paper-0);
     font-family: var(--font-display);
-    font-size: clamp(2.5rem, 7vw, 5rem);
+    font-size: clamp(2.25rem, var(--value-size), 4.5rem);
     font-weight: var(--t-display-xl-weight);
     letter-spacing: var(--t-display-xl-letter);
     line-height: 1;
   }
   .evidence-panel__metric dt { order: 2; margin-top: 1rem; font-family: var(--font-mono); font-size: var(--t-meta-size); font-weight: var(--t-meta-weight); letter-spacing: var(--t-meta-letter); line-height: var(--t-meta-line); text-transform: uppercase; }
   .evidence-panel__description { order: 3; margin: .75rem 0 0; color: var(--ink-100); font-size: var(--t-body-s-size); line-height: var(--t-body-s-line); }
-  @media (min-width: 42rem) {
-    .evidence-panel__metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .evidence-panel__metric { border-left: 1px solid var(--ink-700); }
+  @media (min-width: 44rem) {
+    .evidence-panel__metrics { --value-size: 5cqi; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .evidence-panel__metric + .evidence-panel__metric { border-left: 1px solid var(--ink-700); }
   }
-  @media (min-width: 68rem) { .evidence-panel__metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 </style>

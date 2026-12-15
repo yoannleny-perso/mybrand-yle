@@ -13,7 +13,7 @@ const copy = localizedSite[locale].contact;
 
 <Layout title={copy.title} description={copy.description}>
   <section id="header" data-page-section="contact-intro" class="page-intro">
-    <Container size="wide">
+    <Container>
       <CinematicIntro {...copy.intro} variant="utility" accent="outcome">
         <p class="hiring-note"><strong>{copy.hiring.lead}</strong> {copy.hiring.body} <a href={copy.hiring.link.href}>{copy.hiring.link.label}</a>.</p>
       </CinematicIntro>
@@ -62,16 +62,24 @@ const copy = localizedSite[locale].contact;
   .path-index, .path-label, .location { color: var(--ink-500); font-family: var(--font-mono); font-size: var(--t-meta-size); font-weight: 700; letter-spacing: var(--t-meta-letter); line-height: var(--t-meta-line); text-transform: uppercase; }
   .path-label { margin: 2rem 0 .65rem; }
   .path-grid h2 { margin: 0; font-family: var(--font-display); font-size: var(--t-headline-size); line-height: var(--t-headline-line); }
-  .path-grid h2 a { overflow-wrap: anywhere; color: var(--ink-1000); text-decoration-thickness: .14rem; text-underline-offset: .35rem; }
-  .path-description { margin: 2rem 0 0; color: var(--ink-700); line-height: var(--t-body-line); }
+  .path-grid h2 a { display: flex; align-items: center; min-height: 2.75rem; text-decoration-line: underline; text-decoration-color: var(--path-accent); overflow-wrap: anywhere; color: var(--ink-1000); text-decoration-thickness: .14rem; text-underline-offset: .35rem; }
+  .path-grid h2 a:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+  .path-description { margin: 1rem 0 0; color: var(--ink-700); line-height: var(--t-body-line); }
   .guide-scene { background: var(--paper-50); }
-  .guide-body { margin-top: clamp(2.5rem, 6vw, 5rem); }
-  .expectation { max-width: 60ch; margin: 3rem auto 0; padding-top: 2rem; border-top: 1px solid var(--ink-300); color: var(--ink-500); font-size: var(--t-body-s-size); font-style: italic; line-height: var(--t-body-s-line); }
+  .guide-scene :global(.guide-body) { margin-inline: 0; margin-top: clamp(2.5rem, 6vw, 5rem); }
+  .expectation { max-width: 60ch; margin: 3rem 0 0; padding-top: 2rem; border-top: 1px solid var(--ink-300); color: var(--ink-500); font-size: var(--t-body-s-size); font-style: italic; line-height: var(--t-body-s-line); }
   .close-scene { padding-block: var(--space-section); background: var(--ink-1000); color: var(--paper-0); text-align: center; }
   .close-scene h2 { margin: 0; font-family: var(--font-display); font-size: var(--t-display-m-size); font-style: italic; line-height: var(--t-display-m-line); }
   .close-scene h2 span { display: block; color: var(--ink-100); }
   .signature { margin: 2.5rem 0 0; color: var(--paper-0); font-family: var(--font-display); font-size: var(--t-headline-size); font-style: italic; }
   .location { margin: 2.5rem 0 0; color: var(--ink-100); overflow-wrap: anywhere; }
-  @media (min-width: 48rem) { .path-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  @media (max-width: 68.75rem) { .page-intro { padding-top: 4.5rem; } }
+  @media (max-width: 23rem) {
+    .path-grid article { padding: 1.25rem; }
+    .path-grid h2 { font-size: 1.25rem; }
+  }
+  @media (min-width: 65rem) {
+    .path-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 1rem; row-gap: 0; }
+    .path-grid article { display: grid; grid-row: span 4; grid-template-rows: subgrid; padding: clamp(1.25rem, 2.2vw, 2rem); }
+    .path-grid h2 { font-size: clamp(1.25rem, 2vw, var(--t-headline-size)); }
+  }
 </style>

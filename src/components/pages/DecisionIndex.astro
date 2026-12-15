@@ -40,7 +40,7 @@ const grades = Object.keys(gradeStyles) as Grade[];
 ---
 <Layout title={`${copy.title} — Yoann Leny`} description={copy.summary}>
   <section class="decision-intro">
-    <Container size="wide"><CinematicIntro eyebrow={copy.title} title={copy.heading} summary={copy.summary} variant="utility" accent="outcome" /></Container>
+    <Container><CinematicIntro eyebrow={copy.title} title={copy.heading} summary={copy.summary} variant="utility" accent="outcome" /></Container>
   </section>
   <section class="decision-log" lang={locale}>
     <Container>
@@ -95,7 +95,7 @@ const grades = Object.keys(gradeStyles) as Grade[];
 <style>
   fieldset { min-width: 0; margin-bottom: 2.5rem; }
   legend { font-weight: 600; margin-bottom: 1rem; }
-  .verdicts { display: grid; gap: .6rem; }
+  .verdicts { display: grid; grid-auto-rows: 1fr; gap: .75rem; }
   .verdicts label { display: flex; position: relative; align-items: center; gap: .7rem; padding: .9rem; background: white; border: 1px solid var(--ink-300); cursor: pointer; font-size: 1rem; }
   .verdicts input { accent-color: var(--ink-1000); flex: none; width: 1.5rem; height: 1.5rem; }
   .verdicts label:has(:checked) { border-color: currentColor; box-shadow: inset 0 0 0 1px; }

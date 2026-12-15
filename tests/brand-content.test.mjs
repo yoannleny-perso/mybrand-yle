@@ -145,12 +145,10 @@ test('selects localized concept-detail labels and English-content notices', () =
   assert.ok(detail.includes('aria-label={copy.noticeLabel}'));
 });
 
-test('contains long knowledge code blocks without page-level overflow', () => {
-  for (const component of ['InsightDetail', 'ConceptDetail']) {
-    const detail = read(`src/components/pages/${component}.astro`);
-    assert.ok(detail.includes(':global(.prose-content pre)'), `${component} must scope fenced code`);
-    assert.ok(detail.includes('overflow-x: auto'), `${component} must make fenced code locally scrollable`);
-  }
+test('wraps fenced examples in shared article styles', () => {
+  const prose = read('src/components/primitives/Prose.astro');
+  assert.match(prose, /\.prose-content pre\s*\{[^}]*white-space: pre-wrap/);
+  assert.match(prose, /\.prose-content pre\s*\{[^}]*overflow-wrap: anywhere/);
 });
 
 test('keeps the insights collection authoritative beyond the legacy ordering', () => {
@@ -379,20 +377,19 @@ test('uses actionable localized contact links with honest request labels', () =>
   assert.ok(contactBlock.includes("actionLabel: 'Solicitar un horario'"));
 });
 
-test('moves utility intro offsets before portrait collision widths', () => {
-  for (const component of ['AboutPage', 'CapabilitiesPage', 'ContactPage', 'HirePage', 'NowPage']) {
-    const source = read(`src/components/pages/${component}.astro`);
-    assert.equal((source.match(/@media \(max-width: 68\.75rem\)/g) ?? []).length, 1, `${component} needs the safe breakpoint`);
-    assert.doesNotMatch(source, /@media \(max-width: 60rem\)/);
-  }
+test('clears the fixed navigation in the shared intro at every width', () => {
+  const intro = read('src/components/brand/CinematicIntro.astro');
+  assert.match(intro, /padding-block: max\(calc\(var\(--header-height\) \+ 2rem\)/);
+  assert.doesNotMatch(read('src/styles/global.css'), /body\s*\{[^}]*overflow-x:\s*hidden/);
 });
 
-test('makes the engagement table a localized keyboard-scroll region', () => {
+test('retains localized row and column headers for the responsive engagement table', () => {
   const source = read('src/components/pages/CapabilitiesPage.astro');
-
-  assert.ok(source.includes('<div class="table-scroll" tabindex="0" role="region" aria-label={copy.engagement.title}>'));
-  assert.ok(source.includes('<table>'));
-  assert.ok(source.includes('</table>'));
+  assert.ok(source.includes('aria-label={copy.engagement.title}'));
+  assert.ok(source.includes('scope="row"'));
+  assert.ok(source.includes('scope="col"'));
+  assert.ok(source.includes('class="column-label" aria-hidden="true">{copy.engagement.columns[i + 1]}'));
+  assert.doesNotMatch(source, /overflow-x:\s*(auto|scroll)|class="table-scroll"/);
 });
 
 test('models About and Now as required shared linear sections and page CTAs', () => {
@@ -595,7 +592,8 @@ test('localizes essay diagrams rather than hardcoding one language', () => {
   // Same motion grammar as CaseDiagram, so the global reduced-motion and no-JS
   // fallbacks already cover these diagrams too.
   assert.ok(diagram.includes('diagram-draw'), 'draw-in animation hook');
-  assert.ok(diagram.includes('data-canvas tabindex="0" role="region"'), 'keyboard users can pan the diagram');
+  assert.ok(diagram.includes('data-canvas role="region"'), 'labelled diagram region');
+  assert.ok(diagram.includes('<EssayFlow scene={scene}'), 'both layouts share one translated scene');
   assert.doesNotMatch(diagram, /<svg[^>]*aria-hidden="true"/, 'text labels stay available to screen readers');
   assert.ok(diagram.includes('figcaption'), 'the caption explains the diagram');
 

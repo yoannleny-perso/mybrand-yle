@@ -17,23 +17,6 @@ const styles = {
   <slot />
 </div>
 
-<script>
-  function labelScrollableTables() {
-    document.querySelectorAll<HTMLTableElement>('.prose-content table').forEach((table) => {
-      const heading = table.previousElementSibling;
-      if (heading?.matches('h2[id],h3[id]')) table.setAttribute('aria-labelledby', heading.id);
-      const update = () => {
-        if (table.scrollWidth > table.clientWidth + 1) table.tabIndex = 0;
-        else table.removeAttribute('tabindex');
-      };
-      const observer = new ResizeObserver(update);
-      observer.observe(table);
-      document.addEventListener('astro:before-swap', () => observer.disconnect(), { once: true });
-    });
-  }
-  document.addEventListener('astro:page-load', labelScrollableTables);
-</script>
-
 <style is:global>
   .prose-content {
     max-width: 72ch;
@@ -90,48 +73,23 @@ const styles = {
   .prose-content a:hover {
     text-decoration-color: currentColor;
   }
-  /* Table styling */
-  .prose-content .table-container {
-    overflow-x: auto;
-    margin-top: var(--space-paragraph-heading);
-    margin-bottom: var(--space-paragraph);
-  }
-  .prose-content table {
-    width: 100%;
-    text-align: left;
-    border-collapse: collapse;
-    font-family: var(--font-body);
-    font-size: var(--t-body-s-size);
-    display: block;
-    overflow-x: auto;
+  .prose-content pre {
+    max-width: 100%;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    padding: 1rem;
+    line-height: 1.6;
     margin-block: 1rem 2rem;
-    overscroll-behavior-inline: contain;
+    border-radius: .75rem;
   }
-  .prose-content table:focus-visible { outline-offset: -2px; }
-  .prose-content :is(td, th) { min-width: 10rem; overflow-wrap: anywhere; line-height: 1.5; }
-  .prose-content :is(th,td):first-child { min-width: 7rem; }
-  @media (min-width: 30rem) {
-    .prose-content :is(th,td):first-child { position: sticky; left: 0; background: var(--paper-0); }
+  .prose-content pre code {
+    padding: 0;
+    background: transparent;
+    font-size: .9375rem;
   }
-  .prose-content th {
-    font-family: var(--font-mono);
-    font-size: var(--t-meta-size);
-    text-transform: uppercase;
-    letter-spacing: var(--t-meta-letter);
-    color: var(--ink-700);
-    border-bottom: 1px solid var(--ink-100);
-    padding: 1rem 1rem 1rem 0;
-    font-weight: normal;
-  }
-  .prose-content td {
-    padding: 1rem 1rem 1rem 0;
-    border-bottom: 1px solid var(--ink-100);
-    vertical-align: top;
-  }
-  .prose-content tr:hover td {
-    background-color: var(--paper-50);
-  }
-  
+  .prose-content .comparison { margin-block: 1rem 2rem; }
+  .prose-content .comparison table { font-size: var(--t-body-s-size); }
+
   /* Yoann's Take (Blockquote) */
   .prose-content blockquote {
     margin-top: var(--space-paragraph-heading);

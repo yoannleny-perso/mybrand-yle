@@ -13,7 +13,7 @@ const images = ['/images/polaris/brief.png', '/images/polaris/skills.png', '/ima
 ---
 <Layout title={t.title + ' — Yoann Leny'} description={t.intro}>
   <article data-polaris>
-    <Container size="wide">
+    <Container>
       <header class="intro">
         <div>
           <a class="back" href={path('/work/#achievement-register')}><span aria-hidden="true">←</span> {t.back}</a>
@@ -141,27 +141,50 @@ const images = ['/images/polaris/brief.png', '/images/polaris/skills.png', '/ima
   .intro p { max-width: 54ch; font-size: clamp(1.05rem, 1.55vw, 1.375rem); line-height: 1.48; margin-bottom: .15rem; }
   .lead { max-width: 64ch; margin-top: 1.25rem; }
   .screens, .technical { padding-block: clamp(3.75rem, 7vw, 7rem); }
-  .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem clamp(2rem, 4vw, 4rem); margin-top: clamp(2rem, 4vw, 4rem); }
-  figure:nth-child(2) { grid-row: span 2; }
-  figcaption { margin-bottom: 1.25rem; }
-  figcaption p, details p { margin-top: .7rem; font-size: 1rem; }
-  .shot { display: block; position: relative; width: 100%; background: #e2f2f4; border-radius: 1.125rem; padding: clamp(.85rem, 1.75vw, 1.5rem); }
-  .shot img { display: block; width: 100%; height: auto; border-radius: 1.25rem; }
-  .shot svg { display: none; position: absolute; width: 2.5rem; height: 2.5rem; bottom: -.5rem; right: -.5rem; color: white; background: #091932; border-radius: 50%; padding: .6rem; transition: transform .2s ease-out; }
-  .shot button { display: none; position: absolute; inset: 0; width: 100%; height: 100%; cursor: zoom-in; border-radius: inherit; }
+  .gallery {
+    display: grid;
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+    column-gap: clamp(2rem, 4vw, 4rem);
+    row-gap: 1.25rem;
+    margin-top: clamp(2rem, 4vw, 4rem);
+  }
+  /* Align heading, caption and image across columns. The tall skills panel
+     shares its lower edge with the score, without cropping any screenshot. */
+  figure { position: relative; min-width: 0; display: grid; grid-template-rows: subgrid; grid-row: span 3; }
+  figure:nth-child(2) { grid-row: span 6; }
+  figure:nth-child(3) { margin-top: 1.25rem; }
+  figcaption { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: .75rem; }
+  [data-ready] figcaption h3 { padding-inline-end: 3.5rem; min-height: 2.75rem; display: flex; align-items: center; }
+  figcaption p, details p { font-size: 1rem; }
+  details p { margin-top: .7rem; }
+  /* The button covers the image, with its icon beside the heading so the
+     screenshot itself remains unobstructed. */
+  .shot {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-row: 3 / -1;
+    align-items: center;
+    background: #e2f2f4;
+    border-radius: 1.125rem;
+    padding: clamp(.65rem, 1.35vw, 1rem);
+  }
+  .shot img { grid-area: 1 / 1; display: block; width: 100%; height: auto; border-radius: .75rem; }
+  .shot svg { position: absolute; width: 2.75rem; height: 2.75rem; top: 0; right: 0; color: white; background: #091932; border-radius: 50%; padding: .7rem; transition: transform .2s ease-out; }
+  .shot button { display: none; grid-area: 1 / 1; width: 100%; height: 100%; cursor: zoom-in; border-radius: inherit; }
   [data-ready] .shot button { display: block; }
-  [data-ready] .shot svg { display: block; }
-  .shot button:is(:hover, :focus-visible) svg { transform: scale(1.1); }
+  .shot button:is(:hover, :focus-visible) svg { transform: scale(1.05); }
+  .shot button:focus-visible svg { outline: 2px solid var(--focus); outline-offset: 3px; }
   dialog { margin: auto; border-radius: 1.25rem; width: min(94vw, 72rem); max-width: 94vw; max-height: 96dvh; overflow: hidden; color: var(--ink-1000); }
+  dialog[open] { display: flex; flex-direction: column; }
   dialog::backdrop { background: #020c1ce0; }
   :global(html:has(.screens dialog[open])) { overflow: hidden; }
-  .tools { display: flex; padding: .75rem 1rem; gap: 1rem; align-items: center; background: white; }
+  .tools { display: flex; flex: none; padding: .75rem 1rem; gap: 1rem; align-items: center; background: white; }
   .tools h3 { margin-right: auto; font-size: 1.1rem; }
   .tools button { min-height: 2.75rem; padding: .35rem; font-size: .95rem; line-height: 1.2; text-decoration: underline; text-underline-offset: .25rem; cursor: pointer; }
   .tools [data-close] { width: 2.75rem; font-size: 1.6rem; text-decoration: none; }
-  .viewer { background: #e2f2f4; padding: 1rem; overflow: auto; max-height: 76dvh; overscroll-behavior: contain; }
+  .viewer { min-height: 0; background: #e2f2f4; padding: min(1rem, 2vw); overflow: auto; overscroll-behavior: contain; }
   .viewer:focus-visible { outline-offset: -3px; }
-  .viewer :global(img) { max-height: 70dvh; margin-inline: auto; }
+  .viewer :global(img) { max-width: 100%; max-height: calc(96dvh - 6.5rem); width: auto; height: auto; margin-inline: auto; }
   .viewer.actual :global(img) { max-height: none; max-width: none; }
   .technical { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(2rem, 6vw, 6rem); border-top: 1px solid var(--ink-300); }
   details { border-bottom: 1px solid var(--ink-300); }
@@ -173,12 +196,15 @@ const images = ['/images/polaris/brief.png', '/images/polaris/skills.png', '/ima
   .follow { display: flex; align-items: center; flex-wrap: wrap; gap: 1.5rem; justify-content: space-between; padding-bottom: 4.5rem; }
   .follow a { color: var(--ink-1000); border-bottom: 2px solid var(--signal-intelligence); text-decoration: none; }
   .follow a:hover { border-color: var(--ink-1000); }
+  @media (max-width: 64rem) {
+    .gallery { margin-inline: auto; max-width: 43rem; grid-template-columns: minmax(0, 1fr); }
+    figure:nth-child(2) { grid-row: span 3; margin-top: 1.25rem; }
+  }
   @media (max-width: 50rem) {
-    .intro, .technical, .gallery { grid-template-columns: minmax(0, 1fr); }
+    .intro, .technical { grid-template-columns: minmax(0, 1fr); }
     .intro { padding-block: 6rem 1.75rem; gap: 1.1rem; }
     .intro p { font-size: 1rem; }
     .lead { font-size: 1rem; }
-    .gallery { margin-inline: auto; max-width: 35rem; }
     .tools h3 { display: none; }
     .tools [data-close] { margin-left: auto; }
     .technical { padding-bottom: 2.5rem; }

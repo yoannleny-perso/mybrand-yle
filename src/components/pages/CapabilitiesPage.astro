@@ -16,7 +16,20 @@ const copy = site.capabilitiesPage;
 
 <Layout title={copy.title} description={copy.description}>
   <section id="header" data-page-section="capabilities-intro" class="page-intro">
-    <Container size="wide"><CinematicIntro {...copy.intro} variant="utility" accent="intelligence" /></Container>
+    <Container>
+      <div class="overview">
+        <CinematicIntro {...copy.intro} variant="utility" accent="intelligence" />
+        <nav aria-label={copy.intro.eyebrow}>
+          {copy.practices.map((practice, index) => (
+            <a href={`#${practice.id}`}>
+              <b>{String(index + 1).padStart(2, '0')}</b>
+              {practice.eyebrow.replace(/^\d+\s*—\s*/, '')}
+              <span aria-hidden="true">↓</span>
+            </a>
+          ))}
+        </nav>
+      </div>
+    </Container>
   </section>
 
   {copy.practices.map((practice, index) => (
@@ -28,20 +41,25 @@ const copy = site.capabilitiesPage;
             <Prose><p>{practice.body}</p></Prose>
             <CaseDiagram variant={practice.diagram} locale={locale} />
           </div>
-          <aside class="practice-evidence">
+          <div class="practice-details">
             <div class="deliverables">
               <h3>{practice.deliverablesLabel}</h3>
               <ul>{practice.deliverables.map((item) => <li>{item}</li>)}</ul>
             </div>
             <div class="fit"><h3>{practice.fitLabel}</h3><p>{practice.fit}</p></div>
-            <div class="missions"><h3>{site.achievementLabels.evidence}</h3><ul>{practice.missions.map((mission) => <li><ProjectReference name={mission} locale={locale} /></li>)}</ul></div>
-            <nav aria-label={practice.linksLabel}>
-              <strong>{practice.linksLabel}</strong>
-              {practice.links.map((link, linkIndex) => (
-                <><a href={link.href}>{link.label}</a>{index >= 3 && linkIndex < practice.links.length - 1 && <span aria-hidden="true">·</span>}</>
-              ))}
-            </nav>
-          </aside>
+          </div>
+          <div class="missions">
+            <h3>{site.achievementLabels.evidence}</h3>
+            <ul>
+              {practice.missions.map(mission => <li><ProjectReference name={mission} locale={locale} tile /></li>)}
+            </ul>
+          </div>
+          <nav aria-label={practice.linksLabel}>
+            <h3>{practice.linksLabel}</h3>
+            {practice.links.map(link => (
+              <a href={link.href}>{link.label}<span aria-hidden="true">→</span></a>
+            ))}
+          </nav>
         </div>
       </Container>
     </section>
@@ -50,10 +68,21 @@ const copy = site.capabilitiesPage;
   <section id="engagement-model" data-page-section="engagement-model" class="engagement-scene">
     <Container>
       <SceneHeading eyebrow={copy.engagement.eyebrow} title={copy.engagement.title} summary={copy.engagement.summary} accent="change" />
-      <div class="table-scroll" tabindex="0" role="region" aria-label={copy.engagement.title}>
-        <table>
-          <thead><tr>{copy.engagement.columns.map((column) => <th scope="col">{column}</th>)}</tr></thead>
-          <tbody>{copy.engagement.modes.map((mode) => <tr><th scope="row">{mode.mode}</th><td>{mode.shape}</td><td>{mode.duration}</td><td>{mode.bestFor}</td></tr>)}</tbody>
+      <div class="comparison">
+        <table role="table" aria-label={copy.engagement.title} data-columns={copy.engagement.columns.length}>
+          <thead role="rowgroup">
+            <tr role="row">{copy.engagement.columns.map(column => <th role="columnheader" scope="col">{column}</th>)}</tr>
+          </thead>
+          <tbody role="rowgroup">
+            {copy.engagement.modes.map(mode => (
+              <tr role="row">
+                <th role="rowheader" scope="row"><span class="column-label" aria-hidden="true">{copy.engagement.columns[0]}</span>{mode.mode}</th>
+                {[mode.shape, mode.duration, mode.bestFor].map((value, i) => (
+                  <td role="cell"><span class="column-label" aria-hidden="true">{copy.engagement.columns[i + 1]}</span>{value}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
         </table>
       </div>
       <p class="engagement-note">{copy.engagement.note.before}<a href={copy.engagement.note.link.href}>{copy.engagement.note.link.label}</a>{copy.engagement.note.after}</p>
@@ -62,8 +91,13 @@ const copy = site.capabilitiesPage;
 
   <section id="closing" data-page-section="capabilities-close" class="close-scene">
     <Container>
-      <h2>{copy.close.title}<span>{copy.close.continuation}</span></h2>
-      <div><a class="button" href={copy.close.primary.href}>{copy.close.primary.label}</a><a href={copy.close.secondary.href}>{copy.close.secondary.label}</a></div>
+      <div class="closing-grid">
+        <h2>{copy.close.title}<span>{copy.close.continuation}</span></h2>
+        <div class="close-actions">
+          <a href={copy.close.primary.href}>{copy.close.primary.label}</a>
+          <a href={copy.close.secondary.href}>{copy.close.secondary.label}</a>
+        </div>
+      </div>
     </Container>
   </section>
 </Layout>
@@ -73,32 +107,62 @@ const copy = site.capabilitiesPage;
   .practice-scene, .engagement-scene { padding-block: var(--space-section); }
   .practice-scene { border-bottom: 1px solid var(--ink-100); background: var(--paper-0); }
   .practice-scene--tinted, .engagement-scene { background: var(--paper-50); }
-  .practice-grid { display: grid; gap: clamp(2.5rem, 6vw, 5rem); margin-top: clamp(2.5rem, 6vw, 5rem); align-items: start; }
-  .practice-narrative { min-width: 0; }
-  .practice-narrative :global(.case-diagram) { margin-top: 2.5rem; }
-  .practice-evidence { display: grid; min-width: 0; border-top: 1px solid var(--ink-300); }
-  .practice-evidence > div, .practice-evidence nav { min-width: 0; padding-block: 1.5rem; border-bottom: 1px solid var(--ink-300); }
-  .practice-evidence h3, .practice-evidence nav strong { display: block; margin: 0 0 1rem; color: var(--ink-500); font-family: var(--font-mono); font-size: var(--t-meta-size); font-weight: 700; letter-spacing: var(--t-meta-letter); line-height: var(--t-meta-line); text-transform: uppercase; }
-  .practice-evidence ul { margin: 0; padding-left: 1.25rem; color: var(--ink-700); line-height: var(--t-body-line); }
-  .practice-evidence li + li { margin-top: .65rem; }
-  .practice-evidence p { margin: 0; color: var(--ink-700); line-height: var(--t-body-line); }
-  .missions ul { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; list-style: none; }
-  .missions li { margin: 0; padding: .45rem .7rem; border: 1px solid var(--ink-300); color: var(--ink-1000); font-family: var(--font-mono); font-size: var(--t-meta-size); font-weight: 700; }
-  .practice-evidence nav { display: flex; flex-wrap: wrap; gap: .65rem 1rem; }
-  .practice-evidence nav strong { width: 100%; }
-  .practice-evidence nav a, .engagement-note a { display: inline-flex; min-height: 24px; align-items: center; overflow-wrap: anywhere; color: var(--ink-1000); text-decoration-thickness: .12rem; text-decoration-color: var(--signal-intelligence); text-underline-offset: .3rem; }
-  .table-scroll { margin-top: clamp(2.5rem, 6vw, 5rem); overflow-x: auto; }
-  table { width: 100%; min-width: 50rem; border-collapse: collapse; color: var(--ink-700); text-align: left; }
-  th, td { padding: 1.25rem 1rem 1.25rem 0; border-bottom: 1px solid var(--ink-300); vertical-align: top; line-height: var(--t-body-line); }
-  thead th { color: var(--ink-500); font-family: var(--font-mono); font-size: var(--t-meta-size); letter-spacing: var(--t-meta-letter); text-transform: uppercase; }
-  tbody th { color: var(--ink-1000); font-family: var(--font-display); font-size: var(--t-headline-size); }
+  .overview, .practice-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+  .overview { row-gap: 0; padding-bottom: clamp(2.5rem, 5vw, 5rem); }
+  .overview :global(.cinematic-intro) { padding-bottom: 2rem; }
+  .overview nav { border-top: 1px solid var(--ink-300); }
+  .overview nav b { font-weight: 500; color: var(--ink-500); }
+  .overview nav a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; min-height: 3.5rem; font: 600 var(--t-meta-size)/1.5 var(--font-mono); letter-spacing: var(--t-meta-letter); }
+  nav a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    min-height: 2.75rem;
+    padding-block: .5rem;
+    border-bottom: 1px solid var(--ink-100);
+    color: var(--ink-1000);
+    font-size: var(--t-body-s-size);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  nav a span { flex: none; color: #6b33c2; font: 600 1.125rem/1 var(--font-mono); }
+  nav a:is(:hover, :focus-visible) { border-color: var(--signal-intelligence); color: #6b33c2; }
+  .practice-grid { align-items: stretch; margin-top: clamp(2rem, 4vw, 3rem); }
+  .practice-narrative :global(.case-diagram) { margin-top: 2rem; }
+  .fit, .missions, .practice-grid nav { border-top: 1px solid var(--ink-300); padding-top: 1.5rem; }
+  .fit { margin-top: 1.5rem; }
+  .practice-grid h3 { margin: 0 0 1rem; color: var(--ink-500); font: 700 var(--t-meta-size)/var(--t-meta-line) var(--font-mono); letter-spacing: var(--t-meta-letter); text-transform: uppercase; }
+  .deliverables ul { display: grid; gap: .75rem; list-style: disc; margin: 0; padding-inline-start: 1rem; color: var(--ink-700); }
+  .deliverables li::marker { color: var(--ink-500); font-size: .8em; }
+  .practice-details { font-size: var(--t-body-s-size); line-height: var(--t-body-s-line); }
+  .fit p { margin: 0; color: var(--ink-700); }
+  .missions ul { display: flex; flex-wrap: wrap; align-items: stretch; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+  .missions li { display: flex; min-width: 0; }
+  @media (max-width: 22rem) {
+    .missions ul { --tile-padding: .5rem; --tile-size: .75rem; }
+  }
+  .engagement-note a { display: inline-flex; min-height: 1.5rem; align-items: center; color: var(--ink-1000); text-decoration: underline var(--signal-intelligence) .12rem; text-underline-offset: .25rem; }
+  .comparison { margin-top: clamp(2.5rem, 6vw, 5rem); }
+  .comparison tbody th { font-family: var(--font-display); font-size: 1.25rem; line-height: 1.25; }
+  @container comparison (width >= 45rem) {
+    .comparison thead th:nth-child(3) { width: 15%; }
+    .comparison thead th:first-child { width: 22%; }
+  }
   .engagement-note { max-width: 50rem; margin: 2.5rem 0 0; color: var(--ink-700); line-height: var(--t-body-line); }
   .close-scene { padding-block: var(--space-section); background: var(--ink-1000); color: var(--paper-0); }
-  .close-scene h2 { max-width: 18ch; margin: 0 0 2.5rem; font-family: var(--font-display); font-size: var(--t-display-m-size); line-height: var(--t-display-m-line); }
+  .closing-grid { display: grid; gap: 2rem; align-items: center; }
+  .close-actions { display: grid; grid-auto-rows: 1fr; grid-template-columns: minmax(0, 1fr); }
+  .close-scene h2 { max-width: 23ch; margin: 0; font-family: var(--font-display); font-size: var(--t-display-m-size); line-height: var(--t-display-m-line); }
   .close-scene h2 span { display: block; margin-top: .65rem; color: var(--ink-100); }
-  .close-scene div { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; }
-  .close-scene a { min-height: 3rem; color: var(--paper-0); font-family: var(--font-mono); font-size: var(--t-meta-size); font-weight: 700; letter-spacing: var(--t-meta-letter); text-transform: uppercase; }
-  .close-scene .button { display: inline-flex; align-items: center; padding: .9rem 1.25rem; border: 1px solid var(--paper-0); text-decoration: none; }
-  @media (min-width: 58rem) { .practice-grid { grid-template-columns: minmax(0, 1.2fr) minmax(18rem, .8fr); } }
-  @media (max-width: 68.75rem) { .page-intro { padding-top: 4.5rem; } }
+  @media (min-width: 58rem) {
+    .closing-grid, .overview, .practice-grid { column-gap: clamp(2rem, 5vw, 4.5rem); grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); }
+    .overview { align-items: start; padding-top: max(calc(var(--header-height) + 2rem), 8vw); }
+    .overview :global(.cinematic-intro) { padding-block: 0; }
+  }
 </style>

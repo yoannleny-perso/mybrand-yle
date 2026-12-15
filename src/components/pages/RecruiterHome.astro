@@ -36,7 +36,7 @@ const proofMetrics = copy.home.proof.metrics.map((metric, index) => ({
   </div>
 
   <div data-page-section="decision-trace" class="scene scene--trace">
-    <Container size="wide">
+    <Container>
       <DecisionTrace {...copy.home.hero.decisionTrace} />
     </Container>
   </div>
@@ -56,7 +56,7 @@ const proofMetrics = copy.home.proof.metrics.map((metric, index) => ({
   </section>
 
   <div data-page-section="proof" class="scene scene--proof">
-    <Container size="wide">
+    <Container>
       <EvidencePanel label={copy.home.proof.title} note={copy.home.proof.note} metrics={proofMetrics} />
     </Container>
   </div>
@@ -245,11 +245,13 @@ const proofMetrics = copy.home.proof.metrics.map((metric, index) => ({
     .thinking-read { justify-self: end; }
   }
   @media (min-width: 56rem) {
+    .fit-actions { display: grid; grid-auto-rows: 1fr; grid-template-columns: minmax(0, 1fr); }
     .fit-grid { grid-template-columns: minmax(0, 1.35fr) minmax(15rem, .65fr); }
     .close-grid { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
     .close-action { margin-bottom: .35rem; }
   }
   @media (max-width: 32rem) {
+    .fit-actions { display: grid; grid-auto-rows: 1fr; }
     .fit-action, .close-action { width: 100%; }
   }
 </style>

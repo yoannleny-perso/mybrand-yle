@@ -2,12 +2,34 @@
 import { getAchievements } from '../../data/achievements';
 import type { Locale } from '../../data/localized-site';
 
-interface Props { name: string; locale: Locale }
-const { name, locale } = Astro.props;
+interface Props { name: string; locale: Locale; tile?: boolean }
+const { name, locale, tile = false } = Astro.props;
 const href = getAchievements(locale).find(project => project.name === name)?.href;
+const Tag = href ? 'a' : 'span';
 ---
-{href ? <a href={href}>{name}<span aria-hidden="true">↗</span></a> : name}
+<Tag href={href} class:list={{ tile }}>
+  <span>{name}</span>
+  {href && <span class="arrow" aria-hidden="true">↗</span>}
+</Tag>
 <style>
-  a { display: inline-flex; align-items: center; gap: .35rem; min-height: 24px; color: var(--ink-1000); text-decoration: underline var(--signal-intelligence) 2px; text-underline-offset: .25rem; }
-  a:hover, a:focus-visible { text-decoration-color: currentColor; }
+  a, .tile { display: inline-flex; align-items: center; gap: .5rem; min-height: 24px; color: var(--ink-1000); text-decoration: none; }
+  a:not(.tile) > span:first-child { text-decoration: underline var(--signal-intelligence) 2px; text-underline-offset: .25rem; }
+  a:not(.tile):is(:hover, :focus-visible) > span:first-child { text-decoration-color: currentColor; }
+  .tile {
+    justify-content: center;
+    min-height: 2.75rem;
+    min-width: 0;
+    padding: .625rem var(--tile-padding, .875rem);
+    border: 1px solid var(--ink-300);
+    font: 600 var(--tile-size, var(--t-meta-size))/var(--t-meta-line) var(--font-mono);
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .arrow { color: #6b33c2; font-size: 1rem; line-height: 1; }
+  a.tile:is(:hover, :focus-visible) { border-color: var(--signal-intelligence); background: #f7f3ff; }
+  @media (prefers-reduced-motion: no-preference) {
+    a.tile, .arrow { transition: background-color .2s, border-color .2s, transform .2s; }
+    a:is(:hover, :focus-visible) .arrow { transform: translate(2px, -2px); }
+    a.tile:active { transform: translateY(1px); }
+  }
 </style>

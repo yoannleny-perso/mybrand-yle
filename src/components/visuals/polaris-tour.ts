@@ -43,12 +43,12 @@ export class PolarisTour extends HTMLElement {
       steps.forEach((step, i) => {
         step.setAttribute('aria-pressed', String(i === scene));
         steps[i].toggleAttribute('data-past', i < scene);
-        scenes[i].hidden = i !== scene;
+        scenes[i].inert = i !== scene;
       });
       if (probe !== undefined) {
         probes.forEach((button, i) => {
           button.setAttribute('aria-pressed', String(i === probe));
-          answers[i].hidden = i !== probe;
+          answers[i].inert = i !== probe;
         });
         scenes[1].dataset.verdict = answers[probe].classList.contains('excluded') ? 'reject' : 'accept';
       }

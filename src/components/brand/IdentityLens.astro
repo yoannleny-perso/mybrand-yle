@@ -20,7 +20,7 @@ const orbitId = `identity-orbit-${crypto.randomUUID()}`;
     </picture>
   </div>
   <svg class="identity-lens__orbit" viewBox="0 0 600 600" aria-hidden="true">
-    <defs><path id={orbitId} d="M300,300 m-286,0 a286,286 0 1,1 572,0 a286,286 0 1,1 -572,0" /></defs>
+    <defs><path id={orbitId} d="M300,300 m-272,0 a272,272 0 1,1 544,0 a272,272 0 1,1 -544,0" /></defs>
     <text><textPath href={`#${orbitId}`}>{orbitLabel}</textPath></text>
   </svg>
 </figure>
@@ -35,9 +35,10 @@ const orbitId = `identity-orbit-${crypto.randomUUID()}`;
   .identity-lens__portrait img { object-fit: cover; object-position: center 24%; }
   .identity-lens__orbit { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   .identity-lens__orbit text {
-    fill: var(--ink-1000); font-family: var(--font-mono); font-size: 13px;
-    font-weight: 700; letter-spacing: 4px; text-transform: uppercase;
+    fill: var(--ink-1000); font-family: var(--font-mono); font-size: 17px;
+    font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
   }
+  @media (max-width: 62rem) { .identity-lens__orbit text { font-size: 23px; } }
   html.js .identity-lens__portrait { animation: iris-open 1.05s var(--ease-cinematic) both 180ms; }
   @keyframes iris-open {
     from { opacity: 0; clip-path: circle(0 at 50% 50%); transform: scale(.92); }

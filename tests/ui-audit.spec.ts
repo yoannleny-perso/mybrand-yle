@@ -168,29 +168,46 @@ test('Polaris links to the localized tour and shows what the evidence changes', 
     await expect(page.locator('a[download]')).toHaveAttribute('href', '/media/polaris/Polaris-' + (prefix.slice(1) || 'en') + '.mp4');
     await expect(tour.locator('[data-play]')).toBeHidden();
     await expect(tour.locator('.results li')).toHaveCount(4);
+    await page.evaluate(() => document.fonts.ready);
+    const height = await tour.evaluate(node => node.clientHeight);
+    const checkScene = async () => {
+      await expect(tour.locator('.scene:visible')).toHaveCount(1);
+      expect(await tour.evaluate(node => node.clientHeight)).toBe(height);
+      expect(await tour.evaluate(node => node.scrollWidth - node.clientWidth)).toBeLessThanOrEqual(1);
+    };
     await tour.locator('[data-step="0"]').press('ArrowRight');
     await expect(tour.locator('[data-evidence="0"]')).toContainText('Use SQL');
+    await checkScene();
     await tour.locator('[data-probe="1"]').click();
     await expect(tour.locator('[data-evidence="1"]')).toContainText('Tableau is not required.');
     await expect(tour.locator('[data-verdict]')).toHaveAttribute('data-verdict', 'reject');
+    await checkScene();
     await tour.locator('[data-probe="2"]').click();
     await expect(tour.locator('[data-evidence="2"]')).toBeVisible();
     await expect(tour.locator('blockquote[lang="en"]:visible')).toHaveCount(0);
+    await checkScene();
     await tour.locator('[data-step="2"]').click();
     const score = tour.locator('[data-score]');
     await expect(score).toHaveText('51');
     await tour.locator('[data-week]').click();
     await expect(score).toHaveText('69');
     await expect(page.locator('[data-profile]')).toHaveAttribute('src', /complete\.png$/);
+    await checkScene();
     await tour.locator('[data-week]').click();
     await expect(score).toHaveText('51');
     await expect(page.locator('[data-profile]')).toHaveAttribute('src', /unknown\.png$/);
+    await checkScene();
     const enlarge = page.locator('.shot button').nth(1);
     await enlarge.click();
     const dialog = page.getByRole('dialog');
     await expect(dialog.locator('img')).toHaveAttribute('src', /skills\.png$/);
+    await dialog.locator('img').evaluate(img => (img as HTMLImageElement).decode());
+    const viewer = dialog.locator('.viewer');
+    expect(await viewer.evaluate(node => node.scrollWidth - node.clientWidth)).toBeLessThanOrEqual(1);
     await dialog.locator('[data-zoom]').click();
     await expect(dialog.locator('.viewer.actual')).toBeVisible();
+    await dialog.locator('[data-zoom]').click();
+    expect(await viewer.evaluate(node => node.scrollWidth - node.clientWidth)).toBeLessThanOrEqual(1);
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
     await expect(enlarge).toBeFocused();
@@ -269,9 +286,16 @@ for (const locale of ['en', 'fr', 'es'] as const) {
 
       const found = await page.evaluate(() => {
         const out: Array<{ scene: string; kind: string; detail: string }> = [];
-        for (const figure of document.querySelectorAll<SVGElement>('.essay-diagram')) {
-          const scene = (figure as HTMLElement).dataset.scene || '?';
-          const svg = figure.querySelector('svg')!;
+        for (const figure of document.querySelectorAll<HTMLElement>('.essay-diagram')) {
+          const scene = figure.dataset.scene || '?';
+          const svg = figure.querySelector<SVGSVGElement>('[data-canvas] > svg')!;
+          if (!svg.getBoundingClientRect().width) {
+            const flow = figure.querySelector<HTMLElement>('.diagram-flow')!;
+            if (!flow.offsetWidth || flow.scrollWidth > flow.clientWidth + 1) {
+              out.push({ scene, kind: 'overflow', detail: 'responsive layout missing or wider than the column' });
+            }
+            continue;
+          }
           const width = svg.viewBox.baseVal.width;
           const labels = [...svg.querySelectorAll('text')].map((node) => ({ node, box: node.getBBox() }));
 
@@ -330,6 +354,49 @@ test('every essay carries its diagrams in every language', async ({ page }) => {
   );
   expect(mismatched, 'diagram count must match across locales').toEqual([]);
   expect(essaySlugs.filter((slug) => counts[`en:${slug}`] === 0), 'every essay must have diagrams').toEqual([]);
+});
+
+test('capability shortcuts and evidence links keep the whole tile aligned', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const prefix of ['', '/fr', '/es']) {
+    await page.goto(prefix + '/capabilities/');
+    const section = page.locator('#strategic-data-ops');
+    await page.locator('.overview a[href="#strategic-data-ops"]').click();
+    await expect(section.locator('h2')).toBeInViewport();
+    const tiles = section.locator('.missions li > .tile');
+    await expect(tiles).toHaveCount(2);
+    const link = section.locator('.missions a');
+    await expect(link).toHaveAttribute('href', prefix + '/work/polaris/');
+    await link.focus();
+    const [plain, linked] = await tiles.evaluateAll(nodes => nodes.map(node => {
+      const { top, bottom, height } = node.getBoundingClientRect();
+      return { top, bottom, height };
+    }));
+    expect(linked.height).toBeGreaterThanOrEqual(44);
+    expect(Math.abs(plain.top - linked.top)).toBeLessThanOrEqual(1);
+    expect(Math.abs(plain.bottom - linked.bottom)).toBeLessThanOrEqual(1);
+    // Click the padding to verify the full box is interactive.
+    await link.click({ position: { x: 5, y: 5 } });
+    await expect(page).toHaveURL(prefix + '/work/polaris/');
+  }
+});
+
+test('all essay filters fit and remain usable in the narrowest layout', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  for (const prefix of ['', '/fr', '/es']) {
+    await page.goto(prefix + '/insights/');
+    const filters = page.locator('#insight-filters');
+    expect(await filters.evaluate(node => node.scrollWidth - node.clientWidth)).toBeLessThanOrEqual(1);
+    for (const button of await filters.getByRole('button').all()) {
+      await button.click();
+      await expect(button).toHaveAttribute('aria-pressed', 'true');
+      const key = await button.getAttribute('data-filter');
+      const visible = await page.locator('.insight-card:visible').evaluateAll(cards => cards.map(card => card.getAttribute('data-cluster')));
+      expect(visible.every(value => key === 'all' || value === key)).toBeTruthy();
+    }
+    await filters.getByRole('button').first().click();
+    await expect(page.locator('.insight-card:visible').first()).toBeVisible();
+  }
 });
 
 test('every concept filter label stays inside its group', async ({ page }) => {
@@ -578,8 +645,8 @@ test('illustrated concepts support pointer, keyboard and section navigation', as
   await options.nth(1).press('ArrowRight');
   await expect(options.nth(2)).toBeChecked();
   await expect(example.locator('.option p:visible')).toHaveCount(1);
-  await page.locator('.contents summary').click();
-  await page.locator('.contents ol a').nth(1).click();
+  await page.locator('.article-contents summary').click();
+  await page.locator('.article-contents ol a').nth(1).click();
   await expect(page.locator('.prose-content h2').nth(1)).toBeInViewport();
   if (await page.locator('#mobile-menu-btn').isVisible()) await page.locator('#mobile-menu-btn').click();
   await page.locator('[data-lang-switch="es"]:visible').click();
@@ -609,10 +676,17 @@ test('controls for decisions and diagrams work without JavaScript', async ({ bro
   await expect(page.locator('.decision-register article:visible').first()).toHaveAttribute('data-grade', 'wrong');
   await expect(page.locator('.decision-register article:not([data-grade="wrong"]):visible')).toHaveCount(0);
   await page.goto(baseURL + '/es/work/enterprise-medallion-stack/');
-  const svg = page.locator('.case-diagram [data-canvas] svg');
-  const width = await svg.evaluate(node => node.getBoundingClientRect().width);
+  const diagram = page.locator('.case-diagram [data-canvas]');
+  const label = diagram.locator('.plane b').first();
+  await expect(label).toBeVisible();
+  const size = await label.evaluate(node => parseFloat(getComputedStyle(node).fontSize));
   await page.locator('[data-enlarge]').check();
-  expect(await svg.evaluate(node => node.getBoundingClientRect().width)).toBeGreaterThan(width);
+  expect(await label.evaluate(node => parseFloat(getComputedStyle(node).fontSize))).toBeGreaterThan(size);
+  expect(await diagram.evaluate(node => node.scrollWidth - node.clientWidth)).toBeLessThanOrEqual(1);
+  await page.goto(baseURL + '/fr/concepts/data-mesh/');
+  const table = page.locator('table').first();
+  await expect(table.locator('tbody .column-label').first()).toBeVisible();
+  expect(await table.evaluate(node => node.scrollWidth - node.clientWidth)).toBeLessThanOrEqual(1);
   await page.goto(baseURL + '/es/concepts/medallion-architecture/');
   await page.locator('.pin').last().click();
   await expect(page.locator('.option p').last()).toBeVisible();

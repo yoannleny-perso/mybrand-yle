@@ -31,7 +31,7 @@ The original language notices covered 50 concepts, four case studies and the con
 | Essay index and articles | 30 | Made the published entries the source for summaries and reading times. Reviewed translations, captions and topic labels. Added controls to the 81 diagram instances. |
 | Published case studies | 12 | Localized the narratives, metric labels and diagrams. Moved the diagram before the narrative and linked directly to each section. |
 
-Article contents link to the headings in the current language. The language switch uses heading order to find the corresponding section in the next language. Readers can select an example step with the numbered drawing, its label or the arrow keys. Diagram controls support enlargement, horizontal scrolling and motion preferences.
+Article contents link to the headings in the current language. The language switch uses heading order to find the corresponding section in the next language. Readers can select an example step with the numbered drawing, its label or the arrow keys. Diagram controls increase the label size and pause motion. Narrow columns and enlarged views arrange the steps vertically or in smaller groups.
 
 ## Editorial scope
 
@@ -47,17 +47,49 @@ The demo returned Looker Studio, SQL Proficiency and BigQuery Architecture for a
 
 I checked the parsing, evidence validation and scoring code against the Polaris repository at revision `39f63f7`. All six grounding tests passed. The two profile screenshots use fictional data supplied in the browser. Alex’s skill points total 51. A missing week leaves availability unknown. In the complete example, four weeks at 50% available add 18 points. Neither example represents an employee or a measured outcome. The website runs the illustration locally and never calls the Polaris API.
 
+## Responsive layout review
+
+At both 320 and 390 CSS pixels, 162 of the 228 pages originally had an element that scrolled sideways. The page width alone looked correct. The fixed navigation also covered opening labels on 12 index pages.
+
+| Area | Changes and checks |
+| --- | --- |
+| Diagrams | All 108 diagrams use the same translated data for both the wide drawing and the narrow layout. The browser checks each label in the alternate layout and exercises the enlargement control. |
+| Tables and examples | All 159 tables keep their row and column headers when they stack. The labels come from the table at build time. Long examples wrap and the historical customer records now use a real table. |
+| Images | The homepage portrait shares a row with the introduction on tablets. Small project illustrations sit beside the titles on phones. Two sets of concept markers moved away from the underlying drawing. |
+| Polaris | The screenshot controls sit next to their captions. The walkthrough holds its height across all six states. Only the optional actual-size view allows panning when an image is wider than the screen. |
+| Navigation | The intro clears the fixed header. Essay filters wrap and the concept filters accommodate longer French and Spanish labels. |
+
+The expanded review checked all pages at 24 Chromium widths from 320 to 1920 CSS pixels and seven WebKit widths from 320 to 1440. Neither run found unintended horizontal scrolling. Separate checks covered the mobile menu, each Polaris scene, opening all three screenshots, and returning from actual size to fit the screen.
+
+## Alignment review
+
+On Capabilities, the second project in each Evidence pair inherited a 0.65 rem top margin from the deliverables list. The browser measured a 10.4 px difference between the top edges while the bottom edges matched. The new layout keeps vertical list spacing inside Deliverables. Linked and unlinked projects share a 44 px minimum height and equal padding. The Polaris link fills its box.
+
+| Area | What the browser checks |
+| --- | --- |
+| Capabilities | All nine pairs across the three languages share both edges and the vertical center of each label. The overview links reach the section headings below the fixed navigation. |
+| Home, About, Hire and Contact | Values, descriptions and actions line up within each row even when a translated heading wraps. The About portrait keeps its original aspect ratio. |
+| Work and Polaris | Results align across the case studies. The tall screenshot and both smaller screenshots share outer edges in the two-column gallery. The images keep their proportions. |
+| Articles and concepts | Contents bars use the same margins as the reading column. Concept illustrations, headings and descriptions line up across each row. |
+| Site controls | Buttons and filter choices have level edges. Keyboard focus moves into view immediately. The closed mobile menu has no off-screen box. |
+
+Measurements use rendered coordinates after font loading with a one-pixel tolerance for fractional positions. The page report records the project checks at each width. The separate Taste review uses a landing-page template to examine the English Capabilities page. Its full-screen section and placement rules are advisory for this content-driven site.
+
 ## Verification
 
 - The source tests verify the presence of localized articles and matching headings, table rows, related links and illustration entries.
 - TypeScript checks and the Astro production build pass.
-- Chromium loaded all 228 production pages at 1440 and 320 CSS pixels. The audit checked 8,202 internal links, including section links and video downloads, and required a matching canonical URL and language alternates on each page.
+- The repeatable Chromium and WebKit audits load all 228 built pages at 320, 390, 768, 820, 1024, 1280 and 1440 CSS pixels. Each audit checked 8,217 internal links, including section links and video downloads, and required a matching canonical URL and language alternates on each page.
 - The audit exercised all three states of each of the 150 localized concept illustrations and the enlargement controls on 108 diagram instances. It checked SVG text bounds, target sizes, page overflow, duplicate IDs and missing language versions.
-- The separate desktop and mobile suite covers template layouts, navigation, search, keyboard interaction, reduced motion, language preferences and selected interactions with JavaScript disabled. These runs used Chromium. Physical devices, Safari and Firefox were not tested.
+- The separate desktop and mobile suite covers template layouts, navigation, search, keyboard interaction, reduced motion, language preferences and selected interactions with JavaScript disabled. This suite uses Chromium. The extra WebKit checks ran in Playwright. Desktop Safari and physical devices remain untested. The Firefox test browser timed out during startup.
 
 To regenerate the report from the repository root, run the following commands after installing the dependencies and Playwright Chromium.
 
 ```sh
 npm run build
 npm run test:site -- --report=docs/page-audit.csv
+
+# Optional second engine
+npx playwright install webkit
+npm run test:site -- --webkit
 ```

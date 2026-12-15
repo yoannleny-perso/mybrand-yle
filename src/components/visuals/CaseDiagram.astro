@@ -39,7 +39,7 @@ const dict = {
     bronze: 'BRONZE · BRUT', silver: 'ARGENT · VALIDÉ', gold: 'OR · AGRÉGÉ',
     semanticBar: 'COUCHE SÉMANTIQUE GOUVERNÉE', bi: 'BI', ml: 'ML', agents: 'AGENTS', regions: '3 RÉGIONS',
     dashboard: 'TABLEAU DE BORD', copilot: 'COPILOTE', agent: 'AGENT',
-    contracts47: 'COUCHE SÉMANTIQUE · 47 CONTRATS DE INDICATEURS', ownedLine: 'responsable identifié · versions suivies · lisible par machine',
+    contracts47: 'COUCHE SÉMANTIQUE · 47 CONTRATS D’INDICATEURS', ownedLine: 'responsable identifié · versions suivies · lisible par machine',
     orders: 'COMMANDES', customers: 'CLIENTS', finance: 'FINANCE',
     modelChooses: 'LE MODÈLE CHOISIT L’INDICATEUR — JAMAIS SA DÉFINITION',
     podEu: 'ÉQUIPE · EUROPE', podUk: 'ÉQUIPE · ROYAUME-UNI', podR3: 'ÉQUIPE · RÉGION 3',
@@ -77,7 +77,7 @@ const L = dict[locale || lang || 'en'];
 
 <figure class={`case-diagram diagram-draw scroll-reveal ${className}`} data-variant={variant}>
   <DiagramControls locale={locale || lang || 'en'} />
-  <div class="case-diagram__viewport" data-canvas tabindex="0" role="region"
+  <div class="case-diagram__viewport" data-canvas role="region"
     aria-label={caption || ({ en: 'Diagram', fr: 'Schéma', es: 'Diagrama' })[locale || lang || 'en']}>
   <svg viewBox="0 0 800 340" fill="none" preserveAspectRatio="xMidYMid meet">
 
@@ -102,7 +102,7 @@ const L = dict[locale || lang || 'en'];
         <rect x="90" y="200" width="620" height="70" rx="14" stroke="var(--signal)" stroke-width="1.25" stroke-dasharray="5 6" />
         <text x="400" y="230" text-anchor="middle" class="dg-label dg-label--signal">{L.guardrails}</text>
         <text x="400" y="252" text-anchor="middle" class="dg-label">{L.propose}</text>
-        <path d="M180 152 V200 M400 152 V200 M620 152 V200" stroke="var(--ink-300)" stroke-width="1" class="flow-line" />
+        <path d="M180 179 V200 M400 179 V200 M620 179 V200" stroke="var(--ink-300)" stroke-width="1" class="flow-line" />
         <!-- Human checkpoint -->
         <circle cx="400" cy="308" r="12" stroke="var(--ink-900)" stroke-width="1.25" pathLength="1" data-draw style="--draw-index: 3" />
         <path d="M400 270 V296" stroke="var(--ink-300)" stroke-width="1" class="flow-line" />
@@ -128,7 +128,7 @@ const L = dict[locale || lang || 'en'];
         <text x="120" y="330" class="dg-label">{L.bi}</text>
         <text x="390" y="330" class="dg-label">{L.ml}</text>
         <text x="650" y="330" class="dg-label">{L.agents}</text>
-        <path d="M240 298 H136 M600 298 H646" stroke="var(--ink-300)" stroke-width="1" class="flow-line" />
+        <path d="M200 298 H129 V313 M400 310 V313 M600 298 H669 V313" stroke="var(--ink-300)" stroke-width="1" class="flow-line" />
         <!-- Region markers -->
         <text x="70" y="40" class="dg-label">{L.regions}</text>
         <circle cx="80" cy="60" r="5" stroke="var(--ink-300)" stroke-width="1" pathLength="1" data-draw style="--draw-index: 1" />
@@ -262,6 +262,103 @@ const L = dict[locale || lang || 'en'];
       </g>
     )}
   </svg>
+  <div class="diagram-flow">
+    {variant === 'agents' && (
+      <div class="path">
+        <div class="node"><b>{L.orchestrator}</b></div>
+        <div class="branches agents">
+          {[L.extract, L.reconcile, L.recommend].map((step, i) => (
+            <div class="node">
+              <svg viewBox="0 0 32 32" aria-hidden="true">
+                <circle cx="16" cy="16" r="14" />
+                <path d={['M10 16h12M16 10v12', 'M10 13h12m-12 6h12', 'm9 16 5 5 9-10'][i]} />
+              </svg>
+              <span>{step}</span>
+            </div>
+          ))}
+        </div>
+        <div class="node boundary" data-tone="signal">
+          <b>{L.guardrails}</b><span class="explain">{L.propose}</span>
+        </div>
+        <b>{L.checkpoint}</b>
+      </div>
+    )}
+    {variant === 'medallion' && (
+      <div class="path">
+        <div class="regions">{L.regions}</div>
+        <div class="planes">
+          {[L.bronze, L.silver, L.gold].map((layer, i) => (
+            <div class="plane">
+              <svg viewBox="0 0 120 50" aria-hidden="true">
+                <path d="M4 21 60 4l56 17-56 17Z" fill="var(--paper-0)" />
+                <path d="M4 21v7l56 17 56-17v-7L60 38Z" fill="currentColor" fill-opacity=".15" />
+                <path d={['M40 21l10-3m4 7 11-4m3-5 9 3', 'M42 20 58 15l20 6m-29 2 10-3 10 3', 'm45 21 13 4 18-10'][i]} stroke-width="3" />
+              </svg>
+              <b>{layer}</b>
+            </div>
+          ))}
+        </div>
+        <div class="node" data-tone="signal"><b>{L.semanticBar}</b></div>
+        <div class="consumers">{[L.bi, L.ml, L.agents].map(item => <span>{item}</span>)}</div>
+      </div>
+    )}
+    {variant === 'semantic' && (
+      <>
+        <div class="path">
+          <div class="branches">{[L.dashboard, L.copilot, L.agent].map(item => <span class="node">{item}</span>)}</div>
+          <div class="node" data-tone="signal">
+            <b>{L.contracts47}</b><span class="explain">{L.ownedLine}</span>
+          </div>
+          <div class="branches">{[L.orders, L.customers, L.finance].map(item => <span class="node">{item}</span>)}</div>
+        </div>
+        <b>{L.modelChooses}</b>
+      </>
+    )}
+    {variant === 'org' && (
+      <div class="path">
+        <div class="branches teams">
+          {[L.podEu, L.podUk, L.podR3].map(item => (
+            <div class="node">
+              <svg viewBox="0 0 72 40" aria-hidden="true">
+                {[14,36,58].map(x => <circle cx={x} cy="10" r="7" />)}
+                {[25,47].map(x => <circle cx={x} cy="30" r="7" />)}
+              </svg>
+              <span>{item}</span>
+            </div>
+          ))}
+        </div>
+        <div class="node" data-tone="signal"><b>{L.platformPod}</b></div>
+        <div><b>{L.observability}</b><span class="explain">{L.obsLine}</span></div>
+      </div>
+    )}
+    {variant === 'contracts' && (
+      <>
+        <div class="path">
+          <div>{L.producing} {L.domain}</div>
+          <div class="node contract" data-tone="signal">
+            <svg viewBox="0 0 32 36" aria-hidden="true">
+              <rect x="3" y="2" width="26" height="32" rx="4" />
+              <path d="M9 11h14M9 18h14M9 25h9" />
+            </svg>
+            <b>{L.contract}</b>
+          </div>
+          <div class="branches">{[L.slaAnalytics, L.slaMl, L.slaAgents].map(item => <span class="node">{item}</span>)}</div>
+        </div>
+        <div class="lifecycle">{[L.owner, L.version, L.lineage, L.sunset].map(item => <span>{item}</span>)}</div>
+      </>
+    )}
+    {variant === 'executive' && (
+      <>
+        <div class="cycle">
+          <div class="node">{L.metric}</div>
+          <div class="node" data-tone="signal"><b>{L.decision}</b></div>
+          <div class="node">{L.action}</div>
+          <div class="node">{L.newData}</div>
+        </div>
+        <b data-tone="signal">{L.latency1} {L.latency2}</b>
+      </>
+    )}
+  </div>
   </div>
 
   {caption && (
@@ -275,16 +372,16 @@ const L = dict[locale || lang || 'en'];
     --signal: var(--diagram-signal);
     width: 100%;
     margin-inline: 0;
-    padding-block: clamp(1.5rem, 4vw, 3rem);
-    border-block: 1px solid var(--ink-100);
+    padding: clamp(1rem, 2.4vw, 2rem);
+    border: 1px solid var(--ink-100);
+    border-radius: var(--radius-group);
     background: var(--paper-0);
   }
   .case-diagram[data-variant='medallion'], .case-diagram[data-variant='contracts'] { --diagram-signal: var(--signal-change); }
   .case-diagram[data-variant='org'], .case-diagram[data-variant='executive'] { --diagram-signal: var(--signal-outcome); }
-  .case-diagram__viewport { width: 100%; overflow-x: auto; }
-  svg { display: block; width: 100%; min-width: 35rem; height: auto; }
   figcaption {
-    margin-top: .75rem;
+    margin-top: 1.5rem;
+    text-wrap: balance;
     color: var(--ink-500);
     font-family: var(--font-mono);
     font-size: var(--t-meta-size);
@@ -301,4 +398,36 @@ const L = dict[locale || lang || 'en'];
   }
   .dg-label--signal { fill: var(--signal); }
   .dg-label--ink { fill: var(--ink-900); font-weight: 600; }
+  .diagram-flow { container: flow / inline-size; }
+  .diagram-flow svg { width: 2.125em; stroke: var(--flow-accent); stroke-width: 1.5; fill: none; stroke-linejoin: round; }
+  .diagram-flow .branches { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .diagram-flow :is(.teams, .agents) .node { align-content: start; gap: .7em; }
+  .teams svg { width: 3.75em; }
+  .diagram-flow .boundary { border-style: dashed; }
+  .regions::before { display: inline-block; content: ''; width: .55em; height: .55em; margin-right: 1.75em; border-radius: 50%; background: var(--ink-500); box-shadow: .65em 0 var(--ink-500), 1.3em 0 var(--ink-500); }
+  .planes { display: grid; gap: .4em; border-block: 1px solid var(--ink-100); padding: .75em 0; }
+  .plane { display: grid; align-items: center; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1em; text-align: start; color: var(--ink-500); }
+  .plane:nth-child(2) { color: var(--ink-900); }
+  .plane:last-child { color: var(--flow-accent); }
+  .plane svg { stroke: currentColor; width: min(100%, 9em); justify-self: end; }
+  .consumers, .lifecycle { display: flex; gap: .5em 1.25em; flex-wrap: wrap; align-items: center; justify-content: center; padding-top: .75em; border-top: 1px solid var(--ink-300); }
+  @container flow (width < 31em) {
+    .lifecycle { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5em; }
+  }
+  .lifecycle span::before { content: '• '; color: var(--flow-accent); }
+  .diagram-flow .contract { display: flex; justify-content: center; gap: 1em; align-items: center; }
+  .cycle { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2em; }
+  .cycle .node { position: relative; padding: .75em .25em; }
+  .cycle .node::after { position: absolute; align-self: center; color: var(--flow-accent); }
+  .cycle .node:nth-child(1)::after { content: '→'; left: 100%; width: calc(2em + 2px); }
+  .cycle .node:nth-child(2)::after { content: '↓'; top: calc(100% + .35em); }
+  .cycle .node:nth-child(3) { grid-row: 2; grid-column: 2; }
+  .cycle .node:nth-child(3)::after { content: '←'; right: 100%; width: calc(2em + 2px); }
+  .cycle .node:nth-child(4)::after { content: '↑'; bottom: calc(100% + .35em); }
+  @container flow (width < 31em) {
+    .diagram-flow .branches { grid-template-columns: minmax(0, 1fr); }
+    .diagram-flow :is(.teams, .agents) .node { grid-template-columns: auto 1fr; align-items: center; justify-items: start; text-align: start; }
+    .teams svg { width: 3em; }
+    .agents svg { width: 1.6em; }
+  }
 </style>

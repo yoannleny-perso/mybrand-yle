@@ -13,12 +13,11 @@ const { copy, primaryHref, secondaryHref } = Astro.props;
 ---
 
 <section class="recruiter-hero">
-  <Container size="wide">
+  <Container>
     <div class="recruiter-hero__grid">
       <div class="recruiter-hero__copy">
         <div class="recruiter-hero__status">
           <span class="recruiter-hero__availability"><i aria-hidden="true"></i>{copy.availability}</span>
-          <span aria-hidden="true">/</span>
           <span>{copy.location}</span>
         </div>
 
@@ -34,40 +33,39 @@ const { copy, primaryHref, secondaryHref } = Astro.props;
             {copy.secondaryLabel}<span aria-hidden="true">→</span>
           </a>
         </div>
-
-        <aside class="recruiter-hero__brief" aria-label={copy.briefAriaLabel}>
-          <header><span>{copy.briefLabel}</span><span>{copy.fitLabel}</span></header>
-          <dl>
-            <div><dt>{copy.roleTerm}</dt><dd>{copy.roleValue}</dd></div>
-            <div><dt>{copy.scopeTerm}</dt><dd>{copy.scopeValue}</dd></div>
-            <div><dt>{copy.reachTerm}</dt><dd>{copy.reachValue}</dd></div>
-          </dl>
-        </aside>
       </div>
 
       <div class="recruiter-hero__lens">
         <IdentityLens alt={copy.portraitAlt} orbitLabel={copy.orbitLabel} eager />
       </div>
     </div>
+    <aside class="recruiter-hero__brief" aria-label={copy.briefAriaLabel}>
+      <header><span>{copy.briefLabel}</span><span>{copy.fitLabel}</span></header>
+      <dl>
+        <div><dt>{copy.roleTerm}</dt><dd>{copy.roleValue}</dd></div>
+        <div><dt>{copy.scopeTerm}</dt><dd>{copy.scopeValue}</dd></div>
+        <div><dt>{copy.reachTerm}</dt><dd>{copy.reachValue}</dd></div>
+      </dl>
+    </aside>
   </Container>
 </section>
 
 <style>
   .recruiter-hero {
     overflow: clip;
-    padding-block: clamp(7.5rem, 13vw, 11rem) clamp(3.5rem, 8vw, 7rem);
+    padding-block: clamp(6.5rem, 10vw, 9rem) clamp(3.5rem, 8vw, 7rem);
     border-bottom: 1px solid var(--ink-100);
     background: var(--paper-50);
   }
   .recruiter-hero__grid {
     display: grid;
-    gap: clamp(2.5rem, 7vw, 7rem);
+    gap: clamp(1.5rem, 4vw, 4.5rem);
     align-items: center;
     min-width: 0;
   }
   .recruiter-hero__copy { min-width: 0; order: 2; }
   .recruiter-hero__lens {
-    width: min(100%, 31rem);
+    width: min(76%, 18rem);
     min-width: 0;
     order: 1;
     justify-self: center;
@@ -83,11 +81,12 @@ const { copy, primaryHref, secondaryHref } = Astro.props;
   }
   .recruiter-hero__status {
     display: flex;
-    flex-wrap: wrap;
-    gap: .5rem 1rem;
-    align-items: center;
+    flex-direction: column;
+    gap: .5rem;
+    align-items: flex-start;
     color: var(--ink-700);
   }
+  .recruiter-hero__status > span:last-child { padding-left: 1.25rem; }
   .recruiter-hero__availability { display: inline-flex; gap: .6rem; align-items: center; }
   .recruiter-hero__availability i {
     width: .65rem;
@@ -96,14 +95,14 @@ const { copy, primaryHref, secondaryHref } = Astro.props;
     background: var(--signal-outcome);
     border-radius: 50%;
   }
-  .recruiter-hero__role { margin: clamp(2rem, 4vw, 3.5rem) 0 0; color: var(--ink-700); }
+  .recruiter-hero__role { margin: clamp(1.5rem, 3vw, 2.5rem) 0 0; color: var(--ink-700); }
   h1 {
     max-width: 13ch;
     margin: 1rem 0 0;
     overflow-wrap: break-word;
     color: var(--ink-1000);
     font-family: var(--font-display);
-    font-size: var(--t-display-xl-size);
+    font-size: clamp(2.375rem, 5.35vw, 4.875rem);
     font-weight: var(--t-display-xl-weight);
     letter-spacing: var(--t-display-xl-letter);
     line-height: var(--t-display-xl-line);
@@ -138,7 +137,7 @@ const { copy, primaryHref, secondaryHref } = Astro.props;
   .recruiter-hero__primary { background: var(--ink-1000); color: var(--paper-0); }
   .recruiter-hero__secondary { border: 1px solid var(--ink-300); color: var(--ink-1000); }
   .recruiter-hero__actions a:hover, .recruiter-hero__actions a:focus-visible { transform: translateY(-2px); }
-  .recruiter-hero__brief { max-width: 49rem; margin-top: clamp(2.5rem, 6vw, 4rem); border-top: 1px solid var(--ink-300); }
+  .recruiter-hero__brief { margin-top: clamp(2.5rem, 6vw, 4rem); border-top: 1px solid var(--ink-300); }
   .recruiter-hero__brief header {
     display: flex;
     flex-wrap: wrap;
@@ -156,12 +155,15 @@ const { copy, primaryHref, secondaryHref } = Astro.props;
     .recruiter-hero__brief dl div { padding-inline: 1rem; border-left: 1px solid var(--ink-100); }
     .recruiter-hero__brief dl div:first-child { padding-left: 0; border-left: 0; }
   }
-  @media (min-width: 64rem) {
-    .recruiter-hero__grid { grid-template-columns: minmax(0, 1.15fr) minmax(22rem, .85fr); }
+  @media (min-width: 48rem) {
+    .recruiter-hero__grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
     .recruiter-hero__copy { order: 1; }
     .recruiter-hero__lens { width: min(100%, 39rem); order: 2; }
   }
-  @media (max-width: 32rem) {
+  @media (min-width: 30rem) and (max-width: 47.99rem) {
+    h1 { max-width: 20ch; }
+  }
+  @media (max-width: 32rem), (min-width: 48rem) and (max-width: 56rem) {
     .recruiter-hero__actions a { width: 100%; }
   }
   @media (prefers-reduced-motion: reduce) {

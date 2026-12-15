@@ -29,7 +29,7 @@ const { eyebrow, title, dek, metadata = [], accent } = Astro.props;
 
 <style>
   .article-frame { color: var(--ink-1000); }
-  .article-frame__header { display: grid; gap: clamp(1rem, 2vw, 1.5rem); max-width: 68rem; padding-block: clamp(7rem, 9vw, 8rem) clamp(1.5rem, 4vw, 4rem); }
+  .article-frame__header { display: grid; gap: clamp(1rem, 2vw, 1.5rem); padding-block: clamp(7rem, 9vw, 8rem) clamp(1.5rem, 4vw, 4rem); }
   .article-frame__signal { width: .75rem; height: .75rem; background: var(--signal-intelligence); }
   .article-frame__signal[data-signal='change'] { background: var(--signal-change); }
   .article-frame__signal[data-signal='outcome'] { background: var(--signal-outcome); }

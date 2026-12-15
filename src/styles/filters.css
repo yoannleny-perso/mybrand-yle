@@ -1,0 +1,43 @@
+/* The concept and essay indexes share selection states and wrapping rules. */
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1.25rem;
+}
+
+.filter-row button {
+  min-width: 24px;
+  min-height: 2.75rem;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: start;
+  padding: .5rem 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--ink-500);
+  font: 700 var(--t-meta-size)/1.5 var(--font-mono);
+  letter-spacing: var(--t-meta-letter);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.filter-row button:is(:focus-visible, :hover) { border-color: var(--signal-intelligence); color: var(--ink-1000); }
+.filter-row button.is-active { border-color: var(--ink-1000); color: var(--ink-1000); }
+
+@media (max-width: 36rem) {
+  .filter-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: .5rem;
+  }
+  .filter-row button {
+    font-size: .78rem;
+    letter-spacing: .025em;
+    padding: .5rem;
+    border: 1px solid var(--ink-300);
+  }
+  .filter-row button:first-child { grid-column: 1 / -1; }
+  .filter-row button.is-active { background: var(--ink-1000); color: var(--paper-0); }
+}

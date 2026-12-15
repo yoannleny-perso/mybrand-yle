@@ -34,12 +34,10 @@ The right choice depends on the *consuming question*. If you always want "as of 
 
 Type 2 is the workhorse. The pattern:
 
-```
-| customer_sk | customer_id | region | valid_from   | valid_to     | is_current |
+| `customer_sk` | `customer_id` | `region` | `valid_from` | `valid_to` | `is_current` |
 |-------------|-------------|--------|--------------|--------------|------------|
 | 1           | C-100       | EMEA   | 2023-01-01   | 2024-06-30   | false      |
 | 2           | C-100       | APAC   | 2024-07-01   | 9999-12-31   | true       |
-```
 
 Fact tables join on the surrogate key (`customer_sk`), which means each fact row is bound to the dimension state at the time of the event.
 

@@ -41,9 +41,9 @@ const languages = [
 ];
 ---
 
-<header id="global-header" class="fixed left-0 top-0 z-50 w-full px-4 py-4 transition-[padding] duration-300 sm:px-8 xl:px-[max(72px,6vw)]">
-  <div class="relative mx-auto flex min-h-14 max-w-[1440px] items-center justify-between rounded-full bg-paper-0/95 px-5 shadow-[0_10px_32px_rgba(5,5,5,.08)]">
-    <a href={getLangPath('/')} class="z-50 rounded-full font-display text-xl font-semibold tracking-[-0.035em] text-ink-1000 md:text-2xl" aria-label={t.logoLabel}>
+<header id="global-header" class="fixed left-0 top-0 z-50 w-full py-4 transition-[padding] duration-300">
+  <div class="wrap relative flex min-h-14 items-center justify-between rounded-full bg-paper-0/95 px-5 shadow-[0_10px_32px_rgba(5,5,5,.08)]">
+    <a href={getLangPath('/')} class="z-50 content-center min-h-12 rounded-full font-display text-xl font-semibold tracking-[-0.035em] text-ink-1000 md:text-2xl" aria-label={t.logoLabel}>
       Yoann Leny<span class="brand-signal" aria-hidden="true"></span>
     </a>
 
@@ -53,7 +53,7 @@ const languages = [
           href={getLangPath(item.path)}
           aria-current={isActive(item.path) ? 'page' : undefined}
           class:list={[
-            'relative py-3 text-sm font-medium transition-colors after:absolute after:inset-x-0 after:bottom-1 after:h-0.5 after:origin-left after:bg-signal-intelligence after:transition-transform',
+            'relative inline-flex min-h-11 items-center py-3 text-sm font-medium transition-colors after:absolute after:inset-x-0 after:bottom-1 after:h-0.5 after:origin-left after:bg-signal-intelligence after:transition-transform',
             isActive(item.path) ? 'text-ink-1000 after:scale-x-100' : 'text-ink-900 after:scale-x-0 hover:text-ink-1000 hover:after:scale-x-100',
           ]}
         >{item.label}</a>
@@ -97,7 +97,7 @@ const languages = [
       </svg>
     </button>
 
-    <div id="mobile-menu-overlay" class="fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto overscroll-contain px-6 pb-8 pt-28 transition-transform duration-300 sm:px-12 xl:hidden" style="background-color: var(--paper-0)" role="dialog" aria-modal="true" aria-label={t.openMenu} aria-hidden="true" inert>
+    <div id="mobile-menu-overlay" class="fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto overscroll-contain px-6 pb-8 pt-28 sm:px-12 xl:hidden" style="background-color: var(--paper-0)" role="dialog" aria-modal="true" aria-label={t.openMenu} aria-hidden="true" inert>
       <nav aria-label={t.mobile} class="flex flex-col border-t border-ink-100">
         {navItems.map((item, index) => (
           <a
@@ -158,8 +158,11 @@ const languages = [
   #mobile-menu-btn[aria-expanded="true"] #mobile-line-1 { transform: scaleX(0); opacity: 0; }
   #mobile-menu-btn[aria-expanded="true"] #mobile-line-2 { transform: translateY(6px) rotate(45deg); }
   #mobile-menu-btn[aria-expanded="true"] #mobile-line-3 { transform: translateY(-6px) rotate(-45deg); }
-  #mobile-menu-overlay { transform: translateX(100%); }
-  #mobile-menu-overlay.is-open { transform: translateX(0); }
+  #mobile-menu-overlay[aria-hidden="true"] { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    #mobile-menu-overlay.is-open { animation: open-menu .2s var(--ease-out); }
+    @keyframes open-menu { from { opacity: 0; transform: translateY(-.5rem); } }
+  }
 </style>
 
 <script>

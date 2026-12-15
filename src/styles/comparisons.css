@@ -1,0 +1,80 @@
+/* Switch from columns to labelled rows according to the actual reading width.
+   Keep the native table elements, including headers, in the accessibility tree. */
+.comparison { container: comparison / inline-size; }
+@container comparison (width < 66rem) {
+  .comparison table:is([data-columns="5"], [data-columns="6"]) {
+    --stack: block; --row: grid; --header: absolute; --clip: inset(50%); --pad: 0;
+  }
+}
+@container comparison (width < 45rem) {
+  .comparison table[data-columns="4"] {
+    --stack: block; --row: grid; --header: absolute; --clip: inset(50%); --pad: 0;
+  }
+}
+@container comparison (width < 34rem) {
+  .comparison table[data-columns="3"] {
+    --stack: block; --row: grid; --header: absolute; --clip: inset(50%); --pad: 0;
+  }
+}
+@container comparison (width < 23rem) {
+  .prose-content .comparison code { display: inline-block; max-width: 100%; padding-inline: .125rem; }
+  .comparison table {
+    --stack: block; --row: grid; --header: absolute; --clip: inset(50%); --pad: 0;
+  }
+}
+.comparison table {
+  display: var(--stack, table);
+  width: 100%;
+  text-align: start;
+  border-collapse: collapse;
+  color: var(--ink-700);
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+.comparison thead {
+  position: var(--header, static);
+  clip-path: var(--clip, none);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.comparison tbody { display: var(--stack, table-row-group); }
+.comparison tbody tr {
+  display: var(--row, table-row);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .875rem 1.5rem;
+  border-block-start: 1px solid var(--ink-300);
+  padding-block: 1.25rem 1.5rem;
+}
+.comparison tbody tr:last-child { border-block-end: 1px solid var(--ink-300); }
+.comparison :is(th, td) {
+  text-align: start;
+  vertical-align: top;
+  min-width: 0;
+  padding-block: var(--pad, .875rem);
+}
+.comparison :is(thead th, .column-label) {
+  font: 600 var(--t-meta-size)/1.4 var(--font-mono);
+  letter-spacing: var(--t-meta-letter);
+  text-transform: uppercase;
+  color: var(--ink-500);
+}
+.comparison .column-label {
+  display: var(--stack, none);
+  overflow-wrap: anywhere;
+  margin-bottom: .2rem;
+  font-size: .8rem;
+  letter-spacing: .03em;
+}
+.comparison tbody th {
+  grid-column: 1 / -1;
+  color: var(--ink-1000);
+  font-weight: 650;
+}
+.comparison :is(th,td):not(:last-child) { padding-inline-end: var(--pad, 1.25rem); }
+
+/* A five-column comparison has four values per row. Keep them balanced. */
+@container comparison (width >= 32rem) {
+  .comparison table[data-columns="5"] tbody tr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .comparison table[data-columns="6"] tbody th { grid-column: auto; }
+}

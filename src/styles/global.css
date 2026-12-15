@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./tokens.css";
+@import "./comparisons.css";
 
 @theme {
   --color-ink-1000: var(--ink-1000);
@@ -30,9 +31,8 @@
 }
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
-  }
+  /* Anchor links may glide, but keyboard focus must move on screen immediately. */
+  html:not(:has(:focus-visible)) { scroll-behavior: smooth; }
 
   body {
     background-color: var(--paper-0);
@@ -44,7 +44,6 @@
     font-weight: var(--t-body-weight);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
   }
 
   *:focus-visible {
@@ -52,6 +51,50 @@
     outline-offset: 3px;
   }
 
+  :where(main, footer) :focus-visible {
+    scroll-margin-block: calc(var(--header-height) + 1rem) 1rem;
+  }
+}
+
+/* One shared outside edge for navigation, sections and footer. Measure text
+   independently so a wide screen never makes the reading column narrower. */
+.wrap {
+  --gutter: clamp(1rem, 4vw, 4rem);
+  width: min(100% - 2 * var(--gutter), 76rem);
+  margin-inline: auto;
+}
+.wrap--narrow { max-width: 45rem; }
+
+.close-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: .75rem;
+}
+.close-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  min-height: 3rem;
+  padding: .75rem 1.25rem;
+  border: 1px solid var(--ink-500);
+  color: var(--paper-0);
+  font: 700 var(--t-meta-size)/var(--t-meta-line) var(--font-mono);
+  letter-spacing: var(--t-meta-letter);
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.close-actions a:first-child { background: var(--paper-0); border-color: var(--paper-0); color: var(--ink-1000); }
+.close-actions a:is(:hover, :focus-visible) { border-color: var(--signal-intelligence); outline-color: var(--focus-on-dark); }
+@media (prefers-reduced-motion: no-preference) {
+  .close-actions a { transition: border-color .2s, transform .2s; }
+  .close-actions a:hover { transform: translateY(-2px); }
+  .close-actions a:active { transform: none; }
+}
+@media (max-width: 42rem) {
+  .close-actions { display: grid; grid-auto-rows: 1fr; grid-template-columns: minmax(0, 1fr); }
 }
 
 .skip-link {
@@ -114,7 +157,7 @@ html.js .cinematic-reveal:not(.is-revealed) {
 /* Scroll reveal — content is visible by default; only hidden when JS is
    confirmed present (html.js set pre-paint in Layout), so crawlers and
    no-JS visitors always see the page. */
-html.js .scroll-reveal {
+html.js .scroll-reveal:not(.diagram-draw) {
   opacity: 0;
   transform: translateY(24px);
   transition:
@@ -123,7 +166,7 @@ html.js .scroll-reveal {
   transition-delay: calc(var(--reveal-index, 0) * 90ms);
 }
 
-html.js .scroll-reveal.is-revealed {
+html.js .scroll-reveal:not(.diagram-draw).is-revealed {
   opacity: 1;
   transform: none;
 }
@@ -207,7 +250,7 @@ html.js .diagram-draw.is-revealed [data-draw] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html:not(:has(:focus-visible)) { scroll-behavior: auto; }
 
   html.js .diagram-draw [data-draw] {
     stroke-dasharray: none !important;
@@ -225,11 +268,8 @@ html.js .diagram-draw.is-revealed [data-draw] {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
+    transition: none !important;
   }
 }
 
-:is(.knowledge-intro, .decision-intro, .work-intro) .cinematic-intro {
-  padding-top: max(7rem, 8vw);
-}
 :where(main [id]) { scroll-margin-top: calc(var(--header-height) + 1rem); }

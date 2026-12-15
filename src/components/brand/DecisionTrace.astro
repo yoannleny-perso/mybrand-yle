@@ -57,9 +57,11 @@ const { label, principle, steps } = Astro.props;
   .decision-trace__step[data-signal-shape='diamond']::after { transform: rotate(45deg); }
   .decision-trace__step[data-signal-shape='circle']::after { border-radius: 50%; }
   .decision-trace__step b { color: var(--ink-1000); font-family: var(--font-display); font-size: var(--t-headline-size); line-height: var(--t-headline-line); }
-  .decision-trace__step span { color: var(--ink-500); }
+  .decision-trace__step span { padding-block-start: .5rem; color: var(--ink-500); }
   @media (min-width: 56rem) {
-    .decision-trace { grid-template-columns: minmax(14rem, 1.3fr) repeat(3, minmax(0, 1fr)); }
-    .decision-trace__step { border-top: 0; border-left: 1px solid var(--ink-100); }
+    .decision-trace { grid-template-rows: 1fr auto; grid-template-columns: minmax(14rem, 1.3fr) repeat(3, minmax(0, 1fr)); }
+    .decision-trace__intro, .decision-trace__step { grid-row: span 2; }
+    .decision-trace__intro { align-content: start; }
+    .decision-trace__step { grid-template-rows: subgrid; border-top: 0; border-left: 1px solid var(--ink-100); }
   }
 </style>

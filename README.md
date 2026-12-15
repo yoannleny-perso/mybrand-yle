@@ -20,9 +20,16 @@ npx playwright install chromium
 npm run test:all
 ```
 
-This runs the content tests, TypeScript checks, production build, full static-site audit and Playwright interaction tests. The static audit uses a temporary preview server and checks every built route at 320 and 1440 pixels. The interaction suite uses port 4322.
+This runs the content tests, TypeScript checks, production build, full static-site audit and Playwright interaction tests. The static audit uses a temporary preview server and checks every built route at 320, 390, 768, 820, 1024, 1280 and 1440 pixels. It checks card edges and text alignment, article margins, image proportions, nested scrolling, fixed headers, comparison labels and both diagram sizes. The interaction suite uses port 4322.
 
 See the [website audit](docs/website-audit.md) and [per-page results](docs/page-audit.csv). To refresh the report after a build, run `npm run test:site -- --report=docs/page-audit.csv`.
+
+The same page checks can run in WebKit after a build.
+
+```sh
+npx playwright install webkit
+npm run test:site -- --webkit
+```
 
 ## Content structure
 

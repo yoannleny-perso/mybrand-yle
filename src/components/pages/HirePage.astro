@@ -12,7 +12,7 @@ const copy = localizedSite[locale].hire;
 
 <Layout title={copy.title} description={copy.description}>
   <section id="header" data-page-section="hire-intro" class="page-intro">
-    <Container size="wide"><CinematicIntro {...copy.intro} variant="utility" accent="change"><p class="identity-line">{copy.identityLine}</p></CinematicIntro></Container>
+    <Container><CinematicIntro {...copy.intro} variant="utility" accent="change"><p class="identity-line">{copy.identityLine}</p></CinematicIntro></Container>
   </section>
 
   <section id="facts" data-page-section="hire-facts" class="facts-scene">
@@ -59,7 +59,7 @@ const copy = localizedSite[locale].hire;
   <section id="closing" data-page-section="hire-close" class="close-scene">
     <Container>
       <h2>{copy.close.title}</h2>
-      <div><a class="button" href={copy.close.primary.href}>{copy.close.primary.label}</a><a href={copy.close.secondary.href} target="_blank" rel="noopener noreferrer">{copy.close.secondary.label}</a></div>
+      <div class="close-actions"><a class="button" href={copy.close.primary.href}>{copy.close.primary.label}</a><a href={copy.close.secondary.href} target="_blank" rel="noopener noreferrer">{copy.close.secondary.label}</a></div>
       <p>{copy.close.note}</p>
     </Container>
   </section>
@@ -77,8 +77,9 @@ const copy = localizedSite[locale].hire;
   .fit-grid { display: grid; gap: 1rem; }
   .fit-grid article { --fit-accent: var(--signal-outcome); padding: clamp(1.5rem, 4vw, 2.5rem); border: 1px solid var(--ink-300); border-top: .25rem solid var(--fit-accent); background: var(--paper-0); }
   .fit-grid article[data-fit='negative'] { --fit-accent: var(--signal-change); }
-  .fit-grid h2 { margin: 0; font-family: var(--font-display); font-size: var(--t-headline-size); }
-  .fit-grid ul { margin: 1.5rem 0 0; padding-left: 1.25rem; color: var(--ink-700); line-height: var(--t-body-line); }
+  .fit-grid h2 { margin: 0; line-height: var(--t-headline-line); font-family: var(--font-display); font-size: var(--t-headline-size); }
+  .fit-grid ul { margin: 1.5rem 0 0; padding-left: 1rem; list-style: disc; color: var(--ink-700); line-height: var(--t-body-line); }
+  .fit-grid li::marker { color: var(--fit-accent); }
   .fit-grid li + li { margin-top: .75rem; }
   .phase-list { max-width: 54rem; margin-top: clamp(2.5rem, 6vw, 5rem); border-top: 1px solid var(--ink-300); }
   details { position: relative; border-bottom: 1px solid var(--ink-300); padding-left: clamp(3rem, 7vw, 5rem); --axis: clamp(1.1rem, 2.5vw, 1.65rem); --stage: var(--signal-intelligence); }
@@ -97,28 +98,29 @@ const copy = localizedSite[locale].hire;
   summary i { grid-column: 2; grid-row: 1 / 3; align-self: center; font-size: 1.35rem; font-style: normal; transition: transform var(--dur-hover) var(--ease-cinematic); }
   details[open] summary i { transform: rotate(180deg); }
   .phase-body { padding: 0 0 2rem; }
-  .phase-body ul { margin: 0; padding-left: 1.25rem; color: var(--ink-700); line-height: var(--t-body-line); }
+  .phase-body ul { margin: 0; padding-left: 1rem; list-style: disc; color: var(--ink-700); line-height: var(--t-body-line); }
   .phase-body li + li { margin-top: .65rem; }
   .phase-body p { margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid var(--ink-100); color: var(--ink-900); line-height: var(--t-body-line); }
   .phase-body p span { display: block; margin-bottom: .5rem; }
   .evidence-scene { background: var(--paper-50); }
   .evidence-grid { display: grid; gap: 1rem; margin-top: clamp(2.5rem, 6vw, 5rem); }
-  .evidence-grid a { display: flex; flex-direction: column; min-width: 0; min-height: 17rem; padding: 1.75rem; border: 1px solid var(--ink-300); background: var(--paper-0); color: var(--ink-1000); text-decoration: none; }
-  .evidence-grid p { color: var(--ink-700); line-height: var(--t-body-line); }
-  .evidence-grid a > span { overflow-wrap: anywhere; margin-top: auto; font-family: var(--font-mono); font-size: var(--t-meta-size); font-weight: 700; letter-spacing: var(--t-meta-letter); text-transform: uppercase; }
+  .evidence-grid a { display: grid; gap: 1rem; min-width: 0; padding: clamp(1.25rem, 2.5vw, 2rem); border: 1px solid var(--ink-300); background: var(--paper-0); color: var(--ink-1000); text-decoration: none; }
+  .evidence-grid a:is(:hover, :focus-visible) { border-color: var(--signal-intelligence); }
+  .evidence-grid p { margin: 0; color: var(--ink-700); line-height: var(--t-body-line); }
+  .evidence-grid a > span { overflow-wrap: anywhere; text-wrap: pretty; margin-top: .5rem; font-family: var(--font-mono); font-size: var(--t-meta-size); font-weight: 700; letter-spacing: var(--t-meta-letter); text-transform: uppercase; }
   .close-scene { padding-block: var(--space-section); background: var(--ink-1000); color: var(--paper-0); text-align: center; }
+  .close-actions { justify-content: center; }
   .close-scene h2 { margin: 0 0 2.5rem; font-family: var(--font-display); font-size: var(--t-display-m-size); line-height: var(--t-display-m-line); }
-  .close-scene div { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; justify-content: center; }
-  .close-scene a { min-height: 3rem; color: var(--paper-0); font-family: var(--font-mono); font-size: var(--t-meta-size); font-weight: 700; letter-spacing: var(--t-meta-letter); text-transform: uppercase; }
-  .close-scene .button { display: inline-flex; align-items: center; padding: .9rem 1.25rem; border: 1px solid var(--paper-0); text-decoration: none; }
   .close-scene p { margin: 2rem 0 0; color: var(--ink-100); font-size: var(--t-body-s-size); }
   @media (min-width: 48rem) {
     .facts-scene dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .facts-scene dl { border-left: 1px solid var(--ink-300); }
+    .facts-scene dl > div, .fit-grid article, .evidence-grid a { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
+    .evidence-grid a { grid-row: span 3; row-gap: 1rem; }
     .facts-scene dl > div { padding: 1.75rem; border-right: 1px solid var(--ink-300); }
     .fit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .evidence-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   @media (min-width: 68rem) { .facts-scene dl { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-  @media (max-width: 68.75rem) { .page-intro { padding-top: 4.5rem; } }
   @media (prefers-reduced-motion: reduce) { summary i { transition: none; } }
 </style>

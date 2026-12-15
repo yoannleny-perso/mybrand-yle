@@ -34,12 +34,10 @@ La elección adecuada depende de la *pregunta de consulta*. Si siempre necesitas
 
 El tipo 2 es el trabajo principal. El patrón:
 
-```
-| customer_sk | customer_id | region | valid_from   | valid_to     | is_current |
+| `customer_sk` | `customer_id` | `region` | `valid_from` | `valid_to` | `is_current` |
 |-------------|-------------|--------|--------------|--------------|------------|
 | 1           | C-100       | EMEA   | 2023-01-01   | 2024-06-30   | false      |
 | 2           | C-100       | APAC   | 2024-07-01   | 9999-12-31   | true       |
-```
 
 Las tablas de hechos se unen mediante la clave sustituta (`customer_sk`), lo que significa que cada fila de hecho está vinculada al estado de la dimensión en el momento en que ocurre el evento.
 

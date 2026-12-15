@@ -1,0 +1,124 @@
+---
+import type { Scene } from '../../data/essay-diagrams';
+interface Props { scene: Scene }
+const { scene } = Astro.props;
+---
+
+<div class="diagram-flow">
+  {scene.layout === 'contrast' && (
+    <>
+      <div class="contrast">
+        <div class="lane">
+          <div><b>{scene.left.title}</b><span class="explain">{scene.left.sub}</span></div>
+          <div class="sequence">
+            <span>{scene.left.steps[0]}</span>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <b data-tone="signal">{scene.left.steps[1]}</b>
+          </div>
+          <div>
+            <b data-tone="outcome"><span aria-hidden="true">✓ </span>{scene.left.success}</b>
+            <span class="explain">{scene.left.foot}</span>
+          </div>
+        </div>
+        <div class="lane">
+          <div><b>{scene.right.title}</b><span class="explain">{scene.right.sub}</span></div>
+          <div class="sequence">{scene.right.input}<span class="flow-arrow" aria-hidden="true">↓</span></div>
+          <div class="outcomes">
+            {scene.right.outcomes.map((item, i) => (
+              <div data-tone={['outcome', 'change', 'muted'][i]}>
+                <b aria-hidden="true">{['✓', '×', '○'][i]}</b><span>{item}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+      <b>{scene.question}</b>
+      {scene.band && (
+        <div class="boundary" data-tone="signal">
+          <b>{scene.band.title}</b>
+          <div class="branches">{scene.band.items.map(item => <span>{item}</span>)}</div>
+          <span class="explain">{scene.band.foot}</span>
+        </div>
+      )}
+    </>
+  )}
+
+  {scene.layout === 'bands' && (
+    <div class="axis">
+      <span>{scene.axisTop}</span>
+      {scene.bands.map(band => (
+        <div class="node" data-tone={band.tone}>
+          <b>{band.label}</b>
+          <span class="explain">{band.cause}</span>
+          <span class="explain effect"><span class="flow-arrow" aria-hidden="true">→</span> {band.effect}</span>
+        </div>
+      ))}
+      <span>{scene.axisBottom}</span>
+    </div>
+  )}
+
+  {scene.layout === 'supports' && (
+    <div class="path">
+      <div class="node" data-tone="signal">
+        <b>{scene.crown.title}</b><span class="explain">{scene.crown.sub}</span>
+      </div>
+      <div class="branches supports">
+        {scene.supports.map(item => (
+          <div class="node" data-tone={item.tone}>
+            <b>{item.title}</b>
+            <span class="explain">{item.a}<br />{item.b}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  )}
+
+  {scene.layout === 'chain' && (
+    <>
+      <div class="path sequence-path">
+        {scene.steps.map((step, i) => (
+          <div class="node" data-tone={step.tone}>
+            <span class="number" aria-hidden="true">{i + 1}</span>
+            <div><b>{step.label}</b><span class="explain">{step.sub}</span></div>
+          </div>
+        ))}
+      </div>
+      <b>{scene.note}</b>
+    </>
+  )}
+
+  {scene.layout === 'layers' && (
+    <>
+      <div class="path">
+        {scene.layers.map(layer => (
+          <div class="node" data-tone={layer.tone}>
+            <b>{layer.label}</b><span class="explain">{layer.sub}</span>
+          </div>
+        ))}
+        <div class="branches consumers">{scene.consumers.map(item => <span>{item}</span>)}</div>
+      </div>
+      <b>{scene.note}</b>
+    </>
+  )}
+</div>
+
+<style>
+  .contrast { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19em), 1fr)); gap: 1.5em; }
+  .lane { display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 1em; border-bottom: 1px solid var(--ink-100); padding-bottom: 1.25em; }
+  .sequence { display: flex; gap: .75em; align-items: center; justify-content: center; flex-wrap: wrap; padding: .65em; background: var(--paper-50); border-radius: .65em; }
+  .outcomes { display: grid; gap: .4em; width: fit-content; margin-inline: auto; text-align: start; }
+  .outcomes > div { display: flex; gap: .75em; }
+  .outcomes b { color: var(--tone, var(--ink-500)); }
+  .boundary { padding: 1em; border: 1px dashed var(--tone); border-radius: .85em; }
+  .boundary .branches { margin-block: 1em; }
+  .axis { display: grid; gap: .75em; position: relative; text-align: start; }
+  .axis::before { content: ''; position: absolute; inset: 2em auto 2em .375em; border-left: 1px dashed var(--ink-300); }
+  .axis > span { display: flex; align-items: center; gap: .75em; }
+  .axis > span::before { content: ''; width: .8em; height: .8em; border-radius: 50%; border: 2px solid var(--ink-500); }
+  .axis .node { margin-left: 1.5em; justify-items: start; padding: 1em; text-wrap: pretty; }
+  .axis .effect { color: var(--ink-1000); font-weight: 550; }
+  .diagram-flow .supports { padding-block: .8em; border-block: 1px solid var(--ink-300); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15em), 1fr)); }
+  .sequence-path .node { grid-template-columns: 2em 1fr; align-items: center; justify-items: start; gap: 1em; text-align: start; }
+  .number { border-radius: 50%; border: 1px solid var(--tone, var(--ink-300)); width: 2em; height: 2em; display: grid; place-items: center; }
+  .consumers { padding-top: .75em; border-top: 1px solid var(--ink-300); }
+</style>

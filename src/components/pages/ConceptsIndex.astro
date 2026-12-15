@@ -1,4 +1,5 @@
 ---
+import '../../styles/filters.css';
 import type { CollectionEntry } from 'astro:content';
 import TopicMark from '../visuals/TopicMark.astro';
 import Layout from '../../layouts/Layout.astro';
@@ -66,7 +67,7 @@ const filterDepth = (depth?: string) => depth || 'foundational';
 
 <Layout title={c.title} description={c.summary}>
   <section class="knowledge-intro">
-    <Container size="wide"><CinematicIntro eyebrow={c.eyebrow} title={c.heading} summary={c.summary} variant="utility" accent="change" /></Container>
+    <Container><CinematicIntro eyebrow={c.eyebrow} title={c.heading} summary={c.summary} variant="utility" accent="change" /></Container>
   </section>
   <nav class="concept-map" aria-label={c.eyebrow}>
     <Container>
@@ -85,7 +86,7 @@ const filterDepth = (depth?: string) => depth || 'foundational';
     </Container>
   </nav>
 
-  <div class="concept-tools"><Container><div class="concept-tools__inner"><label><span class="sr-only">{c.search}</span><input id="search-input" type="search" placeholder={c.search} /></label><div class="filter-groups"><p class="filter-label" id="cluster-filters-label">{c.filterLabels.cluster}</p><div id="cluster-filters" role="group" aria-labelledby="cluster-filters-label">{c.clusterFilters.map(([key, label], index) => <button class="filter-btn-cluster" class:list={{ 'is-active': index === 0 }} type="button" data-filter={key} aria-pressed={index === 0 ? 'true' : 'false'}>{label}</button>)}</div><p class="filter-label" id="depth-filters-label">{c.filterLabels.depth}</p><div id="depth-filters" role="group" aria-labelledby="depth-filters-label">{c.depthFilters.map(([key, label], index) => <button class="filter-btn-depth" class:list={{ 'is-active': index === 0 }} type="button" data-filter={key} aria-pressed={index === 0 ? 'true' : 'false'}>{label}</button>)}</div></div></div></Container></div>
+  <div class="concept-tools"><Container><div class="concept-tools__inner"><label><span class="sr-only">{c.search}</span><input id="search-input" type="search" placeholder={c.search} /></label><div class="filter-groups"><p class="filter-label" id="cluster-filters-label">{c.filterLabels.cluster}</p><div class="filter-row" id="cluster-filters" role="group" aria-labelledby="cluster-filters-label">{c.clusterFilters.map(([key, label], index) => <button class="filter-btn-cluster" class:list={{ 'is-active': index === 0 }} type="button" data-filter={key} aria-pressed={index === 0 ? 'true' : 'false'}>{label}</button>)}</div><p class="filter-label" id="depth-filters-label">{c.filterLabels.depth}</p><div class="filter-row" id="depth-filters" role="group" aria-labelledby="depth-filters-label">{c.depthFilters.map(([key, label], index) => <button class="filter-btn-depth" class:list={{ 'is-active': index === 0 }} type="button" data-filter={key} aria-pressed={index === 0 ? 'true' : 'false'}>{label}</button>)}</div></div></div></Container></div>
 
   <section class="concept-register"><Container><div id="concepts-list">{groups.map((group) => <section id={`cluster-${group.id}`} class="cluster-section" data-cluster={group.key}><header><span>{group.id}</span><h2>{group.name}</h2><p><b>{group.entries.length}</b> {c.entries}</p></header><div>{group.entries.map((entry) => <article class="concept-item" data-slug={slugFor(entry)} data-cluster={group.key} data-depth={filterDepth(entry.data.depth)}><p>{c.depth[entry.data.depth || 'foundational']}</p><a href={pathFor(`/concepts/${slugFor(entry)}`)}><div class="concept-text"><h3 class="concept-title">{entry.data.title}</h3><span class="concept-def">{entry.data.definition}</span></div><i aria-hidden="true">↗</i></a></article>)}</div></section>)}</div><p id="no-results" role="status" hidden>{c.noResults}</p></Container></section>
 
@@ -148,12 +149,22 @@ const filterDepth = (depth?: string) => depth || 'foundational';
   .concept-map p { margin: 0; color: var(--ink-300); font-size: var(--t-body-s-size); line-height: var(--t-body-s-line); }
   .concept-map a:is(:hover,:focus-visible) span { color: white; }
   @media (min-width: 40rem) {
-    .concept-map ol { grid-template-columns: repeat(2, 1fr); }
-    .concept-map a { grid-template-columns: 1fr; }
+    .concept-map ol { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 0; }
+    .concept-map li:nth-child(n+3) { margin-top: 2rem; }
+    .concept-map li, .concept-map a {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
     .concept-map a :global(svg) { grid-row: auto; margin-bottom: 1.25rem; }
     .concept-map span { border-top: 1px solid var(--ink-700); padding-top: .9rem; }
   }
-  @media (min-width: 60rem) { .concept-map ol { grid-template-columns: repeat(4, 1fr); } }
+  @media (min-width: 60rem) {
+    .concept-map ol { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .concept-map li:nth-child(n+3) { margin-top: 0; }
+  }
   /* Not sticky by default: wrapped chips make the bar ~490px tall at 320px, which would
      occupy half the viewport and bury anchor targets. It sticks once there is room. */
   .concept-tools { z-index: 20; padding-block: 1rem; border-block: 1px solid var(--ink-100); background: var(--paper-0); }
@@ -161,10 +172,11 @@ const filterDepth = (depth?: string) => depth || 'foundational';
   .concept-tools input { width: 100%; min-height: 44px; padding: .75rem 1rem; border: 1px solid var(--ink-300); background: var(--paper-0); color: var(--ink-1000); font: inherit; }
   /* Chips wrap rather than scroll: longer FR/ES labels must never be hidden off-axis. */
   .filter-groups { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .5rem 1rem; align-items: baseline; }
-  .filter-groups > div { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
-  .filter-label { margin: 0; color: var(--ink-500); font-family: var(--font-mono); font-size: var(--t-meta-size); letter-spacing: var(--t-meta-letter); text-transform: uppercase; }
-  .filter-groups button { min-width: 24px; min-height: 44px; flex: 0 0 auto; padding: .5rem 0; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--ink-500); font-family: var(--font-mono); font-size: var(--t-meta-size); font-weight: 700; letter-spacing: var(--t-meta-letter); text-transform: uppercase; cursor: pointer; }
-  .filter-groups button.is-active { border-color: var(--ink-1000); color: var(--ink-1000); }
+  .filter-label { margin: 0; min-width: max-content; padding-inline-end: .3rem; color: var(--ink-500); font-family: var(--font-mono); font-size: var(--t-meta-size); letter-spacing: var(--t-meta-letter); text-transform: uppercase; }
+  @media (max-width: 36rem) {
+    .filter-groups { grid-template-columns: minmax(0, 1fr); }
+    .filter-label { margin-top: .5rem; }
+  }
   .concept-register { padding-block: var(--space-section); background: var(--paper-0); }
   /* Anchor targets must clear the fixed header, plus the toolbar once it sticks. */
   .cluster-section { margin-bottom: clamp(4rem, 10vw, 8rem); scroll-margin-top: calc(var(--header-height) + 1.5rem); }

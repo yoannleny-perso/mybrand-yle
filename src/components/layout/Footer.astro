@@ -73,9 +73,9 @@ const getLangPath = (path: string) => {
 ---
 
 <footer class="footer-scene bg-ink-900 py-20 text-paper-0 sm:py-24" style="border-radius: var(--radius-scene) var(--radius-scene) 0 0">
-  <div class="mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-[max(72px,6vw)]">
+  <div class="wrap">
     
-    <div class="mb-24">
+    <div class="mb-12">
       <div class="font-display text-[length:var(--t-display-m-size)] leading-[var(--t-display-m-line)] font-light max-w-3xl mb-8">
         {t.tagline}
       </div>
@@ -84,7 +84,7 @@ const getLangPath = (path: string) => {
     
     <div class="grid grid-cols-1 gap-12 font-body text-[length:var(--t-body-size)] text-ink-300 md:grid-cols-3">
       <!-- Column 1: Sitemap -->
-      <div class="flex flex-col gap-4">
+      <div class="flex flex-col">
         <h3 class="mb-2 font-mono text-[length:var(--t-meta-size)] uppercase tracking-[var(--t-meta-letter)] text-ink-300">{t.sitemap}</h3>
         <a href={getLangPath('/work')} class="hover:text-paper-50 transition-colors">{t.work}</a>
         <a href={getLangPath('/capabilities')} class="hover:text-paper-50 transition-colors">{t.capabilities}</a>
@@ -95,7 +95,7 @@ const getLangPath = (path: string) => {
       </div>
       
       <!-- Column 2: Direct -->
-      <div class="flex flex-col gap-4">
+      <div class="flex flex-col">
         <h3 class="mb-2 font-mono text-[length:var(--t-meta-size)] uppercase tracking-[var(--t-meta-letter)] text-ink-300">{t.direct}</h3>
         <a href="mailto:yoann.leny@gmail.com" class="hover:text-paper-50 transition-colors">{t.email}</a>
         <a href="https://www.linkedin.com/in/yoann-leny-10144b37/" target="_blank" rel="noopener noreferrer" class="hover:text-paper-50 transition-colors">{t.linkedin}</a>
@@ -103,7 +103,7 @@ const getLangPath = (path: string) => {
       </div>
       
       <!-- Column 3: Meta -->
-      <div class="flex flex-col gap-4">
+      <div class="flex flex-col">
         <h3 class="mb-2 font-mono text-[length:var(--t-meta-size)] uppercase tracking-[var(--t-meta-letter)] text-ink-300">{t.meta}</h3>
         <a href={getLangPath('/now')} class="hover:text-paper-50 transition-colors">{t.now}</a>
         <a href={getLangPath('/hire')} class="hover:text-paper-50 transition-colors">{t.hire}</a>
@@ -112,7 +112,7 @@ const getLangPath = (path: string) => {
       </div>
     </div>
     
-    <div class="mt-24 flex flex-col items-center justify-between border-t border-ink-700 pt-8 font-mono text-[length:var(--t-meta-size)] uppercase tracking-[var(--t-meta-letter)] text-ink-300 md:flex-row">
+    <div class="mt-12 flex flex-col items-center justify-between border-t border-ink-700 pt-8 font-mono text-[length:var(--t-meta-size)] uppercase tracking-[var(--t-meta-letter)] text-ink-300 md:flex-row">
       <div>&copy; {new Date().getFullYear()} Yoann Leny</div>
       <div>{t.sub}</div>
     </div>
@@ -120,6 +120,8 @@ const getLangPath = (path: string) => {
 </footer>
 
 <style>
+  .footer-scene a { display: flex; align-items: center; min-height: 2.75rem; width: fit-content; }
+  .footer-scene a:hover { text-decoration: underline; text-underline-offset: .25rem; }
   .footer-scene :global(a:focus-visible) {
     outline-color: var(--focus-on-dark);
   }

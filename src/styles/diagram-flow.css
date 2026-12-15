@@ -1,0 +1,85 @@
+/* A narrow column or large-type mode needs a different composition. Both
+   layouts use the same scene data, and only one is exposed at a time. */
+.diagram-draw {
+  container: diagram / inline-size;
+  --flow-accent: #6b33c2;
+}
+.diagram-draw:is([data-variant="medallion"], [data-variant="contracts"]) { --flow-accent: #ac3738; }
+.diagram-draw:is([data-variant="org"], [data-variant="executive"]) { --flow-accent: var(--signal-outcome); }
+.diagram-draw [data-canvas] {
+  font: 500 .84375rem/1.45 var(--font-mono);
+  overflow-wrap: anywhere;
+  color: var(--ink-700);
+}
+.diagram-draw:has([data-enlarge]:checked) [data-canvas] { font-size: 1.125rem; }
+.diagram-draw [data-canvas] > svg { display: none; width: 100%; height: auto; }
+@container diagram (width >= 48rem) {
+  .diagram-draw:not(:has([data-enlarge]:checked)) [data-canvas] > svg { display: block; }
+  .diagram-draw:not(:has([data-enlarge]:checked)) .diagram-flow { display: none; }
+}
+.diagram-flow {
+  max-width: 46em;
+  margin-inline: auto;
+  display: grid;
+  gap: 1.25em;
+  text-align: center;
+  text-wrap: balance;
+}
+.diagram-flow [data-tone="change"] { --tone: #ac3738; }
+.diagram-flow [data-tone="signal"] { --tone: var(--flow-accent); }
+.diagram-flow [data-tone="outcome"] { --tone: var(--signal-outcome); }
+.diagram-flow b { color: var(--tone, var(--ink-900)); font-weight: 700; }
+.diagram-flow .explain {
+  display: block;
+  color: var(--ink-700);
+  font: 400 1.12em/1.45 var(--font-body);
+  margin-top: .25em;
+}
+.diagram-flow .node {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-width: 0;
+  padding: .75em;
+  border-radius: .85em;
+  border: 1px solid var(--tone, var(--ink-300));
+}
+.diagram-flow .node[data-tone="signal"] {
+  background: color-mix(in srgb, var(--tone) 5%, var(--paper-0));
+}
+.diagram-flow .branches {
+  display: grid;
+  gap: .65em;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5em), 1fr));
+}
+.diagram-flow .path {
+  display: grid;
+  gap: 1.5em;
+}
+.diagram-flow .path > * { position: relative; }
+.diagram-flow .path > :not(:first-child)::before {
+  position: absolute;
+  content: '';
+  bottom: calc(100% + 1px);
+  left: calc(50% - 1px);
+  width: 2px;
+  height: 1.5em;
+  background: repeating-linear-gradient(var(--flow-accent) 0 4px, transparent 4px 8px);
+  animation: flow-steps 1.8s linear infinite;
+}
+@keyframes flow-steps { to { background-position-y: 16px; } }
+.diagram-draw:has([data-pause]:checked) .path > *::before { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce), print {
+  .diagram-flow .path > *::before { animation: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .diagram-flow .flow-arrow, .diagram-flow .cycle .node::after {
+    animation: flow-emphasis 2.4s ease-in-out infinite;
+  }
+  .diagram-draw:has([data-pause]:checked) .flow-arrow,
+  .diagram-draw:has([data-pause]:checked) .cycle .node::after { animation-play-state: paused; }
+}
+@keyframes flow-emphasis {
+  50% { color: var(--flow-accent); opacity: .65; }
+}

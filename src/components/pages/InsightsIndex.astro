@@ -1,4 +1,5 @@
 ---
+import '../../styles/filters.css';
 import Layout from '../../layouts/Layout.astro';
 import Container from '../layout/Container.astro';
 import CinematicIntro from '../brand/CinematicIntro.astro';
@@ -58,7 +59,7 @@ const clusterName = (key?: string) => c.filters.find(([id]) => id === key)?.[1] 
 ---
 
 <Layout title={c.title} description={c.summary}>
-  <section class="knowledge-intro"><Container size="wide"><CinematicIntro eyebrow={c.eyebrow} title={c.heading} summary={c.summary} variant="utility" accent="intelligence"><p>{c.conceptLead} <a href={pathFor('/concepts')}>{c.conceptLink}</a>.</p></CinematicIntro></Container></section>
+  <section class="knowledge-intro"><Container><CinematicIntro eyebrow={c.eyebrow} title={c.heading} summary={c.summary} variant="utility" accent="intelligence"><p>{c.conceptLead} <a href={pathFor('/concepts')}>{c.conceptLink}</a>.</p></CinematicIntro></Container></section>
 
   {featured && (
     <section class="featured">
@@ -113,10 +114,8 @@ const clusterName = (key?: string) => c.filters.find(([id]) => id === key)?.[1] 
   .featured__meta { margin-top: 1rem; color: var(--ink-300); }
   .featured__action { justify-self: start; padding-bottom: .25rem; border-bottom: 2px solid var(--signal-intelligence); color: var(--paper-0); }
   .insight-register { padding-block: var(--space-section); background: var(--paper-0); }
-  .filter-row { display: flex; gap: .5rem 1.5rem; overflow-x: auto; padding-bottom: 1rem; border-bottom: 1px solid var(--ink-300); }
-  .filter-btn { min-height: 44px; flex: 0 0 auto; padding: .5rem 0; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--ink-500); font-family: var(--font-mono); font-size: var(--t-meta-size); font-weight: 700; letter-spacing: var(--t-meta-letter); text-transform: uppercase; cursor: pointer; }
-  .filter-btn.is-active { border-color: var(--ink-1000); color: var(--ink-1000); }
-  .insight-rows { margin-top: clamp(2rem, 5vw, 4rem); border-top: 1px solid var(--ink-300); }
+  .filter-row { padding-bottom: 1rem; border-bottom: 1px solid var(--ink-300); }
+  .insight-rows { margin-top: clamp(2rem, 5vw, 4rem); }
   .insight-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; padding-block: clamp(1.75rem, 4vw, 3rem); border-bottom: 1px solid var(--ink-300); color: var(--ink-1000); text-decoration: none; }
   .insight-card[hidden] { display: none; }
   .insight-card__index, .insight-card__cluster, .insight-card__meta { margin: 0; color: var(--ink-500); font-family: var(--font-mono); font-size: var(--t-meta-size); letter-spacing: var(--t-meta-letter); text-transform: uppercase; }

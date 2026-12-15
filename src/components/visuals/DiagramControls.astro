@@ -1,43 +1,64 @@
 ---
+import '../../styles/diagram-flow.css';
 import type { Locale } from '../../data/localized-site';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const copy = {
-  en: ['Enlarge diagram', 'Pause motion', 'Scroll sideways to explore'],
-  fr: ['Agrandir le schéma', 'Suspendre l’animation', 'Faites défiler horizontalement'],
-  es: ['Ampliar diagrama', 'Pausar animación', 'Desplázate en horizontal'],
+  en: ['Enlarge diagram', 'Pause motion'],
+  fr: ['Agrandir le schéma', 'Suspendre l’animation'],
+  es: ['Ampliar diagrama', 'Pausar animación'],
 }[locale];
 ---
 <div class="diagram-controls">
   <label><input type="checkbox" data-enlarge />{copy[0]}</label>
   <label class="motion-control"><input type="checkbox" data-pause />{copy[1]}</label>
-  <span>{copy[2]} <b aria-hidden="true">↔</b></span>
 </div>
 
 <style>
-  .diagram-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 0 1.25rem; margin-bottom: .75rem; color: var(--ink-700); font-size: .875rem; }
-  label { display: flex; align-items: center; cursor: pointer; gap: .5rem; min-height: 44px; }
-  input { flex: none; width: 1.5rem; height: 1.5rem; accent-color: var(--ink-1000); }
-  span { display: none; }
-  .diagram-controls:has([data-enlarge]:checked) span { display: inline; }
-  @container (max-width: 47.99rem) { span { display: inline; } }
+  .diagram-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: .5rem;
+    border-bottom: 1px solid var(--ink-100);
+    color: var(--ink-700);
+    font-size: .875rem;
+  }
+  label { display: flex; align-items: center; cursor: pointer; gap: .625rem; min-height: 2.75rem; }
+  input {
+    appearance: none;
+    display: grid;
+    align-items: center;
+    flex: none;
+    width: 2.5rem;
+    height: 1.5rem;
+    padding: 3px;
+    border: 1px solid var(--ink-500);
+    border-radius: 1rem;
+    background: var(--paper-0);
+    cursor: pointer;
+  }
+  input::before { content: ''; width: 1rem; height: 1rem; border-radius: 50%; background: var(--ink-500); }
+  input:checked { background: var(--ink-1000); border-color: var(--ink-1000); }
+  input:checked::before { transform: translateX(1rem); background: var(--paper-0); }
+  label:is(:hover, :focus-within) { color: var(--ink-1000); }
+  @media (prefers-reduced-motion: no-preference) {
+    input::before { transition: transform .18s var(--ease-out); }
+  }
+  @media (forced-colors: active) {
+    input { appearance: auto; }
+    input::before { content: none; }
+  }
   @media (prefers-reduced-motion: reduce) { .motion-control { display: none; } }
   @media print { .diagram-controls { display: none; } }
 </style>
 
 <style is:global>
-  .diagram-draw { container-type: inline-size; }
-  .diagram-draw [data-canvas] { overscroll-behavior-inline: contain; padding-bottom: .5rem; }
-  .diagram-draw [data-canvas]:focus-visible { outline-offset: -2px; }
-  .diagram-draw [data-canvas] svg { min-width: 48rem; }
-  .diagram-draw:has([data-enlarge]:checked) [data-canvas] svg { width: 150%; min-width: 72rem; }
   .diagram-draw:has([data-pause]:checked) :is(.flow-line,.drift,.drift-late) { animation-play-state: paused; }
   html.js .diagram-draw:has([data-pause]:checked) [data-draw] { animation: none; stroke-dashoffset: 0; }
   .diagram-draw [data-canvas] .dg-label--signal { fill: #6b33c2; }
   .diagram-draw [data-canvas] .dg-label--change,
   .case-diagram:is([data-variant='medallion'], [data-variant='contracts']) .dg-label--signal { fill: #ac3738; }
   .case-diagram:is([data-variant='org'], [data-variant='executive']) .dg-label--signal { fill: var(--signal-outcome); }
-  @media print {
-    .diagram-draw [data-canvas] svg { width: 100% !important; min-width: 0 !important; }
-  }
 </style>

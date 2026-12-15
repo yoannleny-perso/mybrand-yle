@@ -93,7 +93,7 @@ export const essayScenes: Record<string, SceneSet> = {
     es: {
       layout: 'contrast',
       left: { title: 'LA DEMO', sub: 'el sistema en su mejor día', steps: ['PETICIÓN', 'AGENTE'], success: 'FUNCIONA', foot: 'entrada limpia · una tarea elegida porque funciona' },
-      right: { title: 'LA PRODUCCIÓN', sub: 'usada por gente que desconoce sus límites', input: 'PETICIÓN', outcomes: ['RESUELTO', 'MAL, CON APLOMB', 'NADIE LO VE'] },
+      right: { title: 'LA PRODUCCIÓN', sub: 'usada por gente que desconoce sus límites', input: 'PETICIÓN', outcomes: ['RESUELTO', 'ERROR CONVINCENTE', 'NADIE LO VE'] },
       question: 'LA DEMO: ¿SABE?  ·  PRODUCCIÓN: ¿Y CUANDO FALLA?',
       band: { title: 'LO QUE LA DEMO NUNCA NECESITÓ', items: ['EVALUACIÓN', 'REGISTRO', 'PERMISOS', 'REVERSIÓN'], foot: '80 % del trabajo · 0 % de la demo' },
     },

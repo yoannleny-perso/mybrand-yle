@@ -14,7 +14,7 @@ const labels = {
 }[locale];
 const sections = headings.filter(({ depth }) => depth === 2);
 ---
-<nav class="contents" aria-label={labels.contents}>
+<nav class="article-contents" aria-label={labels.contents}>
   <a class="back" href={localizedPath(locale, '/' + section)}><span aria-hidden="true">←</span> {labels[section]}</a>
   {sections.length > 0 && (
     <details>
@@ -27,17 +27,21 @@ const sections = headings.filter(({ depth }) => depth === 2);
 </nav>
 
 <style>
-  .contents { max-width: 72ch; margin: 1rem auto 2rem; padding-block: .4rem; border-block: 1px solid var(--ink-100); }
+  .article-contents { display: flow-root; max-width: 72ch; margin: 1rem auto 2rem; padding-block: .4rem; border-block: 1px solid var(--ink-100); }
   .back, summary { display: inline-flex; gap: .6rem; align-items: center; min-height: 44px; font: 600 var(--t-meta-size) var(--font-mono); text-transform: uppercase; letter-spacing: .04em; }
   .back { float: right; }
   summary { cursor: pointer; list-style: none; }
   summary::-webkit-details-marker { display: none; }
-  summary::after { content: ''; width: .48rem; height: .48rem; border-right: 1.5px solid; border-bottom: 1.5px solid; transform: translateY(-2px) rotate(45deg); }
+  summary::after { margin-inline-end: .15rem; content: ''; width: .48rem; height: .48rem; border-right: 1.5px solid; border-bottom: 1.5px solid; transform: translateY(-2px) rotate(45deg); }
   details[open] summary::after { transform: translateY(2px) rotate(225deg); }
   a { color: var(--ink-900); text-decoration: none; }
   a:hover { text-decoration: underline; text-underline-offset: .25rem; }
   ol { counter-reset: chapter; margin: .5rem 0; padding: 0; list-style: none; }
   li a { display: flex; align-items: center; min-height: 44px; padding-block: .45rem; gap: 1rem; }
   li a::before { counter-increment: chapter; content: counter(chapter, decimal-leading-zero); font: 500 var(--t-meta-size) var(--font-mono); color: var(--ink-500); }
-  @media (max-width: 25rem) { .back { float: none; } }
+  @media (max-width: 25rem) {
+    .back { float: none; }
+    details { border-top: 1px solid var(--ink-100); }
+    summary { width: 100%; justify-content: space-between; }
+  }
 </style>
